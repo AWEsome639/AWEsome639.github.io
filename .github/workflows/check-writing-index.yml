@@ -1,0 +1,33 @@
+name: Writing index drift check
+
+# The 60 engineering notes live as GitHub issues in three repositories.
+# writing.html is generated from their titles by tools/build_writing_index.py.
+# This gate makes sure the published index never silently drifts from them.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'writing.html'
+      - 'tools/**'
+      - '.github/workflows/check-writing-index.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'   # weekly, Monday 06:17 UTC
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify writing.html matches live issue titles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/build_writing_index.py --check

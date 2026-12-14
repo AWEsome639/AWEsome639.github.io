@@ -5,7 +5,7 @@ The writing index is derived data, not a hand-maintained list. Run this after
 adding or closing a note; --check makes it usable as a CI gate.
 
     python3 tools/build_writing_index.py            # regenerate ../writing.html
-    python3 tools/build_writing_index.py --check    # exit 1 if out of date
+    python3 tools/build_writing_index.py --check    # exit 1 if page or series labels drift
 
 Requires the `gh` CLI to be authenticated (read-only access to public issues).
 Standard library only.
@@ -46,6 +46,13 @@ SERIES = [
     ("08", "Writeup figures, one by one · writeup 配图逐张",
      "fig1–fig9 read against the real NFL WRITEUP.md numbers: -0.33 / +0.30, +0.28 95% CI, ICC 0.045, Bonferroni.",
      [("shihai-nfl-figs", list(range(1, 10)))])]
+
+# GitHub-side series labels must stay in lockstep with the 8 sections above.
+SERIES_LABEL = {
+    "01": "notes:foundations", "02": "notes:gates", "03": "notes:delivery",
+    "04": "notes:governance", "05": "notes:readme", "06": "notes:competitions",
+    "07": "notes:evidence", "08": "notes:figures",
+}
 
 CSS = '''
   :root{--bg:#0d0f12;--panel:#14181d;--line:#232a33;--fg:#e8edf3;--dim:#8b97a6;
@@ -188,10 +195,26 @@ def build(by):
 '''
 
 
+def label_drift(by):
+    """Return (repo, number, got, want) for notes whose series label is wrong."""
+    bad = []
+    for idx, name, desc, groups in SERIES:
+        want = SERIES_LABEL[idx]
+        for repo, spec in groups:
+            for n in spec:
+                it = by[repo].get(n)
+                if not it or it["state"] != "open" or not it["title"].startswith("["):
+                    continue
+                got = [l["name"] for l in it["labels"] if l["name"].startswith("notes:")]
+                if got != [want]:
+                    bad.append((repo, n, got, want))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
-                    help="do not write; exit 1 if writing.html is out of date")
+                    help="do not write; exit 1 if writing.html or series labels drift")
     args = ap.parse_args()
 
     by = {r: fetch(r) for r in REPOS}
@@ -199,12 +222,23 @@ def main():
     current = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else None
 
     if args.check:
+        ok = True
         if current == doc:
             print(f"OK: writing.html is up to date ({doc.count('<li><a href')} notes)")
-            return 0
-        print("STALE: writing.html differs from live issue titles; "
-              "run python3 tools/build_writing_index.py", file=sys.stderr)
-        return 1
+        else:
+            print("STALE: writing.html differs from live issue titles; "
+                  "run python3 tools/build_writing_index.py", file=sys.stderr)
+            ok = False
+        drift = label_drift(by)
+        if drift:
+            print(f"LABEL DRIFT: {len(drift)} notes have a wrong/missing series label",
+                  file=sys.stderr)
+            for repo, n, got, want in drift:
+                print(f"  {repo}#{n}: got {got}, want [{want}]", file=sys.stderr)
+            ok = False
+        else:
+            print("OK: all series labels match the 8 index sections")
+        return 0 if ok else 1
 
     if current == doc:
         print(f"unchanged ({doc.count('<li><a href')} notes)")

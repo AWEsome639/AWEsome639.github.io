@@ -32,3 +32,7 @@ The script is standard-library only and requires the `gh` CLI to be
 authenticated (read-only access to public issues). CI runs the same
 check via `.github/workflows/check-writing-index.yml`, so commit the
 regenerated `writing.html` together with any note changes.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

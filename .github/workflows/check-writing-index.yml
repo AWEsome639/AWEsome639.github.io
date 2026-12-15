@@ -1,14 +1,16 @@
 name: Writing index drift check
 
-# The 60 engineering notes live as GitHub issues in three repositories.
+# The engineering notes live as GitHub issues in three repositories.
 # writing.html is generated from their titles by tools/build_writing_index.py.
-# This gate makes sure the published index never silently drifts from them.
+# This gate makes sure the published index, the series labels, and the note
+# counts declared on index.html and the profile README never silently drift.
 
 on:
   push:
     branches: [main]
     paths:
       - 'writing.html'
+      - 'index.html'
       - 'tools/**'
       - '.github/workflows/check-writing-index.yml'
   workflow_dispatch:

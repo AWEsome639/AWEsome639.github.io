@@ -32,7 +32,7 @@ SERIES = [
      [("one-more", list(range(3, 10))), ("data-science-competitions", [1, 2, 3])]),
     ("02", "Recomputable gates, one by one · 可复算门禁逐条",
      "The check_*.py gates, why each threshold is what it is, what its pass count does not imply, the whitelist self-check now wired into CI, and an audit of the 18 checks that are still outside it.",
-     [("one-more", list(range(10, 20)) + [41, 43])]),
+     [("one-more", list(range(10, 20)) + [41, 43, 44])]),
     ("03", "Delivery overview, item by item · 交付总览逐项",
      "The 12 measured items, package identity, constrained builds, DryRun, evidence boundaries, and all four known gaps taken apart separately.",
      [("one-more", [20, 21, 22, 23, 24, 26, 27, 28, 29])]),

@@ -5,7 +5,7 @@ The writing index is derived data, not a hand-maintained list. Run this after
 adding or closing a note; --check makes it usable as a CI gate.
 
     python3 tools/build_writing_index.py            # regenerate ../writing.html
-    python3 tools/build_writing_index.py --check    # exit 1 if page or series labels drift
+    python3 tools/build_writing_index.py --check    # exit 1 if page, labels, or declared counts drift
 
 Requires the `gh` CLI to be authenticated (read-only access to public issues).
 Standard library only.
@@ -15,11 +15,16 @@ import base64
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 
 REPOS = ["one-more", "data-science-competitions", "shihai-nfl-figs"]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "writing.html")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "writing.html")
+INDEX_HTML = os.path.join(ROOT, "index.html")
+PROFILE_REPO = "AWEsome639/AWEsome639"
+PROFILE_README = "README.md"
 
 SERIES = [
     ("01", "Foundations · 长文",
@@ -211,10 +216,49 @@ def label_drift(by):
     return bad
 
 
+def gh_text(repo, path):
+    """Read a UTF-8 text file from a public repo through the gh CLI."""
+    raw = subprocess.check_output(
+        ["gh", "api", f"repos/{repo}/contents/{path}", "-X", "GET",
+         "--jq", ".content"], text=True)
+    return base64.b64decode(raw).decode("utf-8", errors="replace")
+
+
+def declared_count_drift(total):
+    """Return (source, declared, actual) for pages that hard-code the note count.
+
+    writing.html is checked byte-for-byte above; but index.html and the profile
+    README also state "N notes" by hand. When note #41 was added, writing.html
+    was regenerated while those two still said 60 -- so the gate now checks them.
+    """
+    bad = []
+    try:
+        idx = open(INDEX_HTML, encoding="utf-8").read()
+    except OSError:
+        idx = ""
+    for label, pat in (
+        ("index.html: 'N notes across 8 series'", r"(\d+)\s+notes across 8 series"),
+        ("index.html: 'Browse all N notes'", r"Browse all (\d+)\s+notes"),
+    ):
+        m = re.search(pat, idx)
+        if not m:
+            bad.append((label, "missing", total))
+        elif int(m.group(1)) != total:
+            bad.append((label, m.group(1), total))
+    readme = gh_text(PROFILE_REPO, PROFILE_README)
+    m = re.search(r"一共\s*\*\*(\d+)\s*篇\*\*", readme)
+    label = f"{PROFILE_REPO}/{PROFILE_README}: '一共 **N 篇**'"
+    if not m:
+        bad.append((label, "missing", total))
+    elif int(m.group(1)) != total:
+        bad.append((label, m.group(1), total))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
-                    help="do not write; exit 1 if writing.html or series labels drift")
+                    help="do not write; exit 1 if writing.html, series labels, or declared counts drift")
     args = ap.parse_args()
 
     by = {r: fetch(r) for r in REPOS}
@@ -238,6 +282,16 @@ def main():
             ok = False
         else:
             print("OK: all series labels match the 8 index sections")
+        total = doc.count('<li><a href')
+        count_bad = declared_count_drift(total)
+        if count_bad:
+            print(f"COUNT DRIFT: {len(count_bad)} hand-written note count(s) disagree with {total}",
+                  file=sys.stderr)
+            for src, got, want in count_bad:
+                print(f"  {src}: says {got}, actual {want}", file=sys.stderr)
+            ok = False
+        else:
+            print(f"OK: index.html and profile README both declare the same count ({total})")
         return 0 if ok else 1
 
     if current == doc:

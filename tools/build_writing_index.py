@@ -255,10 +255,50 @@ def declared_count_drift(total):
     return bad
 
 
+def label_size_drift():
+    """Return (repo, label, declared, actual) for series labels whose '(N)' is stale.
+
+    Each series label carries its size in the description, e.g.
+    'Recomputable gates, one by one (16)'. That is the last hand-written figure in
+    the system: adding a note regenerates writing.html and can add the label, but
+    nobody is forced to touch the number, so the label ends up advertising a size
+    that no longer matches the index. SERIES is the source of truth here.
+    """
+    want = {}
+    for idx, _name, _desc, groups in SERIES:
+        lbl = SERIES_LABEL[idx]
+        want[lbl] = want.get(lbl, 0) + sum(len(spec) for _r, spec in groups)
+    seen = {}
+    bad = []
+    for repo in REPOS:
+        raw = subprocess.check_output(
+            ["gh", "api", f"repos/AWEsome639/{repo}/labels", "-X", "GET",
+             "-f", "per_page=100", "--jq",
+             '[.[] | select(.name | startswith("notes:")) | {name, description}]'],
+            text=True)
+        for lbl in json.loads(raw):
+            name = lbl["name"]
+            seen.setdefault(name, [])
+            seen[name].append(repo)
+            if name not in want:
+                bad.append((repo, name, "not in SERIES_LABEL", "known label"))
+                continue
+            m = re.search(r"\((\d+)\)\s*$", lbl.get("description") or "")
+            if not m:
+                bad.append((repo, name, "no '(N)' suffix", want[name]))
+            elif int(m.group(1)) != want[name]:
+                bad.append((repo, name, m.group(1), want[name]))
+    for name in want:
+        if name not in seen:
+            bad.append(("(any repo)", name, "missing", want[name]))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
-                    help="do not write; exit 1 if writing.html, series labels, or declared counts drift")
+                    help="do not write; exit 1 if writing.html, series labels, label sizes, "
+                         "or declared counts drift")
     args = ap.parse_args()
 
     by = {r: fetch(r) for r in REPOS}
@@ -292,6 +332,15 @@ def main():
             ok = False
         else:
             print(f"OK: index.html and profile README both declare the same count ({total})")
+        size_bad = label_size_drift()
+        if size_bad:
+            print(f"LABEL SIZE DRIFT: {len(size_bad)} series label(s) advertise a wrong count",
+                  file=sys.stderr)
+            for repo, name, got, want in size_bad:
+                print(f"  {repo} {name}: says {got}, index has {want}", file=sys.stderr)
+            ok = False
+        else:
+            print("OK: every series label's '(N)' matches its section size")
         return 0 if ok else 1
 
     if current == doc:

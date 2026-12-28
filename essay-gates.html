@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>355 款游戏的验收闸门 · Zile WANG</title>
+<meta name="description" content="一个人维护 355 款小游戏的方法：三层可复算闸门、误报的代价、以及为什么“闸门说谎一次”比少一个门更危险。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awesome639.github.io/essay-gates.html">
+<meta property="og:title" content="355 款游戏的验收闸门">
+<meta property="og:description" content="一个人怎么知道近四百款游戏还是好的。">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/OSimqCTQWe">
+<meta property="og:image:alt" content="A long corridor of thin gate frames, a few lit mint">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/OSimqCTQWe">
+<meta name="theme-color" content="#0d0f12">
+<link rel="canonical" href="https://awesome639.github.io/essay-gates.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{--bg:#0d0f12;--panel:#14181d;--line:#232a33;--fg:#e8edf3;--dim:#8b97a6;--accent:#69a7ff;--accent2:#7ee0b8}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{font:17px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:64px 24px 96px}
+  header{margin-bottom:36px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;margin-bottom:18px}
+  h1{font-size:35px;line-height:1.28;margin:0 0 14px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 22px}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:8px;font-size:14px;transition:border-color .15s ease,transform .15s ease}
+  nav a:hover{border-color:var(--accent);transform:translateY(-1px)}
+  figure{margin:0 0 40px;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+  figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  figcaption{color:var(--dim);font-size:13px;padding:11px 15px;border-top:1px solid var(--line)}
+  h2{font-size:20px;margin:44px 0 14px;letter-spacing:-.01em}
+  h2::before{content:"";display:block;width:34px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-bottom:12px}
+  p{margin:0 0 18px;color:#d5dde7}
+  p.lede{font-size:19px;color:var(--fg)}
+  blockquote{margin:26px 0;padding:16px 20px;border-left:2px solid var(--accent2);background:var(--panel);border-radius:0 10px 10px 0;color:var(--fg)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 28px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td b{color:var(--fg)}
+  ol,ul{margin:0 0 20px;padding-left:22px;color:#d5dde7}
+  li{margin:0 0 10px}
+  .callout{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px;margin:26px 0}
+  .callout b{color:var(--accent2)}
+  footer{margin-top:64px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  footer a{color:var(--accent);text-decoration:none}
+  a.inline{color:var(--accent)}
+  @media (max-width:640px){h1{font-size:28px}.wrap{padding:44px 18px 72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">Essay 003 · Practice</div>
+  <h1>355 款游戏的验收闸门</h1>
+  <p class="sub">一个人怎么知道近四百款游戏还是好的 · 2026-12-28 · Zile WANG（王子乐）</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="essays.html">Essays</a>
+    <a href="essay-harness.html">Essay 001</a>
+    <a href="essay-harness-cost.html">Essay 002</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/OSimqCTQWe" alt="A long corridor of thin gate frames, a few of them lit mint">
+  <figcaption>一条走廊，几十道门框 —— 大部分门框只要是“开着”的就行，只有少数必须有门扇。</figcaption>
+</figure>
+
+<p class="lede">写 355 款小游戏不难；难的是半年后还能不能对自己说“它们都还是好的”。</p>
+
+<p>One More 现在是 355 款，目标 v2.1.0 到 394 款 / 18 种语言 / 143 个成就，代码里有 420 个 <code>.ets</code>。
+这个体量下，“我手动点一遍”已经不成立——不是懒，而是点不完。所以我需要的不是更多测试人员，是**闸门**：
+一组能自己跑、跑完只给“过 / 不过”的东西。</p>
+
+<h2>一、三层闸门</h2>
+
+<table>
+  <tr><th>层</th><th>具体是什么</th><th>不过怎么办</th></tr>
+  <tr><td><b>硬门</b></td><td>构建能不能过、静态检查有没有错误、关键清单文件能不能解析</td><td>直接阻断，不许往下走</td></tr>
+  <tr><td><b>软门</b></td><td>清单数量、多语言键完整度、成就定义是否有重名</td><td>告警，人工看一眼再决定</td></tr>
+  <tr><td><b>记账</b></td><td>每次改动后的数字快照（多少款、多少语言、多少成就）</td><td>不阻断，但必须写下来</td></tr>
+</table>
+
+<p>分三层的理由很实在：硬门误报一次，整个流程就没人用了；软门误报一次，耽误十分钟；记账层永远不该阻断，
+它只负责“下次还能对上账”。</p>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/j3t1MtGkxM" alt="A calibrated board with tiny tokens lined up, one resting on a marked line">
+  <figcaption>闸门本质上是刻度：不是“看起来对”，而是“落在线上”。</figcaption>
+</figure>
+
+<h2>二、一条硬规矩：必须可复算</h2>
+
+<p>任何一条闸门，换一个人、换一台机器、隔一个月重跑，必须得到同一个结论。做不到这点的就得降级：
+要么改成确定性的（把随机、时间、网络全排除掉），要么就只能当“参考信息”而不是门。</p>
+
+<p>这条规矩看着苛刻，但它直接决定闸门有没有资格叫闸门。一个靠“截图看着差不多”的门，今天过明天不过，
+迟早会被所有人当成噪声忽略——而忽略之后，真正的错误也就混进去了。</p>
+
+<h2>三、误报的代价比漏报更大</h3>
+
+<p>闸门说谎一次，之后它说“过”也没人信了。所以误报必须当成事故处理，而不是“重新跑一次就好了”。</p>
+
+<p>真事：有一次构建报出一个看起来很严重的密文相关错误，但把产物拆开对比后发现，文件本身是对的——
+是检查链路上的一个假阳性。处理方式不是“凑合过去”，而是把这条检查改成可解释的、能把“为什么判错”打印出来的形式。
+这类事情我在 <a class="inline" href="https://github.com/AWEsome639/one-more/issues/4">one-more issue #4</a> 里写全了。</p>
+
+<blockquote>闸门的信用是一次数出来的，也是一次丢掉的。宁可少一道门，不要一道会说谎的门。</blockquote>
+
+<h2>四、数字要有出处</h2>
+
+<p>页面上写着 355 款、420 个 <code>.ets</code>、12 种语言、121 张认证、66 篇笔记——每个数字都得能指回一个可查的地方，
+否则它就不是事实，只是很久以前写过的一句话。这也是为什么我宁可直接删掉一句旧话，也不放任它慢慢失真。</p>
+
+<p>延伸一步：能在页面里算出来的数字，就不要写死。例如图库里有多少张图，应该由页面自己数，而不是我手写一个数。
+只要是人手打的数字，总有一次会忘记更新。</p>
+
+<h2>五、闸门做不到的三件事</h2>
+
+<ul>
+  <li><b>不能替代“这游戏好不好玩”。</b> 闸门管一致性与完整性，不管趣味。</li>
+  <li><b>不能证明没有缺陷。</b> 它只能证明“已检查的部分没问题”。</li>
+  <li><b>不能代替一次真的手玩。</b> 所以每轮仍会亲手开几局，只是不再指望按这个抽样去覆盖全局。</li>
+</ul>
+
+<div class="callout">
+  <b>结论：</b>一个人维护一个几百个单元的产品，靠的不是更快的手，而是一组可复算的门 + 一个不会说谎的口径。
+  前者让你改得动，后者让你半年后还敢相信自己的数字。
+</div>
+
+<p>相关仓：<a class="inline" href="https://github.com/AWEsome639/one-more">one-more</a>（355 款 / 420 个 .ets / 12 语言，v2.0.1，v2.1.0 目标 394 款 · 18 语言 · 143 成就）。</p>
+
+<footer>
+  <span>Essays · 2026</span>
+  <span><a href="essays.html">← 全部文章与待写队列</a></span>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"355 款游戏的验收闸门","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"image":"https://aka.doubaocdn.com/s/OSimqCTQWe","mainEntityOfPage":"https://awesome639.github.io/essay-gates.html","description":"一个人怎么知道近四百款游戏还是好的。"}
+</script>
+</body>
+</html>

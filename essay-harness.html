@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>意识是 Agent，脑结构是 Harness · Zile WANG</title>
+<meta name="description" content="一次类比：把意识看作正在运行的策略，把脑结构看作让它能运行、记事、动手、被约束的 harness。附映射表、类比塌陷之处，以及对 agent 设计的三条推论。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awesome639.github.io/essay-harness.html">
+<meta property="og:title" content="意识是 Agent，脑结构是 Harness">
+<meta property="og:description" content="一次类比，以及它在哪里塌陷。">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/WoW3RpWSap">
+<meta property="og:image:alt" content="A filament network converging on a mint-lit core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/WoW3RpWSap">
+<meta name="theme-color" content="#0d0f12">
+<link rel="canonical" href="https://awesome639.github.io/essay-harness.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{--bg:#0d0f12;--panel:#14181d;--line:#232a33;--fg:#e8edf3;--dim:#8b97a6;--accent:#69a7ff;--accent2:#7ee0b8}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{font:17px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:64px 24px 96px}
+  header{margin-bottom:36px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;margin-bottom:18px}
+  h1{font-size:36px;line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 22px}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:8px;font-size:14px;transition:border-color .15s ease,transform .15s ease}
+  nav a:hover{border-color:var(--accent);transform:translateY(-1px)}
+  figure{margin:0 0 40px;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+  figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  figcaption{color:var(--dim);font-size:13px;padding:11px 15px;border-top:1px solid var(--line)}
+  h2{font-size:20px;margin:44px 0 14px;letter-spacing:-.01em}
+  h2::before{content:"";display:block;width:34px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-bottom:12px}
+  p{margin:0 0 18px;color:#d5dde7}
+  p.lede{font-size:19px;color:var(--fg)}
+  blockquote{margin:26px 0;padding:16px 20px;border-left:2px solid var(--accent2);background:var(--panel);border-radius:0 10px 10px 0;color:var(--fg)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 28px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td b{color:var(--fg)}
+  ol,ul{margin:0 0 20px;padding-left:22px;color:#d5dde7}
+  li{margin:0 0 10px}
+  .callout{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px;margin:26px 0}
+  .callout b{color:var(--accent2)}
+  footer{margin-top:64px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  footer a{color:var(--accent);text-decoration:none}
+  a.inline{color:var(--accent)}
+  @media (max-width:640px){h1{font-size:28px}.wrap{padding:44px 18px 72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">Essay 001 · Agent Harness</div>
+  <h1>意识是 Agent，脑结构是 Harness</h1>
+  <p class="sub">一次类比，以及它在哪里塌陷 · 2026-12-28 · Zile WANG（王子乐）</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="writing.html">Writing</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="https://github.com/AWEsome639/AWEsome639/issues/1">Issue #1</a>
+  </nav>
+</header>
+
+<figure class="hero">
+  <img src="https://aka.doubaocdn.com/s/WoW3RpWSap" alt="A filament network converging on a mint-lit core">
+  <figcaption>细丝织成的网络，向中心收拢成一团冷色的核 —— 结构给了它一个「往哪里去」的形状。</figcaption>
+</figure>
+
+<p class="lede">如果把 Agent 理解成那个正在运行、正在做决定的策略，那么 Harness 就是让它能跑、能记事、能动手、能被约束的那整套外围结构。人脑里最像「意识」的，是那股正在跑的电流；最像「Harness」的，是承载它、调制它、给它出口的那套结构。</p>
+
+<h2>为什么这个类比值得认真对待</h2>
+
+<p>现代 agent 系统里，模型权重几乎不动，动的是 harness：系统提示、工具集、上下文管理、检索、权限、日志、重试策略。人脑里，突触权重也不是每小时大改，实时起作用的是环路结构、神经调质、工作记忆容量、注意门控。两边都是「一个相对稳定的策略 + 一套高度可调的外围机制」——这正是类比能站住的地方。</p>
+
+<p>它抓到的是一件真事：<b>能力的上限常常不在 agent，而在结构上</b>。同一个模型，换掉上下文组织方式、工具集、验证回路，表现能差一个档位；同一个人，在疲劳、酒精、睡眠剥夺下，认知表现也会剧烈变化。两类现象是同一类。</p>
+
+<h2>映射表</h2>
+
+<table>
+  <tr><th>大脑里的东西</th><th>Agent 系统里的对应物</th><th>可靠度</th></tr>
+  <tr><td>工作记忆（容量小、几十秒就掉）</td><td>上下文窗口</td><td>高：都是瓶颈，都会被挤掉</td></tr>
+  <tr><td>海马体（快速编码、事后回放）</td><td>长期记忆 + 检索路由 + 轨迹日志</td><td>较高：先存下来，再影响策略</td></tr>
+  <tr><td>感觉运动皮层、脊髓反射</td><td>工具调用与执行器</td><td>高：策略作用于世界的唯一出口</td></tr>
+  <tr><td>前额叶的抑制控制</td><td>权限、审批、危险动作拦截</td><td>高：管的是「先别做」</td></tr>
+  <tr><td>基底节（习惯化、技能固化）</td><td>固定下来的工具链、缓存技能</td><td>较高：练熟了就不再重新推理</td></tr>
+  <tr><td>神经调质（多巴胺、去甲肾上腺素）</td><td>温度、预算、奖励信号</td><td>中：功能像，机制完全不像</td></tr>
+  <tr><td>突触可塑性、睡眠巩固</td><td>微调、记忆压缩重写</td><td>中：都是慢改，但离线 vs 在线</td></tr>
+  <tr><td>内感受、情绪、身体状态</td><td>——</td><td><b>低：这是目前最缺的一块</b></td></tr>
+</table>
+
+<h2>三个我认为站得住的点</h2>
+
+<p><b>1. 工具不是外挂，是身体。</b> Agent 没有工具就只能说话，人没有运动输出就只能想。两者都要求策略有出口才能产生后果。工具设计的质量等价于身体的质量：手抖的身体会让再好的意图落空。</p>
+
+<p><b>2. 上下文不是内存，是工作记忆。</b> 它稀缺、易污染、会被强行截断，而截断方式本身在决定判断——先丢什么、保留什么，等于决定了 agent 记住哪一种世界。</p>
+
+<p><b>3. 约束比能力更决定上限。</b> Agent 表现差，常常不是「不会」，而是没有权限、没有反馈、没有可回滚的余地。前额叶损伤不是变笨，是失去「先停一下」。约束层做得好，笨模型也能稳定干活；约束层缺了，强模型也会乱来。</p>
+
+<h2>类比塌陷的地方</h2>
+
+<p><b>脑里没有「核」。</b> 这个类比最危险的暗示是：有个独立的小东西住在壳里。但神经科学里没有这样的分区，意识更像一个过程、一种整合状态，而不是可以被包起来的实体。照字面理解，它就会退化成笛卡尔剧场。</p>
+
+<p><b>脑没有可读的配置。</b> Harness 是外部写的、可读可改的文本；脑结构是发育出来的、边用边长的，在可编辑性上差得很远。<b>方向也不同</b>：harness 由外部优化器设计，脑是自组织的。</p>
+
+<p><b>缺身体与情绪回路。</b> Agent 没有内感受——没有「累」「慌」「不想干了」这些信号，也就没有 valence。这解释了为什么 agent 很难有真正的偏好，只能有目标函数。</p>
+
+<p><b>还有一个尺度差。</b> 脑是常驻的、并行的、有代谢的；agent 是轮次的、调用间无状态的。所以 agent 更像「并行基底之上的一条串行瓶颈」——这恰好对应全局工作区那一派的说法：意识不是某个模块，而是被广播进瓶颈的那部分内容。</p>
+
+<div class="callout">
+  <b>要诚实的一句：</b>这个类比解释得了通路意识（可报告、可整合、可被自己引用），解释不了现象意识（为什么「有感觉」）。前者是架构问题，后者不是。
+</div>
+
+<h2>更稳的版本：三层，不是两层</h2>
+
+<ol>
+  <li><b>权重层</b> ≈ 基因与先天先验，发育长出来的偏好。</li>
+  <li><b>结构层</b> ≈ 脑架构 + 文化工具，可设计、可替换、可累积。</li>
+  <li><b>自我模型层</b> ≈ 全局工作区里正在被广播的内容：「我是谁、我在干什么、我知道什么」。</li>
+</ol>
+
+<p>在这个版本里，意识不是第三层的占用者，而是前两层持续运转时涌现出的自我指涉状态。这和 harness 工程的直觉是对齐的：agent 的身份不在模型实例里，而在记忆与自述维持的那个不变量里。</p>
+
+<h2>对 harness 设计的三条推论</h2>
+
+<ol>
+  <li><b>把「自知」做成显式状态。</b> 常驻一块元认知区：当前目标、已知与未知、已试过什么。等于把前额叶的监控功能外置，而不是指望模型自觉。</li>
+  <li><b>把「巩固」做成机制。</b> 每轮结束做一次压缩重写，像睡眠。否则工作区会被历史噪声占满——这就是 context 卫生学。</li>
+  <li><b>补上「内感受」。</b> 把成本、置信度、剩余预算当成身体信号喂进去，agent 才会表现出谨慎、疲倦、收手，而不是无脑往前冲。</li>
+</ol>
+
+<blockquote>一句话收束：意识 ≈ 被广播的自我模型，脑结构 ≈ 让它可被广播的那套脚手架。这个类比在「脚手架决定能想到什么」这半句上，非常准。</blockquote>
+
+<h2>想验证的三件事</h2>
+
+<ul>
+  <li>上下文截断策略的改变，是否稳定改变判断偏置？（可做对照实验）</li>
+  <li>给 agent 加一次「反问自己」的门控，是否等价于一次抑制控制，能否降低危险动作率？</li>
+  <li>轨迹日志的回放（把历史失败重新注入上下文），是否真的像海马回放一样提升后续表现？</li>
+</ul>
+
+<p>这篇的原始讨论在 <a class="inline" href="https://github.com/AWEsome639/AWEsome639/issues/1">Issue #1</a>，后续修订会先落在那里，再回写这一页。</p>
+
+<footer>
+  <span>同一个账号，另一条线：<a href="https://github.com/AWEsome639/shihai-harness">shihai-harness</a></span>
+  <span><a href="writing.html">← 66 条实践笔记</a></span>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"意识是 Agent，脑结构是 Harness","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"image":"https://aka.doubaocdn.com/s/WoW3RpWSap","mainEntityOfPage":"https://awesome639.github.io/essay-harness.html","description":"一次类比：意识是正在运行的策略，脑结构是让它能运行的外围结构。"}
+</script>
+</body>
+</html>

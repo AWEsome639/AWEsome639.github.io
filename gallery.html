@@ -40,7 +40,7 @@
 <div class="wrap">
 
   <h1>Gallery</h1>
-  <p class="sub">40 张图，一套语言：深炭蓝底、细几何线稿、电蓝与薄荷绿。</p>
+  <p class="sub"><span id="cnt">41</span> 张图，一套语言：深炭蓝底、细几何线稿、电蓝与薄荷绿。</p>
 
   <nav class="links">
     <a href="./">Home</a>
@@ -124,5 +124,9 @@
   </footer>
 
 </div>
+<script>
+  // 图数由页面真实图片数量决定，避免“页上与事实不符”的旧毛病
+  document.getElementById('cnt').textContent = document.querySelectorAll('figure img').length;
+</script>
 </body>
 </html>

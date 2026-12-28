@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · 全站地图 · Zile WANG</title>
-<meta name="description" content="awesome639.github.io 的全站地图：每个页面一句话说明它解决什么问题，哪一页该先看。Zile WANG（王子乐）个人站点索引。">
+<meta name="description" content="awesome639.github.io 的全站地图：每个页面一句话说明它解决什么问题，哪一页该先看，以及这十二页是怎么一轮轮长出来的。Zile WANG（王子乐）个人站点索引。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://awesome639.github.io/map.html">
 <meta property="og:title" content="Map · 全站地图">
-<meta property="og:description" content="十二页，一句话一页，先看哪一页也写清楚了。">
+<meta property="og:description" content="十二页，一句话一页，先看哪一页写清楚了，连它们怎么长出来的也一并写上。">
 <meta property="og:image" content="https://aka.doubaocdn.com/s/BAWFhuzVU8">
 <meta property="og:image:alt" content="A wall of thin translucent cards, a few lit mint">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,6 +51,7 @@
   th{color:var(--dim);font-weight:500;font-size:13px;letter-spacing:.04em}
   tr:first-child th{border-top:0}
   td code{color:var(--accent2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  figure.inline{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
   footer{margin-top:64px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
   footer a{color:var(--dim)}
   .q{color:var(--accent2)}
@@ -133,6 +134,27 @@
       <tr><td><code>onemore-privacy/</code></td><td>One More 的隐私说明，独立目录</td></tr>
       <tr><td><code>sitemap.xml</code> · <code>robots.txt</code></td><td>给爬虫看的：哪些页该被收，哪些不该</td></tr>
     </table>
+  </div>
+
+  <h2><span class="n">06</span><i></i>这十二页是怎么长出来的</h2>
+  <div class="card">
+    <p>这一页讲的是「现在有什么」，但站点本身是一轮一轮推出来的。落点按轮次排下来大致是这样——顺序不建议当进度条看，它更像一张工作面的顺序：先把脸面换掉，再一个仓一个仓补图，接着写长文、拆流水线，最后才补上清单和图库存档。</p>
+    <figure class="inline">
+      <img src="https://aka.doubaocdn.com/s/5V6rHTroVS" alt="A thin horizontal timeline with many tiny evenly spaced ticks, a few of them lit with a soft mint glow">
+    </figure>
+    <table>
+      <tr><th>轮次</th><th>落点</th><th>一句话</th></tr>
+      <tr><td>01–02</td><td><code>assets/header-*.svg</code>、<code>index.html</code></td><td>先把页眉换成本地 SVG，再给首页配第一张图</td></tr>
+      <tr><td>03–05</td><td><code>gallery.html</code>、各仓 README</td><td>图库上线；业务仓陆续有了封面，不再是纯文字说明</td></tr>
+      <tr><td>06–08</td><td><code>writing.html</code>、<code>essay-harness.html</code></td><td>66 篇笔记换成一张可重跑的索引；第一篇长文出现</td></tr>
+      <tr><td>09–13</td><td><code>essays.html</code>、002 / 003</td><td>长文有了索引与队列，开始编号，背后各挂一个 issue</td></tr>
+      <tr><td>14–16</td><td><code>projects.html</code>、004</td><td>项目页重写成分组索引；第四篇长文补上兑现曲线</td></tr>
+      <tr><td>17–19</td><td><code>stack.html</code>、主页 README</td><td>四条流水线独立成页，主页跟着重排一遍</td></tr>
+      <tr><td>20</td><td><code>404.html</code></td><td>兜底页：链接断了也给出方向，而不是只写一句 Not found</td></tr>
+      <tr><td>21</td><td><code>map.html</code></td><td>这一页上线——「页面多了以后，清单比导航重要」</td></tr>
+      <tr><td>22</td><td>这一节、<code>gallery.html</code></td><td>把每一轮的落点自己写下来，图库补上最新分组</td></tr>
+    </table>
+    <p style="margin-top:14px">想看更细的：每一轮的改动、原因、commit 短 SHA 和生图清单都在 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md">docs/optimization-log.md</a>，那一份是台账，这里只是索引。</p>
   </div>
 
   <footer>

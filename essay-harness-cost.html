@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改 harness 比换模型便宜 · Zile WANG</title>
+<meta name="description" content="换模型是买一个更好的策略，改 harness 是改世界给这个策略的形状。前者贵一个数量级。附四个旋钮的性价比排序、一套四问判定流程，以及 harness 过拟合的三个陷阱。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awesome639.github.io/essay-harness-cost.html">
+<meta property="og:title" content="改 harness 比换模型便宜">
+<meta property="og:description" content="工程上成立，认知上也成立。">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/ZlHqk2R0nA">
+<meta property="og:image:alt" content="A re-arranged frame of thin rods around an unchanged core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/ZlHqk2R0nA">
+<meta name="theme-color" content="#0d0f12">
+<link rel="canonical" href="https://awesome639.github.io/essay-harness-cost.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{--bg:#0d0f12;--panel:#14181d;--line:#232a33;--fg:#e8edf3;--dim:#8b97a6;--accent:#69a7ff;--accent2:#7ee0b8}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{font:17px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:64px 24px 96px}
+  header{margin-bottom:36px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;margin-bottom:18px}
+  h1{font-size:35px;line-height:1.28;margin:0 0 14px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 22px}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:8px;font-size:14px;transition:border-color .15s ease,transform .15s ease}
+  nav a:hover{border-color:var(--accent);transform:translateY(-1px)}
+  figure{margin:0 0 40px;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+  figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  figcaption{color:var(--dim);font-size:13px;padding:11px 15px;border-top:1px solid var(--line)}
+  h2{font-size:20px;margin:44px 0 14px;letter-spacing:-.01em}
+  h2::before{content:"";display:block;width:34px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-bottom:12px}
+  p{margin:0 0 18px;color:#d5dde7}
+  p.lede{font-size:19px;color:var(--fg)}
+  blockquote{margin:26px 0;padding:16px 20px;border-left:2px solid var(--accent2);background:var(--panel);border-radius:0 10px 10px 0;color:var(--fg)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 28px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td b{color:var(--fg)}
+  ol,ul{margin:0 0 20px;padding-left:22px;color:#d5dde7}
+  li{margin:0 0 10px}
+  .callout{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px;margin:26px 0}
+  .callout b{color:var(--accent2)}
+  footer{margin-top:64px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  footer a{color:var(--accent);text-decoration:none}
+  a.inline{color:var(--accent)}
+  @media (max-width:640px){h1{font-size:28px}.wrap{padding:44px 18px 72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">Essay 002 · Agent Harness</div>
+  <h1>改 harness 比换模型便宜</h1>
+  <p class="sub">工程上成立，认知上也成立 · 2026-12-28 · Zile WANG（王子乐）</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="essays.html">Essays</a>
+    <a href="essay-harness.html">Essay 001</a>
+    <a href="writing.html">Writing</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/ZlHqk2R0nA" alt="A frame of thin rods rearranged around an unchanged glowing core">
+  <figcaption>同一颗核心，换了一套支架 —— 这是换 harness，不是换模型。</figcaption>
+</figure>
+
+<p class="lede">换模型是买一个更好的策略；改 harness 是改世界给这个策略的形状。在我这边，后者便宜一个数量级。</p>
+
+<p>这不是因为模型不重要，而是因为两者的成本结构完全不同：换模型要钱、要重新评测、要重新采信它过去的失败记录；改 harness 只改文件，改完就能跑，跑完就能回滚。</p>
+
+<h2>一、贵的三个地方</h2>
+
+<table>
+  <tr><th>成本</td><th>换模型</th><th>改 harness</th></tr>
+  <tr><td>钱</td><td>按 token 计费，长期任务上是硬开支</td><td>近乎零；最多多几次工具调用</td></tr>
+  <tr><td>时间</td><td>行为重测、提示重调、评测集可能要重做</td><td>改一版、跑一轮、对着日志看</td></tr>
+  <tr><td>风险</td><td>不可逆：旧模型的失败经验在新模型上未必复现</td><td>可回滚：git 里就那一个 diff</td></tr>
+</table>
+
+<p>第三条最容易被忽略。换模型会把“为什么之前不行”的知识清空一次：那些踩过的坑、那条工具参数写错的教训，在新模型上不一定还存在，于是你不得不重跑一遍相同的地雷。</p>
+
+<h2>二、四个旋钮，按性价排序</h2>
+
+<p><b>1. 上下文组织（回报最高）</b>。同一条信息放在系统提示、用户轮、还是工具返回值里，模型对它的服从度不同。把约束放进它必须逐字执行的位置（例如输出格式模板），把背景放松到可读的位置（参考材料），比同样的文字抄三遍有效。</p>
+
+<p><b>2. 工具边界（次高）</b>。一个能一次做完的复合工具，胜过五个必须手动串起来的细粒度工具。工具返回的粒度和错误信息质量，直接决定它能不能自己纠错。</p>
+
+<p><b>3. 验证回路（稳）</b>。把“做完了”变成“跑通了”——任何能机械校验的东西（可重算的指标、schema、单元测试）都应该回给模型，而不是靠人读日志。</p>
+
+<p><b>4. 提示措辞（最便宜，也最不稳定）</b>。同样的意思换三种说法，效果差异很大且不可预测；它的回报率高，但持久性差。措辞是最轻的旋钮，也是最容易造成“似乎变好了”幻觉的旋钮。</p>
+
+<h2>三、为什么改外围能改行为</h2>
+
+<p>因为模型是一个条件概率机，而 harness 改的就是“条件”。你没有换掉那套知识，只是换了它在什么上下文里被唤醒、以什么粒度被要求输出、失败后收到什么信号。这三件事变了，输出的分布就会变。</p>
+
+<p>Essay 001 里那句“约束比能力更决定上限”，工程版本就是这个：模型不是不会，而是没被放到能表现的位置上。一个总是输出半个 JSON 的模型，往往不是能力不够，而是没人告诉它“要么完整，要么明确报错”。</p>
+
+<blockquote>一个可用的判据：如果同一份任务、同一个 harness、只换模型，结果就变好——那是模型问题；如果同一模型、只换 harness，结果就变好——那是你一直在错的地方。</blockquote>
+
+<h2>四、什么时候还是得换模型</h2>
+
+<ul>
+  <li><b>任务需要没有的知识。</b> harness 只能重组已有能力，不能凭空注入领域知识。</li>
+  <li><b>需要很长的可靠推理链。</b>链越长，单步误差乘起来越不可控；这是模型本身的上限问题。</li>
+  <li><b>harness 已调到边际收益为零。</b>所有廉价旋钮都拧到底了，只剩换引擎。</li>
+</ul>
+
+<h2>五、三个陷阱</h2>
+
+<p><b>对评测过拟合。</h3> 为某一类任务专门调出的上下文结构，会在另一类任务上变差。判断方法很简单：拿三份不同来源的任务轮着跑，而不是反复调同一份。</p>
+
+<p><b>用约束掩盖能力不足。</b> 把任务拆得足够碎、格式卡得足够死，模型看起来“很稳”——但你只是把难度转移给了手写代码。适度的不确定性是健康的。</p>
+
+<p><b>抽象过度。</b> 为了通用而堆出的多层包装，最后没人能说清哪一层在起作用；改一个 bug 要改三层，回滚也变得不可能。</p>
+
+<div class="callout">
+  <b>一句话概括：</b>harness 是便宜的杠杆，但杠杆有支点。支点没找对，花更多的钱去换引擎，也只是把错误放大得更快。
+</div>
+
+<p>这篇接着 <a class="inline" href="essay-harness.html">Essay 001</a> 往下写；相关代码路在 <a class="inline" href="https://github.com/AWEsome639/shihai-harness">shihai-harness</a>。</p>
+
+<footer>
+  <span>Essays · 2026</span>
+  <span><a href="essays.html">← 全部文章与待写队列</a></span>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"改 harness 比换模型便宜","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"image":"https://aka.doubaocdn.com/s/ZlHqk2R0nA","mainEntityOfPage":"https://awesome639.github.io/essay-harness-cost.html","description":"换模型是买一个更好的策略，改 harness 是改世界给这个策略的形状。"}
+</script>
+</body>
+</html>

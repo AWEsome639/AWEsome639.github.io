@@ -12,6 +12,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://awesome639.github.io/now.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/ivw1UqvP5Z</image:loc>
+      <image:title>环上三处节点各有一点光</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://awesome639.github.io/projects.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>

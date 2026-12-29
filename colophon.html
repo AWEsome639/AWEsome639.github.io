@@ -83,7 +83,7 @@ footer a:hover{color:var(--mint)}
 
 <header>
   <h1>这一站怎么长出来的</h1>
-  <p class="lede">十三个页面不是一次画完的，是一条一条改出来的。这一页把底子写在明面上：用什么颜色、图守哪几条规矩、一次推送怎么算对、台账为什么拆成一页一页。</p>
+  <p class="lede">十四个页面不是一次画完的，是一条一条改出来的。这一页把底子写在明面上：用什么颜色、图守哪几条规矩、一次推送怎么算对、台账为什么拆成一页一页。</p>
 </header>
 
 <h2><span>01</span>底子：三种颜色与一条细线</h2>
@@ -118,19 +118,19 @@ footer a:hover{color:var(--mint)}
 <h2><span>03</span>一次推送，怎么算「对了」</h2>
 <p>改页面没有局部补丁，改一个字符也要整篇重推。整篇重推最怕的不是慢，是手滑：中文长文里掉一个偏旁，或者把一个常用字顺手换成了同义的另一个，读起来一样通顺，看 diff 才发现动了不该动的地方。所以每轮固定三步：</p>
 <ol>
-  <li><b>先取基准。</b>把线上那一份原样拉下来当基准稿，跟本地副本比一次，确认两边一致再动手。</li>
+  <li><b>先取基准。</b>将线上那一份原样拉下来当基准稿，跟本地副本比一次，确认两边一致再动手。</li>
   <li><b>现算哈希。</b>用 <code>git hash-object</code> 在基准稿上算出真正的 blob 哈希，不凭记忆填、不填短码、不填没算过的值——填错服务端会直接拒。</li>
-  <li><b>拿回执对字节。</b>推送回执会带一个 content 哈希和一个字节数。本地新稿哈希与回执逐字相同、字节数也相同，才算逐字节一致；不同就按 commit 号把文件拉回来，对着基准 diff，只看「多出来的」是不是预期那几行。</li>
+  <li><b>拿回执对字节。</b>推送回执会带一个 content 哈希和一个字节数。本地新稿哈希与回执逐字相同、字节数也相同，才算逐字节一致；不同就按 commit 号将文件拉回来，对着基准 diff，只看「多出来的」是不是预期那几行。</li>
 </ol>
 <p class="dim">还有一条：页面的 main 分支读取常有几秒到几分钟的缓存滞后。刚推完就拉，可能拿到的是上一版——所以复核要用 commit 号，不用分支名。</p>
 
 <h2><span>04</span>台账为什么拆成一页一页</h2>
-<p>主台账从第一轮记到现在已经四千多行、四万多字节。每次改动都要把它整篇重推一遍，成本不只是编辑器里的字数，还有任何一处手误都可能让线上那份变形。于是从第三十六轮起改成双轨：主台账继续留着，另外每一轮单独留一份短文件。</p>
+<p>主台账从第一轮记到现在已经四千多行、四万多字节。每次改动都要将它整篇重推一遍，成本不只是编辑器里的字数，还有任何一处手误都可能让线上那份变形。于是从第三十六轮起改成双轨：主台账继续留着，另外每一轮单独留一份短文件。</p>
 <table>
   <thead><tr><th>放在哪</th><th>写什么</th><th>覆盖</th></tr></thead>
   <tbody>
     <tr><td>主台账</td><td>每轮的改动、待办池、约束清单、图片底库</td><td>第 1 轮起</td></tr>
-    <tr><td><code>rounds/round-NN.md</code></td><td>这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，现二十八份</td></tr>
+    <tr><td><code>rounds/round-NN.md</code></td><td>这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，现三十三份</td></tr>
     <tr><td><code>rounds/README.md</code></td><td>上面这些文件的索引与写法约定</td><td>随轮更新</td></tr>
   </tbody>
 </table>
@@ -139,6 +139,11 @@ footer a:hover{color:var(--mint)}
 <h2><span>05</span>十五分钟一格</h2>
 <p>这个站是每十五分钟改一次改出来的：一次触发至少落一个提交，能多做就多做，不做空转的巡检。改成这样之后，页面不再有「版本发布」这回事，只有一条一直往前的线——每一格都很小，合起来才看得出方向。</p>
 <p class="dim">所以这一页没有标日期，也没有版本号。它写的是规矩，规矩比日期长。</p>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/FAfJeKwUyg" alt="A hairline blue baseline across the frame with fourteen evenly spaced short ticks standing on it, three of them tipped with a small mint glow" loading="lazy">
+  <figcaption>一格十五分钟，一格只够做一件事；亮着的三格是最近三格，其余都在，只是不亮。</figcaption>
+</figure>
 
 <footer>
   <p>站点：<a href="https://awesome639.github.io/">awesome639.github.io</a> · 仓：<a href="repos.html">十三个公开仓</a> · 同一个人写的：<a href="essays.html">四篇 Essay</a></p>

@@ -8,11 +8,14 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://awesome639.github.io/essay-harness-cost.html">
 <meta property="og:title" content="改 harness 比换模型便宜">
-<meta property="og:description" content="工程上成立，认知上也成立。">
+<meta property="og:description" content="工程上成立，认知上也成立：换模型贵在钱、重测与不可逆三处，改 harness 便宜在文件、日志和一行 diff——附四个旋钮的性价比排序与三个陷阱。">
 <meta property="og:image" content="https://aka.doubaocdn.com/s/ZlHqk2R0nA">
 <meta property="og:image:alt" content="A re-arranged frame of thin rods around an unchanged core">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aka.doubaocdn.com/s/ZlHqk2R0nA">
+<meta name="twitter:title" content="改 harness 比换模型便宜">
+<meta name="twitter:description" content="换模型贵在钱、重测与不可逆，改 harness 便宜在文件、日志和一行 diff；四个旋钮按性价比排一排序。">
+<meta name="twitter:image:alt" content="A re-arranged frame of thin rods around an unchanged core">
 <meta name="theme-color" content="#0d0f12">
 <link rel="canonical" href="https://awesome639.github.io/essay-harness-cost.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -123,11 +126,16 @@
   <li><b>harness 已调到边际收益为零。</b>所有廉价旋钮都拧到底了，只剩换引擎。</li>
 </ul>
 
+<figure>
+  <img src="https://aka.doubaocdn.com/s/VDkKAETLaS" alt="A very thin horizontal bar resting on a small wedge fulcrum in a dark field, one end lifted with a spark of mint at its tip" loading="lazy">
+  <figcaption>杠杆的支点：换引擎只是加力，支点偏了，力的方向也跟着偏 —— 贵的那部分钱，往往花在错的力臂上。</figcaption>
+</figure>
+
 <h2>五、三个陷阱</h2>
 
 <p><b>对评测过拟合。</b> 为某一类任务专门调出的上下文结构，会在另一类任务上变差。判断方法很简单：拿三份不同来源的任务轮着跑，而不是反复调同一份。</p>
 
-<p><b>用约束掩盖能力不足。</b> 把任务拆得足够碎、格式卡得足够死，模型看起来“很稳”——但你只是把难度转移给了手写代码。适度的不确定性是健康的。</p>
+<p><b>用约束掩盖能力不足。</b> 将任务拆得足够碎、格式卡得足够死，模型看起来“很稳”——但你只是将难度转移给了手写代码。适度的不确定性是健康的。</p>
 
 <p><b>抽象过度。</b> 为了通用而堆出的多层包装，最后没人能说清哪一层在起作用；改一个 bug 要改三层，回滚也变得不可能。</p>
 
@@ -137,7 +145,7 @@
 </figure>
 
 <div class="callout">
-  <b>一句话概括：</b>harness 是便宜的杠杆，但杠杆有支点。支点没找对，花更多的钱去换引擎，也只是把错误放大得更快。
+  <b>一句话概括：</b>harness 是便宜的杠杆，但杠杆有支点。支点没找对，花更多的钱去换引擎，也只是将错误放大得更快。
 </div>
 
 <p>这篇接着 <a class="inline" href="essay-harness.html">Essay 001</a> 往下写；相关代码路在 <a class="inline" href="https://github.com/AWEsome639/shihai-harness">shihai-harness</a>。</p>

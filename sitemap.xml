@@ -122,6 +122,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://awesome639.github.io/colophon.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/y6vRvnF1H2</image:loc>
+      <image:title>一叠薄圆盘被一根细线穿过，每处穿孔透光</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://awesome639.github.io/onemore-privacy/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>

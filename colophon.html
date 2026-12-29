@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colophon · 这一站怎么长出来的 · Zile WANG</title>
+<meta name="description" content="这个站的底子：一套深炭蓝与薄荷绿的视觉语言、图片的五条规矩、一次推送怎么算对、以及台账为什么拆成每轮一个文件。">
+<link rel="canonical" href="https://awesome639.github.io/colophon.html">
+<meta name="theme-color" content="#0d0f12">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Colophon · 这一站怎么长出来的">
+<meta property="og:description" content="视觉语言、图片规矩、推送验法、台账结构——这个站不是画出来的，是一条一条改出来的。">
+<meta property="og:url" content="https://awesome639.github.io/colophon.html">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/y6vRvnF1H2">
+<meta property="og:image:alt" content="Thin translucent plates stacked under one vertical hairline that passes through each of them, mint light at every crossing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colophon · 这一站怎么长出来的 · Zile WANG">
+<meta name="twitter:description" content="视觉语言、图片规矩、推送验法、台账结构——一条一条改出来的站。">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/y6vRvnF1H2">
+<meta name="twitter:image:alt" content="Thin translucent plates stacked under one vertical hairline, mint light at every crossing">
+<style>
+:root{
+  --bg:#0d0f12; --panel:#12161c; --line:#1e2530;
+  --ink:#e7ecf4; --dim:#8b96a8; --blue:#3d6bff; --mint:#12d6c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;letter-spacing:.02em}
+nav a:hover{color:var(--mint)}
+nav a.here{color:var(--ink);border-bottom:1px solid var(--mint);padding-bottom:1px}
+header{padding:48px 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+.lede{color:var(--dim);font-size:15.5px;max-width:56ch;margin:0}
+h2{font-size:19px;margin:56px 0 12px;letter-spacing:.01em}
+h2 span{color:var(--blue);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+p{margin:0 0 14px;color:#d5dde8}
+p.dim{color:var(--dim)}
+figure{margin:28px 0 8px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#0a0c0f}
+figcaption{color:var(--dim);font-size:13px;margin-top:10px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:0 0 10px;color:#d5dde8}
+li b{color:var(--ink);font-weight:600}
+code{
+  font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--mint);background:#0a0c0f;border:1px solid var(--line);
+  padding:1px 5px;border-radius:4px;
+}
+table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+td:first-child{color:var(--ink);white-space:nowrap}
+td code{font-size:12.5px}
+.swatch{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 6px}
+.chip{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim)}
+.dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--line)}
+footer a:hover{color:var(--mint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <a href="/">首页</a>
+  <a href="projects.html">Projects</a>
+  <a href="writing.html">Writing</a>
+  <a href="essays.html">Essays</a>
+  <a href="stack.html">Stack</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="map.html">Map</a>
+  <a href="repos.html">Repos</a>
+  <a href="colophon.html" class="here">Colophon</a>
+</nav>
+
+<header>
+  <h1>这一站怎么长出来的</h1>
+  <p class="lede">十三个页面不是一次画完的，是一条一条改出来的。这一页把底子写在明面上：用什么颜色、图守哪几条规矩、一次推送怎么算对、台账为什么拆成一页一页。</p>
+</header>
+
+<h2><span>01</span>底子：三种颜色与一条细线</h2>
+<p>整套视觉只靠三样东西撑住：深炭蓝近黑的底、电蓝的细线、薄荷绿的一点光。颜色少，所以每一张图都能一眼认出是同一个人做的；线细，所以放大之后仍然干净。</p>
+<div class="swatch">
+  <span class="chip"><i class="dot" style="background:#0d0f12"></i>#0d0f12 底</span>
+  <span class="chip"><i class="dot" style="background:#3d6bff"></i>#3d6bff 线</span>
+  <span class="chip"><i class="dot" style="background:#12d6c4"></i>#12d6c4 光</span>
+</div>
+<p class="dim">薄荷绿在这套图里只干一件事：指出「就是这一处」。它不是装饰色，一处画面里只允许出现一次集中亮区，多了就散了。</p>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/y6vRvnF1H2" alt="Thin translucent plates stacked under one vertical hairline passing through each of them, mint light at every crossing" loading="lazy">
+  <figcaption>一根线穿过每一层：每层都要被穿过一次，才算真的看过了。</figcaption>
+</figure>
+
+<h2><span>02</span>图的五条规矩</h2>
+<ol>
+  <li><b>图里不放字。</b>不写字母、数字、标题、logo，也不写签名。画面上的文字最容易出错字，也最容易像别人的广告。</li>
+  <li><b>不出现真人、真实品牌、真实机构。</b>抽象几何就够了，不必借谁的脸。</li>
+  <li><b>一处亮，其余留白。</b>整张图只留一处薄荷绿，其余交给暗场和一道斜落的体积光。</li>
+  <li><b>一张图只在一个位置。</b>想再说一遍，就再做一张，不搬旧图去第二处。</li>
+  <li><b>图片靠短链热链，不在仓库里存二进制。</b>推文件只能推文本，PNG 会在编码那一步坏掉；所以图先落在 CDN，页面只放它的地址。</li>
+</ol>
+<p class="dim">这些短链是三十天左右的签名票据，不是永久地址。到期要换，换的那一轮在台账里记一笔，旧的一并换掉——所以这张表本身就是一份待维护的清单。本页这两张只在本页，不进图库；图库里那一百零五张各自也只有一处。</p>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/KX4OhkEois" alt="A hairline baseline with dense fine ticks, the last few lit mint under a soft beam" loading="lazy">
+  <figcaption>刻度越积越密，末端的亮是攒出来的，不是画上去的。</figcaption>
+</figure>
+
+<h2><span>03</span>一次推送，怎么算「对了」</h2>
+<p>改页面没有局部补丁，改一个字符也要整篇重推。整篇重推最怕的不是慢，是手滑：中文长文里掉一个偏旁，或者把一个常用字顺手换成了同义的另一个，读起来一样通顺，看 diff 才发现动了不该动的地方。所以每轮固定三步：</p>
+<ol>
+  <li><b>先取基准。</b>把线上那一份原样拉下来当基准稿，跟本地副本比一次，确认两边一致再动手。</li>
+  <li><b>现算哈希。</b>用 <code>git hash-object</code> 在基准稿上算出真正的 blob 哈希，不凭记忆填、不填短码、不填没算过的值——填错服务端会直接拒。</li>
+  <li><b>拿回执对字节。</b>推送回执会带一个 content 哈希和一个字节数。本地新稿哈希与回执逐字相同、字节数也相同，才算逐字节一致；不同就按 commit 号把文件拉回来，对着基准 diff，只看「多出来的」是不是预期那几行。</li>
+</ol>
+<p class="dim">还有一条：页面的 main 分支读取常有几秒到几分钟的缓存滞后。刚推完就拉，可能拿到的是上一版——所以复核要用 commit 号，不用分支名。</p>
+
+<h2><span>04</span>台账为什么拆成一页一页</h2>
+<p>主台账从第一轮记到现在已经四千多行、四万多字节。每次改动都要把它整篇重推一遍，成本不只是编辑器里的字数，还有任何一处手误都可能让线上那份变形。于是从第三十六轮起改成双轨：主台账继续留着，另外每一轮单独留一份短文件。</p>
+<table>
+  <thead><tr><th>放在哪</th><th>写什么</th><th>覆盖</th></tr></thead>
+  <tbody>
+    <tr><td>主台账</td><td>每轮的改动、待办池、约束清单、图片底库</td><td>第 1 轮起</td></tr>
+    <tr><td><code>rounds/round-NN.md</code></td><td>这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，现二十八份</td></tr>
+    <tr><td><code>rounds/README.md</code></td><td>上面这些文件的索引与写法约定</td><td>随轮更新</td></tr>
+  </tbody>
+</table>
+<p class="dim">拆开之后，单轮改动只碰一页短文件，出问题也只伤那一页；主台账的拆分单独占一轮做，不和页面改动混在一起——混在一起，出错就分不清是拆错了还是写错了。</p>
+
+<h2><span>05</span>十五分钟一格</h2>
+<p>这个站是每十五分钟改一次改出来的：一次触发至少落一个提交，能多做就多做，不做空转的巡检。改成这样之后，页面不再有「版本发布」这回事，只有一条一直往前的线——每一格都很小，合起来才看得出方向。</p>
+<p class="dim">所以这一页没有标日期，也没有版本号。它写的是规矩，规矩比日期长。</p>
+
+<footer>
+  <p>站点：<a href="https://awesome639.github.io/">awesome639.github.io</a> · 仓：<a href="repos.html">十三个公开仓</a> · 同一个人写的：<a href="essays.html">四篇 Essay</a></p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://awesome639.github.io/colophon.html#page",
+      "url": "https://awesome639.github.io/colophon.html",
+      "name": "Colophon · 这一站怎么长出来的",
+      "description": "视觉语言、图片规矩、推送验法、台账结构。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": "https://awesome639.github.io/#website" },
+      "author": { "@type": "Person", "name": "Zile WANG", "alternateName": "Andrew Oscar", "url": "https://github.com/AWEsome639" },
+      "about": ["站点视觉语言", "图片使用规矩", "文件推送的校验方法", "优化台账结构"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://awesome639.github.io/colophon.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://awesome639.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Colophon", "item": "https://awesome639.github.io/colophon.html" }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

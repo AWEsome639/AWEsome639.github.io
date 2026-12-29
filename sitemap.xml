@@ -1,75 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://awesome639.github.io/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/uWiolFZis6</image:loc>
+      <image:title>同心圆坐标系与斜切玻璃面板</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/projects.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/DducTCU4Yb</image:loc>
+      <image:title>透明薄片叠成档案抽屉，一层右侧透光带</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/writing.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/CK7S3KonNp</image:loc>
+      <image:title>横向展开的极薄长卷，细行线被扫过</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/stack.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/9bxIvAkZsE</image:loc>
+      <image:title>五个细线方框沿一条线排开，最末方框内一团光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/repos.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/PyBTV3Z6yL</image:loc>
+      <image:title>十三片极薄竖板立在细水平线上，左数第九片透光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/essays.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/ypcIrUoDYu</image:loc>
+      <image:title>层板上立一排细线薄片，一张泛光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/essay-payoff.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/RBWs9omT8i</image:loc>
+      <image:title>细曲线先陡后平，路上三枚刻度点泛光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/essay-harness.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/WoW3RpWSap</image:loc>
+      <image:title>细丝纤维网络向中心收拢成光核</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/essay-harness-cost.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/VoqsTAGmyR</image:loc>
+      <image:title>水平面板上四枚细线旋钮，第四枚内部透光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/essay-gates.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/1OZB8S6Oc0</image:loc>
+      <image:title>三层矩形框等距嵌套，最内层内壁透光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/gallery.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/9cqLWYAr0c</image:loc>
+      <image:title>玻璃方片按列排成档案墙，一列末段透光</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://awesome639.github.io/map.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/BAWFhuzVU8</image:loc>
+      <image:title>薄半透明卡阵墙悬浮暗场，三处泛光</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://awesome639.github.io/onemore-privacy/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://aka.doubaocdn.com/s/G9RlvyIN62</image:loc>
+      <image:title>封闭透明空盒，外部光线在边界处停下</image:title>
+    </image:image>
   </url>
 </urlset>

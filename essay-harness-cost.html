@@ -59,10 +59,15 @@
   <p class="sub">工程上成立，认知上也成立 · 2026-12-28 · Zile WANG（王子乐）</p>
   <nav>
     <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="writing.html">Writing</a>
     <a href="essays.html">Essays</a>
     <a href="essay-harness.html">Essay 001</a>
-    <a href="writing.html">Writing</a>
+    <a href="stack.html">Stack</a>
     <a href="gallery.html">Gallery</a>
+    <a href="map.html">Map</a>
+    <a href="repos.html">Repos</a>
+    <a href="https://github.com/AWEsome639">GitHub</a>
   </nav>
 </header>
 
@@ -78,7 +83,7 @@
 <h2>一、贵的三个地方</h2>
 
 <table>
-  <tr><th>成本</td><th>换模型</th><th>改 harness</th></tr>
+  <tr><th>成本</th><th>换模型</th><th>改 harness</th></tr>
   <tr><td>钱</td><td>按 token 计费，长期任务上是硬开支</td><td>近乎零；最多多几次工具调用</td></tr>
   <tr><td>时间</td><td>行为重测、提示重调、评测集可能要重做</td><td>改一版、跑一轮、对着日志看</td></tr>
   <tr><td>风险</td><td>不可逆：旧模型的失败经验在新模型上未必复现</td><td>可回滚：git 里就那一个 diff</td></tr>
@@ -95,6 +100,11 @@
 <p><b>3. 验证回路（稳）</b>。把“做完了”变成“跑通了”——任何能机械校验的东西（可重算的指标、schema、单元测试）都应该回给模型，而不是靠人读日志。</p>
 
 <p><b>4. 提示措辞（最便宜，也最不稳定）</b>。同样的意思换三种说法，效果差异很大且不可预测；它的回报率高，但持久性差。措辞是最轻的旋钮，也是最容易造成“似乎变好了”幻觉的旋钮。</p>
+
+<figure>
+  <img src="https://aka.doubaocdn.com/s/VoqsTAGmyR" alt="A very thin translucent panel in a dark field with four minimal hairline knobs along a line, the rightmost lit mint from within">
+  <figcaption>四个旋钮排在同一条线上：左边几个拧一下要付代价，最右边那枚最便宜，也确实最亮、最容易骗自己。</figcaption>
+</figure>
 
 <h2>三、为什么改外围能改行为</h2>
 
@@ -114,7 +124,7 @@
 
 <h2>五、三个陷阱</h2>
 
-<p><b>对评测过拟合。</h3> 为某一类任务专门调出的上下文结构，会在另一类任务上变差。判断方法很简单：拿三份不同来源的任务轮着跑，而不是反复调同一份。</p>
+<p><b>对评测过拟合。</b> 为某一类任务专门调出的上下文结构，会在另一类任务上变差。判断方法很简单：拿三份不同来源的任务轮着跑，而不是反复调同一份。</p>
 
 <p><b>用约束掩盖能力不足。</b> 把任务拆得足够碎、格式卡得足够死，模型看起来“很稳”——但你只是把难度转移给了手写代码。适度的不确定性是健康的。</p>
 
@@ -128,6 +138,7 @@
 
 <footer>
   <span>Essays · 2026</span>
+  <span><a href="repos.html">十三个公开仓，一仓一行</a></span>
   <span><a href="essays.html">← 全部文章与待写队列</a></span>
 </footer>
 </div>

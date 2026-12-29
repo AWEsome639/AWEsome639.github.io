@@ -1,1 +1,231 @@
-<contents of new-projects.html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Zile WANG</title>
+<meta name="description" content="Complete repository index for Zile WANG (王子乐) — One More for HarmonyOS, data-science competitions, CAD2BIM research, OJ solutions, and engineering notes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awesome639.github.io/projects.html">
+<meta property="og:title" content="Projects · Zile WANG">
+<meta property="og:description" content="Every public repository in one place: games, competitions, research, and notes.">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/DducTCU4Yb">
+<meta property="og:image:alt" content="Transparent sheets stacked into drawers, one layer lit mint">
+<meta name="twitter:title" content="Projects · Zile WANG">
+<meta name="twitter:description" content="Every public repository in one place: games, competitions, research, and notes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/DducTCU4Yb">
+<meta name="theme-color" content="#0d0f12">
+<link rel="canonical" href="https://awesome639.github.io/projects.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#14181d; --line:#232a33; --fg:#e8edf3; --dim:#8b97a6;
+    --accent:#69a7ff; --accent2:#7ee0b8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:72px 24px 96px}
+  header{margin-bottom:32px}
+  h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:15.5px;margin:0;max-width:60ch}
+  .tag{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
+  nav.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  nav.links a{
+    color:var(--fg);text-decoration:none;border:1px solid var(--line);
+    background:var(--panel);padding:7px 13px;border-radius:8px;font-size:14px;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  nav.links a:hover{border-color:var(--accent);transform:translateY(-1px)}
+  nav.links a[aria-current]{border-color:var(--accent);color:var(--accent)}
+  figure.band{margin:0 0 44px;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+  figure.band img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  figure.band figcaption{color:var(--dim);font-size:13px;padding:11px 15px;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+     margin:52px 0 8px;font-weight:600}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 16px}
+  .repo{
+    border:1px solid var(--line);background:var(--panel);border-radius:12px;
+    padding:18px 20px;margin-bottom:12px;
+  }
+  .repo h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em}
+  .repo h3 a{color:var(--fg);text-decoration:none}
+  .repo h3 a:hover{color:var(--accent)}
+  .repo p{margin:0;color:var(--dim);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .chip{font:11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:4px 9px;letter-spacing:.02em}
+  footer{margin-top:64px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
+  footer a{color:var(--dim)}
+  .q{color:var(--accent2)}
+  @media (max-width:520px){h1{font-size:26px}.wrap{padding:52px 18px 72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="tag">Repository Index</p>
+    <h1>Projects</h1>
+    <p class="sub">
+      Every public repository, grouped by what it is. One repository holds one thing —
+      if a description needs two sentences, it should probably be two repositories.
+    </p>
+    <nav class="links">
+      <a href="./">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="writing.html">Writing</a>
+      <a href="essays.html">Essays</a>
+      <a href="stack.html">Stack</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="map.html">Map</a>
+      <a href="repos.html">Repos</a>
+      <a href="colophon.html">Colophon</a>
+      <a href="https://github.com/AWEsome639">GitHub</a>
+      <a href="mailto:12610701@mail.sustech.edu.cn">Email</a>
+    </nav>
+  </header>
+
+  <figure class="band">
+    <img src="https://aka.doubaocdn.com/s/DducTCU4Yb" alt="Transparent sheets stacked into drawers, one layer lit mint">
+    <figcaption>十三个公开仓，像一叠抽展：每层单独抽出来看，都是一个完整的东西。</figcaption>
+  </figure>
+
+  <h2>Shipped</h2>
+  <p class="hint">Products that are in use, not demos.</p>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/one-more">one-more</a></h3>
+    <p>355 mini-games for HarmonyOS, playable fully offline. Native ArkTS / ArkUI, 420 <code>.ets</code> files, 12 languages, dark mode. v2.0.1 shipped; v2.1.0 in progress toward 394 games and 18 languages.</p>
+    <div class="chips"><span class="chip">arkts</span><span class="chip">arkui</span><span class="chip">harmonyos</span><span class="chip">minigames</span><span class="chip">offline-first</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/onemore-privacy">onemore-privacy</a></h3>
+    <p>The privacy policy behind One More's "no tracking" claim — published so the claim can be checked, not just trusted.</p>
+    <div class="chips"><span class="chip">harmonyos</span><span class="chip">legal</span><span class="chip">privacy-policy</span></div>
+  </div>
+
+  <h2>Competitions</h2>
+  <p class="hint">Kaggle, Zindi, DrivenData, Tianchi — 84 entered, 18 with official rankings, best top 3.7%.</p>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/data-science-competitions">data-science-competitions</a></h3>
+    <p>Baselines, writeups and post-mortems across platforms. Includes the three lessons I keep re-learning after 84 competitions.</p>
+    <div class="chips"><span class="chip">kaggle</span><span class="chip">zindi</span><span class="chip">machine-learning</span><span class="chip">python</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/nfl-bdb-2027-university-track">nfl-bdb-2027-university-track</a></h3>
+    <p>NFL Big Data Bowl 2027 University Track: predicting regular-season performance from combine testing data, with reproducible code and a full writeup.</p>
+    <div class="chips"><span class="chip">big-data-bowl</span><span class="chip">sports-analytics</span><span class="chip">python</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/shihai-nfl-figs">shihai-nfl-figs</a></h3>
+    <p>Figures and charts behind the NFL write-up: coverage gaps, instrument comparison, attenuation, and the main relation.</p>
+    <div class="chips"><span class="chip">data-visualization</span><span class="chip">nfl</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/underwater-writeup">underwater-writeup</a></h3>
+    <p>Underwater Vessel Noise Challenge — research write-up plus a reproducible notebook.</p>
+    <div class="chips"><span class="chip">competition</span><span class="chip">jupyter-notebook</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/tianchi-sql-camp-notes">tianchi-sql-camp-notes</a></h3>
+    <p>Tianchi SQL camp notes: basic queries, aggregation, window functions — plus what went wrong the first time.</p>
+    <div class="chips"><span class="chip">sql</span><span class="chip">notes</span><span class="chip">data-analysis</span></div>
+  </div>
+
+  <h2>Research &amp; experiments</h2>
+  <p class="hint">Half-finished by design — the point is whether the method holds up, not whether it ships.</p>
+
+  <figure class="band">
+    <img src="https://aka.doubaocdn.com/s/lizktt7U1J" alt="A thin translucent board, left half covered in hairline grid lines, right half blank, mint glow where the lines stop">
+    <figcaption>半成品是设计的一部分：板面只刻了左半边，右半边刻意空着——所以看的是方法立不立得住，不是能不能上架。</figcaption>
+  </figure>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/cad2bim-work">cad2bim-work</a></h3>
+    <p>DXF drawings to IFC4 building models: layer-semantics recognition as the main route, render-extraction fallback, scored by symmetric-coverage F1 over eight semantic occupancy categories.</p>
+    <div class="chips"><span class="chip">cad</span><span class="chip">bim</span><span class="chip">dxf</span><span class="chip">ifc</span><span class="chip">geometry</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/cad2bim-task002">cad2bim-task002</a></h3>
+    <p>Task 002 snapshot: input drawing, reference point clouds, shared fairness utilities, and the scorer itself — kept separate so results stay comparable across attempts.</p>
+    <div class="chips"><span class="chip">point-cloud</span><span class="chip">ifc</span><span class="chip">python</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/shihai-harness">shihai-harness</a></h3>
+    <p>An autonomous agent harness for Google PLE: evaluation wiring, tool boundaries, and the failures that only show up at runtime.</p>
+    <div class="chips"><span class="chip">ai-agents</span><span class="chip">evaluation</span><span class="chip">llm</span></div>
+  </div>
+
+  <h2>Practice</h2>
+  <p class="hint">Solutions kept with derivations, so a wrong answer can be found later instead of re-guessed.</p>
+
+  <figure class="band">
+    <img src="https://aka.doubaocdn.com/s/MAbmtaykBx" alt="A hairline vertical axis carrying thin tag-like plates, one extra small tag lit mint">
+    <figcaption>每份解法旁边都多挂一枚小标签：那是推导。回头找错的时候，先看备注，再重算。</figcaption>
+  </figure>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/oj-solutions">oj-solutions</a></h3>
+    <p>LibreOJ / Hydro / UOJ solutions in C++14 with derivation comments; the two frozen archives (Luogu, UOJ) are kept as evidence rather than deleted.</p>
+    <div class="chips"><span class="chip">competitive-programming</span><span class="chip">cpp</span><span class="chip">libreoj</span><span class="chip">hydro</span></div>
+  </div>
+
+  <h2>Stack</h2>
+  <p class="hint">四条流水线，每条都有一个验收点。</p>
+
+  <figure class="band">
+    <img src="https://aka.doubaocdn.com/s/R7KprIbJxZ" alt="Four thin pipes converging into a translucent plate lit mint">
+    <figcaption>写作、交付、竞赛、视觉：四条线各跑各的，最后都要落进同一块能被验收的板。</figcaption>
+  </figure>
+
+  <div class="repo">
+    <h3><a href="stack.html">Stack — four pipelines</a></h3>
+    <p>Not a tool list. Four pipelines and how each one closes: the typography gates on writing, the pre-flight checklist on shipping, the recomputation rule on competitions, the single visual language on graphics. Four acceptance points, one page.</p>
+    <div class="chips"><span class="chip">pipelines</span><span class="chip">acceptance</span><span class="chip">process</span></div>
+  </div>
+
+  <h2>Site &amp; profile</h2>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/AWEsome639.github.io">AWEsome639.github.io</a></h3>
+    <p>This site: home, this repository index, the writing archive, the essay series, the stack page and the visual gallery. Plain HTML, no framework, no build step.</p>
+    <div class="chips"><span class="chip">html</span><span class="chip">portfolio</span></div>
+  </div>
+
+  <div class="repo">
+    <h3><a href="https://github.com/AWEsome639/AWEsome639">AWEsome639</a></h3>
+    <p>The profile repository — the README you see on the GitHub profile page, plus the maintenance log behind it.</p>
+    <div class="chips"><span class="chip">profile-readme</span><span class="chip">about-me</span></div>
+  </div>
+
+  <figure class="band">
+    <img src="https://aka.doubaocdn.com/s/cbu1TRv0qP" alt="A row of thin glass plates standing on a blue line, the last one lifted out of its slot" loading="lazy">
+    <figcaption>交付不是把它留在架上，是把它从槽里抬出来：槽还描着边，空出来的地方留给下一片。</figcaption>
+  </figure>
+
+  <footer>
+    <span class="q">「碎片时间，来一局。」</span><br>
+    Pages: <a href="./">home</a> · <a href="projects.html">projects</a> · <a href="writing.html">writing</a> · <a href="essays.html">essays</a> · <a href="stack.html">stack</a> · <a href="gallery.html">gallery</a> · <a href="map.html">map</a> · <a href="repos.html">repos</a> · <a href="colophon.html">colophon</a><br>
+    Repository count and links mirror the public GitHub account · Last updated December 2026.
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Projects · Zile WANG","url":"https://awesome639.github.io/projects.html","inLanguage":"en","about":"13 public repositories, grouped into shipped products, competitions, research, practice, stack and site.","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/","sameAs":["https://github.com/AWEsome639"]},"hasPart":[{"@type":"SoftwareSourceCode","name":"one-more","codeRepository":"https://github.com/AWEsome639/one-more","description":"355 HarmonyOS mini-games, playable fully offline: 420 .ets files, 12 languages, v2.0.1 shipped.","programmingLanguage":"ArkTS"},{"@type":"SoftwareSourceCode","name":"onemore-privacy","codeRepository":"https://github.com/AWEsome639/onemore-privacy","description":"The privacy policy behind One More's no-tracking claim, published so the claim can be checked.","programmingLanguage":"HTML"},{"@type":"SoftwareSourceCode","name":"data-science-competitions","codeRepository":"https://github.com/AWEsome639/data-science-competitions","description":"Baselines, writeups and post-mortems across Kaggle, Zindi, DrivenData and Tianchi: 84 entered, 18 ranked.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"nfl-bdb-2027-university-track","codeRepository":"https://github.com/AWEsome639/nfl-bdb-2027-university-track","description":"NFL Big Data Bowl 2027 University Track: regular-season performance from combine testing data.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"shihai-nfl-figs","codeRepository":"https://github.com/AWEsome639/shihai-nfl-figs","description":"Figures and charts behind the NFL write-up.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"underwater-writeup","codeRepository":"https://github.com/AWEsome639/underwater-writeup","description":"Underwater Vessel Noise Challenge: research write-up plus a reproducible notebook.","programmingLanguage":"Jupyter Notebook"},{"@type":"SoftwareSourceCode","name":"tianchi-sql-camp-notes","codeRepository":"https://github.com/AWEsome639/tianchi-sql-camp-notes","description":"Tianchi SQL camp notes: queries, aggregation, window functions.","programmingLanguage":"SQL"},{"@type":"SoftwareSourceCode","name":"cad2bim-work","codeRepository":"https://github.com/AWEsome639/cad2bim-work","description":"DXF drawings to IFC4 building models, scored by symmetric-coverage F1.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"cad2bim-task002","codeRepository":"https://github.com/AWEsome639/cad2bim-task002","description":"Task 002 snapshot: input drawing, reference point clouds, fairness utilities and the scorer.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"shihai-harness","codeRepository":"https://github.com/AWEsome639/shihai-harness","description":"An autonomous agent harness for Google PLE: evaluation wiring and tool boundaries.","programmingLanguage":"Python"},{"@type":"SoftwareSourceCode","name":"oj-solutions","codeRepository":"https://github.com/AWEsome639/oj-solutions","description":"LibreOJ / Hydro / UOJ solutions in C++14 with derivation comments.","programmingLanguage":"C++"},{"@type":"SoftwareSourceCode","name":"AWEsome639.github.io","codeRepository":"https://github.com/AWEsome639/AWEsome639.github.io","description":"This site: plain HTML, no framework, no build step.","programmingLanguage":"HTML"},{"@type":"SoftwareSourceCode","name":"AWEsome639","codeRepository":"https://github.com/AWEsome639/AWEsome639","description":"The profile repository: README plus the maintenance log behind it.","programmingLanguage":"Markdown"}]}
+</script>
+</body>
+</html>

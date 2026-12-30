@@ -68,7 +68,7 @@ signed URLs valid for about 30 days, so a local copy of each is kept in `covers/
 in the profile repository; when a link expires it is replaced and the page is repushed.
 
 `sitemap.xml` declares sixteen URLs and, via `image:loc`, the covers each page
-actually carries — sixty-three images at the last count. The same page list is
+actually carries — sixty-four images at the last count. The same page list is
 written out line by line on `map.html`, and the round-by-round history sits in the
 profile repository under `docs/rounds/`.
 

@@ -70,6 +70,7 @@
     <a href="gallery.html">Gallery</a>
     <a href="map.html">Map</a>
     <a href="repos.html">Repos</a>
+    <a href="now.html">Now</a>
     <a href="colophon.html">Colophon</a>
     <a href="https://github.com/AWEsome639">GitHub</a>
   </nav>
@@ -144,6 +145,21 @@
   <figcaption>三层框一层套一层：最外面那层几乎不挡光（只是包装），最里面那层才决定结果——上面那三枚旋钮，大多拧的是外两层。</figcaption>
 </figure>
 
+<h2>六、「便宜一个数量级」在什么情况下不成立</h2>
+
+<p>这句话是我自己项目上的结论，不是通则。有三种情形它会失效，先讲清楚，比多举三个成功例子有用。</p>
+
+<table>
+  <tr><th>情形</th><th>结论</th><th>为什么</th></tr>
+  <tr><td>任务本身只有一两步</td><td>改 harness 不一定更便宜</td><td>短任务里，读文件、改文件、回滚的固定开销占了大头，而换模型省下的重测成本本来就很小。</td></tr>
+  <tr><td>改动会牵动评测集</td><td>便宜的前提消失</td><td>harness 一动，过去那批「跑通过」的记录就不再能直接比对；重建基线这一步常常比换模型更贵。</td></tr>
+  <tr><td>harness 是多人共享的</td><td>成本从钱转到协调</td><td>你改的是别人也在依赖的形状；每拧一个旋钮都要同步、复测、解释——这部分不计入账单，但确实存在。</td></tr>
+</table>
+
+<p>反过来说，判断该不该动手，有个比「贵不贵」更好用的问题：<b>这次改动能不能被一次回滚干净</b>。能，就先去改 harness；不能（比如要重做评测集、要说服三个人），那它和换模型其实是同一类支出，别再拿「便宜」说服自己。</p>
+
+<blockquote>便宜的不是「改文件」这个动作，而是「改错了也能退回来」。可逆性才是那个数量级差的来源。</blockquote>
+
 <div class="callout">
   <b>一句话概括：</b>harness 是便宜的杠杆，但杠杆有支点。支点没找对，花更多的钱去换引擎，也只是把错误放大得更快。
 </div>
@@ -158,7 +174,7 @@
 </div>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"改 harness 比换模型便宜","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"image":"https://aka.doubaocdn.com/s/ZlHqk2R0nA","mainEntityOfPage":"https://awesome639.github.io/essay-harness-cost.html","description":"换模型是买一个更好的策略，改 harness 是改世界给这个策略的形状。"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"改 harness 比换模型便宜","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"image":"https://aka.doubaocdn.com/s/ZlHqk2R0nA","mainEntityOfPage":"https://awesome639.github.io/essay-harness-cost.html","description":"换模型是买一个更好的策略，改 harness 是改世界给这个策略的形状。","dateModified":"2026-12-31"}
 </script>
 </body>
 </html>

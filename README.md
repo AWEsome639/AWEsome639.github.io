@@ -72,9 +72,30 @@ in the profile repository; when a link expires it is replaced and the page is re
 </p>
 
 `sitemap.xml` declares sixteen URLs and, via `image:loc`, the covers each page
-actually carries — sixty-seven images at the last count. The same page list is
+actually carries — sixty-eight images at the last count. The same page list is
 written out line by line on `map.html`, and the round-by-round history sits in the
 profile repository under `docs/rounds/`.
+
+## Where a change lands
+
+One edit is never one file. A new cover or a rewritten paragraph touches four
+places, in this order:
+
+1. The page itself — the `<img>` tag or the prose, plus the caption that describes
+   what the picture actually shows.
+2. `sitemap.xml` — the image gets its own `image:loc` entry under the page it sits
+   on, or the page's `lastmod` moves forward.
+3. The image count in the paragraph above — hand-written, and therefore the first
+   thing to drift.
+4. `covers/` in the profile repository, plus one file under `docs/rounds/` — the
+   only two places that survive an expired link or a push that went wrong.
+
+The count is the fragile one. No script checks it, so it is checked by pulling the
+sitemap and counting; that is why it sits here as a step rather than as a footnote.
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/Q1AAq0I7Me" width="100%" alt="Four hairline glass panes standing along one electric-blue rail, joined by four thin arcs passing left to right, the rightmost pane edged in mint">
+</p>
 
 ## Regenerating the writing index
 

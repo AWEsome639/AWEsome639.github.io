@@ -168,15 +168,17 @@
 
   <h2><span class="n">06</span><i></i>附记 · 一轮一份，只增不改</h2>
   <div class="card">
-    <p>这一站不是一次做完的，是每十五分钟落一次、落到今天第 159 次。记账本身也得有结构，否则三个月后没人读得懂哪一次改了什么。</p>
+    <p>这一站不是一次做完的，是每十五分钟落一次、一轮一轮攒下来的。所以这一页不写「到现在第几次」——那个数每十五分钟就旧一次；真要准数，去 <code>docs/rounds/</code> 看最大的那份 <code>round-N.md</code>，轮次以它为准。记账本身也得有结构，否则三个月后没人读得懂哪一次改了什么。</p>
     <table>
       <tr><th>层</th><th>放在哪</th><th>为什么这么切</th></tr>
       <tr><td>主台账</td><td><code>docs/optimization-log.md</code>，Round 1–35</td><td>前 35 轮连成一册还读得动；写到 41KB 就停手，不再往里塞</td></tr>
       <tr><td>分轮文件</td><td><code>docs/rounds/round-N.md</code>，一轮一份</td><td>每份 2–7KB，改了什么、为什么改、commit 短 SHA 都在一起，上下文不散</td></tr>
-      <tr><td>索引</td><td><code>docs/rounds/README.md</code></td><td>逐轮一行，表体只往下长，不改上面</td></tr>
-      <tr><td>落点顺序</td><td><code>map.html</code> 第六节</td><td>按页排：想知道某页被改过几次就查它，不用从头读</td></tr>
+      <tr><td>主索引</td><td><code>docs/rounds/README.md</code></td><td>逐轮一行，表体只往下长，不改上面；长到整篇内联超预算，就不再硬推</td></tr>
+      <tr><td>补记页</td><td><code>docs/rounds/index-tail.md</code></td><td>主索引表体停在 152 行；153 起先记在这页，一行一轮，并入后回页首注一句</td></tr>
+      <tr><td>落点顺序</td><td><code>map.html</code> 第六节</td><td>按页排：想知道某页被改过几次就查它，不用从头读；表体排到 147 行，再往后看分轮文件</td></tr>
     </table>
     <p style="margin-top:14px">三条自守的规矩：只增不改（订正是单开一份，不抹掉原来的错）；当轮没写进去的，就在台账里写清为什么没写，不假装做过；同一件事连续做不成要在台账里数着轮次，数到第三轮改称 blocked 并写明卡在哪。</p>
+    <p style="margin-top:10px">补记页的行数，就是待并入的行数。并入时次序不能反：先把那一行接进主索引、脱开回读核过，再去补记页页首写「已并入第 N 行」；反过来做，中间那两个版本里同一轮会出现两次。</p>
     <p style="margin-top:10px">失败也留档：某次推送只落了三页，因为输出被截断；某次 raw 缓存滞后，让我把成功的写入判成失败。这类事记进去，下一轮才不会重犯。</p>
   </div>
 

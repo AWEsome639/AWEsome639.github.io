@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://awesome639.github.io/stack.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Stack · 工具与技术栈","url":"https://awesome639.github.io/stack.html","description":"写作、交付、竞赛、视觉四条流水线，每条都从一个可复跑的验收点开始。","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/","sameAs":["https://github.com/AWEsome639","https://www.kaggle.com/andrewoscar","https://zindi.world/user/andrewoscar","https://orcid.org/0009-0003-6134-6996"]},"hasPart":[{"@type":"CreativeWork","name":"写作"},{"@type":"CreativeWork","name":"交付"},{"@type":"CreativeWork","name":"竞赛"},{"@type":"CreativeWork","name":"视觉"}]}
+{"@context":"https://schema.org","@type":"WebPage","name":"Stack · 工具与技术栈","url":"https://awesome639.github.io/stack.html","description":"写作、交付、竞赛、视觉四条流水线，每条都从一个可复跑的验收点开始。","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/","sameAs":["https://github.com/AWEsome639","https://www.kaggle.com/andrewoscar","https://zindi.world/user/andrewoscar","https://orcid.org/0009-0003-6134-6996"]},"hasPart":[{"@type":"CreativeWork","name":"写作"},{"@type":"CreativeWork","name":"交付"},{"@type":"CreativeWork","name":"竞赛"},{"@type":"CreativeWork","name":"视觉"},{"@type":"CreativeWork","name":"附记"}]}
 </script>
 <style>
   :root{--bg:#0d0f12;--panel:#14181d;--line:#232a33;--fg:#e8edf3;--dim:#8b97a6;
@@ -118,7 +118,7 @@
 
   <figure class="inline">
     <img src="https://aka.doubaocdn.com/s/oECSlVU40W" alt="A long hairline gate corridor of evenly spaced thin vertical bars, one short segment lit soft mint">
-    <figcaption>21/21 不是一句话，是二十道细栏杆逐一放行——亮的那一段，才是刚刚通过的那一条。</figcaption>
+    <figcaption>21/21 不是一句话，是二十道细栗杆逐一放行——亮的那一段，才是刚刚通过的那一条。</figcaption>
   </figure>
 
   <h2><span class="n">03</span><i></i>竞赛 · 报名多不等于赢得多</h2>
@@ -143,6 +143,7 @@
     <p>所有配图共用一套语言：深炭蓝近黑底 <span class="k">#0d0f12</span>、电蓝 <span class="k">#3d6bff</span> 与薄荷绿 <span class="k">#12d6c4</span>、极细的几何线稿、柔和的体积光、大面积留白。</p>
     <p>三条硬规矩：图里不放任何文字、字母、数字、logo 或签名——错字和侵权都从这儿来；同一张图不重复用两次——每页的图得真说明那一页；短链是会过期的签名票据，所以本地留一份备份，到期就换。</p>
     <p>图不是装饰。一张图只干一件事：让人在三秒内知道这页在讲什么形状的东西。</p>
+    <p style="margin-top:10px">这套语言到 2026 年 12 月底收了口：图不再按轮次铺，只在读者真会看、且非得一张图才说得清的时候补一张。铺满一页容易，少一张却要说得出来为什么。</p>
   </div>
 
   <figure class="inline">
@@ -164,6 +165,20 @@
     <img src="https://aka.doubaocdn.com/s/VFVfL8VSZv" alt="A thin gate of vertical bars standing ajar, a small patch of mint light on the ground beyond it">
     <figcaption>门禁到 §02 为止，门后这一格空着：它不验收过去，只验收下一轮。</figcaption>
   </figure>
+
+  <h2><span class="n">06</span><i></i>附记 · 一轮一份，只增不改</h2>
+  <div class="card">
+    <p>这一站不是一次做完的，是每十五分钟落一次、落到今天第 159 次。记账本身也得有结构，否则三个月后没人读得懂哪一次改了什么。</p>
+    <table>
+      <tr><th>层</th><th>放在哪</th><th>为什么这么切</th></tr>
+      <tr><td>主台账</td><td><code>docs/optimization-log.md</code>，Round 1–35</td><td>前 35 轮连成一册还读得动；写到 41KB 就停手，不再往里塞</td></tr>
+      <tr><td>分轮文件</td><td><code>docs/rounds/round-N.md</code>，一轮一份</td><td>每份 2–7KB，改了什么、为什么改、commit 短 SHA 都在一起，上下文不散</td></tr>
+      <tr><td>索引</td><td><code>docs/rounds/README.md</code></td><td>逐轮一行，表体只往下长，不改上面</td></tr>
+      <tr><td>落点顺序</td><td><code>map.html</code> 第六节</td><td>按页排：想知道某页被改过几次就查它，不用从头读</td></tr>
+    </table>
+    <p style="margin-top:14px">三条自守的规矩：只增不改（订正是单开一份，不抹掉原来的错）；当轮没写进去的，就在台账里写清为什么没写，不假装做过；同一件事连续做不成要在台账里数着轮次，数到第三轮改称 blocked 并写明卡在哪。</p>
+    <p style="margin-top:10px">失败也留档：某次推送只落了三页，因为输出被截断；某次 raw 缓存滞后，让我把成功的写入判成失败。这类事记进去，下一轮才不会重犯。</p>
+  </div>
 
   <footer>
     <span class="q">「没有验收点的进度，不算进度。」</span><br>

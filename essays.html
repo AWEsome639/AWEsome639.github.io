@@ -51,6 +51,13 @@
   ul.queue li{border-bottom:1px solid var(--line);padding:14px 2px;color:#d5dde7;font-size:15px}
   ul.queue li b{color:var(--fg);font-weight:600}
   ul.queue li span{display:block;color:var(--dim);font-size:13.5px;margin-top:4px}
+  table.sum{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14.5px}
+  table.sum th{text-align:left;color:var(--dim);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:8px 10px}
+  table.sum td{border-bottom:1px solid var(--line);padding:9px 10px;color:#d5dde7;vertical-align:top;line-height:1.6}
+  table.sum td:first-child{color:var(--accent2);font-size:13px;letter-spacing:.06em;white-space:nowrap}
+  table.sum tr:last-child td{border-bottom:0}
+  table.sum a{color:var(--accent);text-decoration:none}
+  table.sum a:hover{text-decoration:underline}
   footer{margin-top:64px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:20px}footer a{color:var(--dim)}
 </style>
 </head>
@@ -125,15 +132,31 @@
   </p>
 </div>
 
+<h2>一页速览</h2>
+
+<p class="sub" style="margin:0 0 16px">这张表是给「只想挑一篇」的人用的：每篇只留一句判断、落点和入口，细节都在各自的页里。</p>
+
+<table class="sum">
+  <thead>
+    <tr><th>编号</th><th>这句判断</th><th>落点</th><th>入口</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>001</td><td>意识是正在跑的策略，脑结构是让它能跑、能记事、能动手的外围</td><td>8 行映射表 · Issue #1</td><td><a href="essay-harness.html">从映射表进</a></td></tr>
+    <tr><td>002</td><td>换模型是买更好的策略，改 harness 是改世界给策略的形状</td><td>四个旋钮的性价比排序</td><td><a href="essay-harness-cost.html">从四个旋钮进</a></td></tr>
+    <tr><td>003</td><td>一个人也守得住的闸门，必须先能复算</td><td>one-more #4 · 三层闸门</td><td><a href="essay-gates.html">从硬门进</a></td></tr>
+    <tr><td>004</td><td>报名是投入、名次是产出，两者不共线</td><td>84 场报名 · 18 个名次</td><td><a href="essay-payoff.html">从三个判据进</a></td></tr>
+  </tbody>
+</table>
+
 <h2>How to read them</h2>
 
 <p class="sub" style="margin:0 0 16px">四篇有先后：前三篇是同一条线的三段，第四篇换了题目，用的是同一套判据。</p>
 
 <ul class="reading">
-  <li><b>001 → 002</b><span>先拿类比当设计图（分层与所有权），再将它换算成成本：哪一层值得改、改一次要付多少。</span></li>
+  <li><b>001 → 002</b><span>先拿类比当设计图（分层与所有权），再将将它换算成成本：哪一层值得改、改一次要付多少。</span></li>
   <li><b>002 → 003</b><span>成本算清之后，问题变成「我怎么知道它还在工作」：三层闸门，以及数字必须有出处。</span></li>
   <li><b>003 → 004</b><span>最后换到记录本身：一份报名多、名次少的履历该怎么读，什么时候值得再来一场。</span></li>
-  <li><b>倒着读也行</b><span>004 → 001 是把结论往回拆；四篇的轴只有一根，从哪一端进去都能走到另一端。</span></li>
+  <li><b>倒着读也行</b><span>004 → 001 是将结论往回拆；四篇的轴只有一根，从哪一端进去都能走到另一端。</span></li>
 </ul>
 
 <figure class="banner">
@@ -156,6 +179,16 @@
   <img src="https://aka.doubaocdn.com/s/3a6UVDEHyR" alt="Four thin transparent panes fanning open from a shared corner on one faint baseline, the outermost one lit mint" loading="lazy">
   <figcaption style="color:var(--dim);font-size:13.5px;margin-top:10px">四片薄页从同一个角扇开，每片只刻一道线，最外那片先透光——四个部件，每篇各写一遍。</figcaption>
 </figure>
+
+<h2>三种误读</h2>
+
+<p class="sub" style="margin:0 0 16px">四篇最容易被读坏的地方不在论证，在部件：将部件当成了结论。</p>
+
+<ul class="reading">
+  <li><b>将类比当结论</b><span>「意识是 Agent」讲的是分工与所有权，不是断言意识真能这样实现。读到映射表就合页，等于只拿走了比喻，没拿走能拧的旋钮。</span></li>
+  <li><b>跳过塌陷那一段</b><span>每篇都写了类比在哪一步断掉，那几句往往最短，也最容易被划过去。断点正好是下一篇的入口，四篇的顺序就是这么接起来的。</span></li>
+  <li><b>将推论当承诺</b><span>三篇落到的都是「改哪一层、改一次大概付多少、怎么知道它生效」，不是「改了就一定更好」。效果得自己复算一遍。</span></li>
+</ul>
 
 <h2>Queue</h2>
 
@@ -183,7 +216,7 @@
 
 </div>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Essays","url":"https://awesome639.github.io/essays.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"hasPart":[{"@type":"BlogPosting","headline":"84 场报名，18 个名次","description":"竞赛的收益不是直线：前二十场换流程，中段换手法，后段换判据。","url":"https://awesome639.github.io/essay-payoff.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"意识是 Agent，脑结构是 Harness","description":"将意识看作策略、脑结构看作外围结构：8 行映射表与四处类比塌陷。","url":"https://awesome639.github.io/essay-harness.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"改 harness 比换模型便宜","description":"换模型是买更好的策略，改 harness 是改世界的形状：四个旋钮的性价比。","url":"https://awesome639.github.io/essay-harness-cost.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"355 款游戏的验收闸门","description":"三层闸门与可复算点：一个人怎么知道近四百款游戏还是好的。","url":"https://awesome639.github.io/essay-gates.html","datePublished":"2026-12-28"}]}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Essays","url":"https://awesome639.github.io/essays.html","inLanguage":"zh-CN","numberOfItems":4,"dateModified":"2026-12-31","author":{"@type":"Person","name":"Zile WANG","alternateName":"王子乐","url":"https://awesome639.github.io/"},"hasPart":[{"@type":"BlogPosting","headline":"84 场报名，18 个名次","description":"竞赛的收益不是直线：前二十场换流程，中段换手法，后段换判据。","url":"https://awesome639.github.io/essay-payoff.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"意识是 Agent，脑结构是 Harness","description":"将意识看作策略、脑结构看作外围结构：8 行映射表与四处类比塌陷。","url":"https://awesome639.github.io/essay-harness.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"改 harness 比换模型便宜","description":"换模型是买更好的策略，改 harness 是改世界的形状：四个旋钮的性价比。","url":"https://awesome639.github.io/essay-harness-cost.html","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"355 款游戏的验收闸门","description":"三层闸门与可复算点：一个人怎么知道近四百款游戏还是好的。","url":"https://awesome639.github.io/essay-gates.html","datePublished":"2026-12-28"}]}
 </script>
 </body>
 </html>

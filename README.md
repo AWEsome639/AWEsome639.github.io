@@ -95,7 +95,7 @@ regenerated `writing.html` together with any note changes.
 byte-for-byte; every note carries the `notes:*` label of its series section;
 and the note count written by hand on `index.html` ("N notes across 8 series",
 "Browse all N notes") and on the profile README ("一共 **N 篇**") equals the
-actual number of notes. Note #41 was added without updating those pages, so
+actual number of notes. Note #41 was added without updating those two pages, so
 the count check was added to catch that class of drift.
 
 ## License

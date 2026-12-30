@@ -80,6 +80,7 @@ footer a:hover{color:var(--mint)}
   <a href="map.html">Map</a>
   <a href="repos.html">Repos</a>
   <a href="colophon.html" class="here">Colophon</a>
+  <a href="now.html">Now</a>
   <a href="https://github.com/AWEsome639">GitHub</a>
 </nav>
 
@@ -155,6 +156,20 @@ footer a:hover{color:var(--mint)}
   <img src="https://aka.doubaocdn.com/s/FAfJeKwUyg" alt="A hairline blue baseline across the frame with fourteen evenly spaced short ticks standing on it, three of them tipped with a small mint glow" loading="lazy">
   <figcaption>一格十五分钟，一格只够做一件事；亮着的三格是最近三格，其余都在，只是不亮。</figcaption>
 </figure>
+
+<h2><span>06</span>十六页之间，谁缺哪颗胶囊</h2>
+<p>前面那些轮都在往页面里添东西，到第一百九十一轮才回过头横向看了一次：同一颗胶囊，十六页里谁有、谁没有。取法是现算的——将十六个页面的 <code>&lt;nav&gt;</code> 里所有 <code>&lt;a href&gt;</code> 抠出来，与十一页的标准集对一遍，缺哪颗记哪颗。</p>
+<table>
+  <thead><tr><th>页</th><th>导航几条</th><th>缺哪颗</th></tr></thead>
+  <tbody>
+    <tr><td>index · projects · onemore · essays · stack · map · repos · 404</td><td>11–16</td><td>不缺</td></tr>
+    <tr><td>colophon · 这一页</td><td>十二条</td><td>补上 Now 之后不缺</td></tr>
+    <tr><td><code>gallery.html</code></td><td>九条</td><td>One More · Now</td></tr>
+    <tr><td><code>writing.html</code></td><td>九条</td><td>One More · Colophon · Now</td></tr>
+  </tbody>
+</table>
+<p class="dim">第一版还多报了五页「缺 Home」，那是脚本自己的毛病：<code>projects</code>、<code>essays</code>、<code>now</code>、<code>404</code> 的首页链接写作 <code>./</code>，<code>colophon</code> 写作 <code>/</code>，而那一版只留 <code>.html</code> 结尾的，五页的 Home 就整颗被漏数了。加上这两种写法重跑一遍，缺的从九颗收到六颗，真缺口只剩两页——对照表的第一版，常常在说脚本的错。</p>
+<p class="dim">剩下两页卡在同一处：<code>writing.html</code> 两万九千字节、<code>gallery.html</code> 三万五千字节，都得分几次才能整篇写出去。所以先补在这一页，那两页等体量那关过去再补——不是忘了。</p>
 
 <footer>
   <p>站点：<a href="https://awesome639.github.io/">awesome639.github.io</a> · 仓：<a href="repos.html">十三个公开仓</a> · 同一个人写的：<a href="essays.html">四篇 Essay</a></p>

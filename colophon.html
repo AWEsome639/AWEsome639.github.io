@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colophon · 这一站怎么长出来的 · Zile WANG</title>
-<meta name="description" content="这个站的底子：一套深炭蓝与薄荷绿的视觉语言、图片的五条规矩、一次推送怎么算对、以及台账为什么拆成每轮一个文件。">
+<meta name="description" content="这个站的底子：一套深炭蓝与薄荷绿的视觉语言、图片的五条规矩、一次推送怎么算对、台账为什么拆成每轮一个文件、索引停行之后怎么补。">
 <link rel="canonical" href="https://awesome639.github.io/colophon.html">
 <meta name="theme-color" content="#0d0f12">
 <meta property="og:type" content="article">
@@ -72,6 +72,7 @@ footer a:hover{color:var(--mint)}
 <nav>
   <a href="/">首页</a>
   <a href="projects.html">Projects</a>
+  <a href="onemore.html">One More</a>
   <a href="writing.html">Writing</a>
   <a href="essays.html">Essays</a>
   <a href="stack.html">Stack</a>
@@ -79,11 +80,12 @@ footer a:hover{color:var(--mint)}
   <a href="map.html">Map</a>
   <a href="repos.html">Repos</a>
   <a href="colophon.html" class="here">Colophon</a>
+  <a href="https://github.com/AWEsome639">GitHub</a>
 </nav>
 
 <header>
   <h1>这一站怎么长出来的</h1>
-  <p class="lede">十四个页面不是一次画完的，是一条一条改出来的。这一页把底子写在明面上：用什么颜色、图守哪几条规矩、一次推送怎么算对、台账为什么拆成一页一页。</p>
+  <p class="lede">十六个页面不是一次画完的，是一条一条改出来的。这一页把底子写在明面上：用什么颜色、图守哪几条规矩、一次推送怎么算对、台账为什么拆成一页一页、索引停行之后又怎么接上。</p>
 </header>
 
 <h2><span>01</span>底子：三种颜色与一条细线</h2>
@@ -115,6 +117,8 @@ footer a:hover{color:var(--mint)}
   <figcaption>刻度越积越密，末端的亮是攒出来的，不是画上去的。</figcaption>
 </figure>
 
+<p class="dim">图的数量后来又收紧过一次：从「每轮落一两张」改成「读者会不会真去看这一张」。第 157 轮到第 162 轮一张新图也没有，图库就停在一百零五张——同一套语言里，第一百零一张并不比第五十张多说一件事，多出来的只是体积。真要补，就补在这一处非图说不清的时候，不按轮次凑。</p>
+
 <h2><span>03</span>一次推送，怎么算「对了」</h2>
 <p>改页面没有局部补丁，改一个字符也要整篇重推。整篇重推最怕的不是慢，是手滑：中文长文里掉一个偏旁，或者把一个常用字顺手换成了同义的另一个，读起来一样通顺，看 diff 才发现动了不该动的地方。所以每轮固定三步：</p>
 <ol>
@@ -130,11 +134,13 @@ footer a:hover{color:var(--mint)}
   <thead><tr><th>放在哪</th><th>写什么</th><th>覆盖</th></tr></thead>
   <tbody>
     <tr><td>主台账</td><td>每轮的改动、待办池、约束清单、图片底库</td><td>第 1 轮起</td></tr>
-    <tr><td><code>rounds/round-NN.md</code></td><td>这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，现三十九份</td></tr>
-    <tr><td><code>rounds/README.md</code></td><td>上面这些文件的索引与写法约定</td><td>随轮更新</td></tr>
+    <tr><td><code>rounds/round-N.md</code></td><td>这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，现一百二十八份</td></tr>
+    <tr><td><code>rounds/README.md</code></td><td>上面这些文件的索引与写法约定</td><td>第 152 轮止于表体</td></tr>
+    <tr><td><code>rounds/index-tail.md</code></td><td>索引停行之后逐轮补一行，等主索引一次并入</td><td>第 153 轮起</td></tr>
   </tbody>
 </table>
 <p class="dim">拆开之后，单轮改动只碰一页短文件，出问题也只伤那一页；主台账的拆分单独占一轮做，不和页面改动混在一起——混在一起，出错就分不清是拆错了还是写错了。</p>
+<p class="dim">索引也碰到过一次同样的墙：<code>rounds/README.md</code> 推到 38,895 字节，整篇一次内联输出超预算，连续三轮都没推成。后来换了做法，将「读者要每轮一行能反查」与「工具只能整篇写」两件事拆开：第 153 起先记在 <code>index-tail.md</code>，每轮收尾追加一行，一次几百字节，推不坏；主索引等到合适的时候把那几行按序并入，并入后在补记页注一句。短文件的意义就在这里——它不解决问题，它只让问题变小到能一次做完。</p>
 <figure>
   <img src="https://aka.doubaocdn.com/s/kmMQTI0NF8" alt="One long continuous strip above a row of short separate plates" loading="lazy">
   <figcaption>上面那条长的整篇留着不动，下面这排短的每轮一张；拆开的意思不是分家，是让每一轮只碰一小块。</figcaption>
@@ -164,11 +170,11 @@ footer a:hover{color:var(--mint)}
       "@id": "https://awesome639.github.io/colophon.html#page",
       "url": "https://awesome639.github.io/colophon.html",
       "name": "Colophon · 这一站怎么长出来的",
-      "description": "视觉语言、图片规矩、推送验法、台账结构。",
+      "description": "视觉语言、图片规矩、推送验法、台账结构、索引补记。",
       "inLanguage": "zh-CN",
       "isPartOf": { "@id": "https://awesome639.github.io/#website" },
       "author": { "@type": "Person", "name": "Zile WANG", "alternateName": "Andrew Oscar", "url": "https://github.com/AWEsome639" },
-      "about": ["站点视觉语言", "图片使用规矩", "文件推送的校验方法", "优化台账结构"]
+      "about": ["站点视觉语言", "图片使用规矩", "文件推送的校验方法", "优化台账结构", "配图口径", "索引补记"]
     },
     {
       "@type": "BreadcrumbList",

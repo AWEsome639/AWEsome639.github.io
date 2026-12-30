@@ -72,7 +72,7 @@ in the profile repository; when a link expires it is replaced and the page is re
 </p>
 
 `sitemap.xml` declares sixteen URLs and, via `image:loc`, the covers each page
-actually carries — sixty-five images at the last count. The same page list is
+actually carries — sixty-seven images at the last count. The same page list is
 written out line by line on `map.html`, and the round-by-round history sits in the
 profile repository under `docs/rounds/`.
 
@@ -95,7 +95,7 @@ regenerated `writing.html` together with any note changes.
 byte-for-byte; every note carries the `notes:*` label of its series section;
 and the note count written by hand on `index.html` ("N notes across 8 series",
 "Browse all N notes") and on the profile README ("一共 **N 篇**") equals the
-actual number of notes. Note #41 was added without updating those two pages, so
+actual number of notes. Note #41 was added without updating those pages, so
 the count check was added to catch that class of drift.
 
 ## License

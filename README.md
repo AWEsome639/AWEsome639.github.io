@@ -75,8 +75,12 @@ in the profile repository; when a link expires it is replaced and the page is re
   <img src="https://aka.doubaocdn.com/s/z9yslR8F9c" width="100%" alt="A run of translucent panes laid out in sequence, each thinner than the one before, the four panes at the right end mint at the inner edge, a single hairline blue line standing vertically through the whole run">
 </p>
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/9yCLIIawNZ" width="100%" alt="One long hairline electric-blue rail running the full width of the frame, a dense row of translucent panes standing along it, the run at the right end taller and thinner, the last four panes mint along the inner edge and top">
+</p>
+
 `sitemap.xml` declares sixteen URLs and, via `image:loc`, the covers each page
-actually carries — sixty-nine images at the last count. The same page list is
+actually carries — seventy images at the last count. The same page list is
 written out line by line on `map.html`, and the round-by-round history sits in the
 profile repository under `docs/rounds/`.
 

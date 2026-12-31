@@ -1,0 +1,74 @@
+name: now-index-265
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-265.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+
+          def d(b):
+              return base64.b64decode(b).decode('utf-8')
+
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          N = 'now.html'
+          n = io.open(N, encoding='utf-8').read()
+          assert len(n.encode()) == 21382
+          assert bl(N) == '2b49d1578873a3c6d1995681d69ab58fd632a961'
+          A1 = d('PGNvZGU+cm91bmQtMjYzLm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuozljYHlhavku73vvIk=')
+          A1N = d('PGNvZGU+cm91bmQtMjY0Lm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuozljYHkuZ3ku73vvIk=')
+          A2 = d('77yI5LiA55m+5LiA5Y2B5Zub6KGM44CB5LqU5LiH5LiA5Y2D5LiD55m+5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2MyDooYzvvIk=')
+          A2N = d('77yI5LiA55m+5LiA5Y2B5LqU6KGM44CB5LqU5LiH5LqM5Y2D5YWt55m+5LqU5Y2B5YWt5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2NCDooYzvvIk=')
+          assert n.count(A1) == 1
+          assert n.count(A2) == 1
+          n = n.replace(A1, A1N).replace(A2, A2N)
+          L = n.split('\n')
+          PRE = '<li><a class="round"'
+          K = 'round-260.md'
+          ks = [i for i, x in enumerate(L) if x.strip().startswith(PRE) and K in x]
+          assert len(ks) == 1
+          del L[ks[0]]
+          JJ = 'round-263.md'
+          js = [i for i, x in enumerate(L) if x.strip().startswith(PRE) and JJ in x]
+          assert len(js) == 1
+          L[js[0] + 1:js[0] + 1] = [d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY0Lm1kIj48Yj5Sb3VuZCAyNjQ8L2I+44CA6KGl6K6w6aG1IDUwLDc4OSDihpIgNTEsNzAw44CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5Zub5p2h77yIPGNvZGU+ZDhlOWNiMjwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsNDA5IOKGkiA4OCw3NzLjgIHku73mlbDlj6XliLDkuoznmb7kuozljYHkuZ3ku73vvIg8Y29kZT40ZmUyZGI3PC9jb2RlPuOAgTxjb2RlPjVlNTY2ZDY8L2NvZGU+77yJ77ybTm93IDIxLDM4MuOAgemmlumhtSAxOSwzNDjvvIg8Y29kZT45NDc1OWU5PC9jb2RlPu+8iTwvYT48L2xpPg==')]
+          n = '\n'.join(L)
+          io.open(N, 'w', encoding='utf-8').write(n)
+          assert len(n.encode()) == 21423
+          assert bl(N) == 'b080d9cf1d7a26ae94ca3c2fe926f3313a56bbcc'
+
+          I = 'index.html'
+          i = io.open(I, encoding='utf-8').read()
+          assert len(i.encode()) == 19348
+          assert bl(I) == 'd17c45929e8fb9c1ea4ffcbb29b874afab043a08'
+          for o, v in ((d('5pyA6L+R5Y2B5LqM6L2u'), d('5pyA6L+R5Y2B5LiJ6L2u')), (d('5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2MyDooYzjgIHliLAgODgsNzcy77yIYDRmZTJkYjdg77yJ44CC'), d('5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2MyDooYzjgIHliLAgODgsNzcy77yIYDRmZTJkYjdg77yJ77ybUjI2NSDooaXorrDpobXooaXliLDnrKwgMjY0IOihjOOAgeS6lOS4h+S6jOWNg+WFreeZvuS6lOWNgeWFreWtl+iKgu+8iGA5NmJmNDNlYO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjQg6KGM44CB5YiwIDg5LDE5Mu+8iGA4NDUwODNlYO+8ieOAgg==')), (d('5bey5YiwIDIyOCDku73vvIhSMzbigJNSMjYz77yJ'), d('5bey5YiwIDIyOSDku73vvIhSMzbigJNSMjY077yJ'))):
+              assert i.count(o) == 1
+              i = i.replace(o, v)
+          i = i.replace(d('5YiG6L2u6K6w5b2V6KeB56ysIDI2MyDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjYzLm1kIj5yb3VuZC0yNjM8L2E+44CC'), d('5YiG6L2u6K6w5b2V6KeB56ysIDI2NCDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY0Lm1kIj5yb3VuZC0yNjQ8L2E+44CC'))
+          io.open(I, 'w', encoding='utf-8').write(i)
+          assert len(i.encode()) == 19496
+          assert bl(I) == 'f18b7f0f0c5523f13401e397a7486ce40a21f357'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: now ledger line and index latest to R265"
+          git push

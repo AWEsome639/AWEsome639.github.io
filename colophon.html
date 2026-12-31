@@ -158,18 +158,18 @@ footer a:hover{color:var(--mint)}
 </figure>
 
 <h2><span>06</span>十六页之间，谁缺哪颗胶囊</h2>
-<p>前面那些轮都在往页面里添东西，到第一百九十一轮才回过头横向看了一次：同一颗胶囊，十六页里谁有、谁没有。取法是现算的——将十六个页面的 <code>&lt;nav&gt;</code> 里所有 <code>&lt;a href&gt;</code> 抠出来，与十一页的标准集对一遍，缺哪颗记哪颗。</p>
+<p>前面那些轮都在往页面里添东西，到第一百九十一轮才回过头横向看了一次：同一颗胶囊，十六页里谁有、谁没有。取法是现算的——将十六个页面的 <code>&lt;nav&gt;</code> 里所有 <code>&lt;a href&gt;</code> 抠出来，与十一页的标准集对一遍，缺哪颗记哪颗。第 254 轮将两页补齐之后又现算了一遍，表里那两行随之改成「九条 → 十一条」与「九条 → 十二条」。</p>
 <table>
   <thead><tr><th>页</th><th>导航几条</th><th>缺哪颗</th></tr></thead>
   <tbody>
     <tr><td>index · projects · onemore · essays · stack · map · repos · 404</td><td>11–16</td><td>不缺</td></tr>
     <tr><td>colophon · 这一页</td><td>十二条</td><td>补上 Now 之后不缺</td></tr>
-    <tr><td><code>gallery.html</code></td><td>九条</td><td>One More · Now</td></tr>
-    <tr><td><code>writing.html</code></td><td>九条</td><td>One More · Colophon · Now</td></tr>
+    <tr><td><code>gallery.html</code></td><td>九条 → 十一条</td><td>One More · Now 均已补齐（Round 254）</td></tr>
+    <tr><td><code>writing.html</code></td><td>九条 → 十二条</td><td>One More · Colophon · Now 均已补齐（Round 254）</td></tr>
   </tbody>
 </table>
 <p class="dim">第一版还多报了五页「缺 Home」，那是脚本自己的毛病：<code>projects</code>、<code>essays</code>、<code>now</code>、<code>404</code> 的首页链接写作 <code>./</code>，<code>colophon</code> 写作 <code>/</code>，而那一版只留 <code>.html</code> 结尾的，五页的 Home 就整颗被漏数了。加上这两种写法重跑一遍，缺的从九颗收到六颗，真缺口只剩两页——对照表的第一版，常常在说脚本的错。</p>
-<p class="dim">剩下两页卡在同一处：<code>writing.html</code> 两万九千字节、<code>gallery.html</code> 三万五千字节，都得分几次才能整篇写出去。所以先补在这一页，那两页等体量那关过去再补——不是忘了。</p>
+<p class="dim">剩下两页当时卡在同一处：<code>writing.html</code> 两万九千字节、<code>gallery.html</code> 三万五千字节，都得分几次才能整篇写出去。这两笔欠账到第 254 轮才清掉，走的不是整篇内联，而是一支一次性 workflow：推一支只改 nav 的脚本，由 CI 在容器里跑、跑完自提交，真正改动的只有六行。至此十六页里没有一页缺颗。</p>
 
 <footer>
   <p>站点：<a href="https://awesome639.github.io/">awesome639.github.io</a> · 仓：<a href="repos.html">十三个公开仓</a> · 同一个人写的：<a href="essays.html">四篇 Essay</a></p>

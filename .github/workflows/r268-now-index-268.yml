@@ -1,0 +1,64 @@
+name: r268-now-index-268
+on:
+  push:
+    paths:
+      - .github/workflows/r268-now-index-268.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'now.html'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2Ni5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LiJ5Y2B5LiA5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHkuIPooYzjgIHkupTkuIflm5vljYPlhavnmb7kuIPljYHlhavlrZfoioLvvIzlt7LmjpLliLDnrKwgMjY2IOihjO+8iQ==')
+          n0 = d('546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2Ny5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LiJ5Y2B5LqM5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHlhavooYzjgIHkupTkuIflha3ljYPpm7bkuozljYHkuZ3lrZfoioLvvIzlt7LmjpLliLDnrKwgMjY3IOihjO+8iQ==')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          o1 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjYzLm1kIj48Yj5Sb3VuZCAyNjM8L2I+44CA6KGl6K6w6aG1IDQ5LDgyOSDihpIgNTAsNzg544CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LiJ5p2h77yIPGNvZGU+ZjdhNjc0NjwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsMDA0IOKGkiA4OCw0MDnjgIHku73mlbDlj6XliLDkuoznmb7kuozljYHlhavku73vvIg8Y29kZT5mNDdjMDg4PC9jb2RlPuOAgTxjb2RlPmQ2MmFmMDU8L2NvZGU+77yJ77ybTm93IDIxLDM1OeOAgemmlumhtSAxOSwyMDnvvIg8Y29kZT5iNjUxNGFmPC9jb2RlPu+8iTwvYT48L2xpPgo=')
+          n1 = d('')
+          assert s.count(o1) == 1, ('anchor1', s.count(o1))
+          s = s.replace(o1, n1)
+          o2 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY2Lm1kIj48Yj5Sb3VuZCAyNjY8L2I+44CA6KGl6K6w6aG1IDUyLDY1NiDihpIgNTMsODA444CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5YWt5p2h77yIPGNvZGU+YWI5NWQ2NDwvY29kZT7vvInvvJvkuLvntKLlvJUgODksMTg5IOKGkiA4OSw2NjTjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHkuIDku73vvIg8Y29kZT4wYWMxNjVmPC9jb2RlPuOAgTxjb2RlPjAxMzUwZGY8L2NvZGU+77yJ77ybTm93IDIxLDM5MeOAgemmlumhtSAxOSw2NDHvvIg8Y29kZT40MzFhYjBiPC9jb2RlPu+8iTwvYT48L2xpPg==')
+          n2 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY2Lm1kIj48Yj5Sb3VuZCAyNjY8L2I+44CA6KGl6K6w6aG1IDUyLDY1NiDihpIgNTMsODA444CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5YWt5p2h77yIPGNvZGU+YWI5NWQ2NDwvY29kZT7vvInvvJvkuLvntKLlvJUgODksMTg5IOKGkiA4OSw2NjTjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHkuIDku73vvIg8Y29kZT4wYWMxNjVmPC9jb2RlPuOAgTxjb2RlPjAxMzUwZGY8L2NvZGU+77yJ77ybTm93IDIxLDM5MeOAgemmlumhtSAxOSw2NDHvvIg8Y29kZT40MzFhYjBiPC9jb2RlPu+8iTwvYT48L2xpPgogICAgICA8bGk+PGEgY2xhc3M9InJvdW5kIiBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vQVdFc29tZTYzOS9BV0Vzb21lNjM5L2Jsb2IvbWFpbi9kb2NzL3JvdW5kcy9yb3VuZC0yNjcubWQiPjxiPlJvdW5kIDI2NzwvYj7jgIDooaXorrDpobUgNTMsODA4IOKGkiA1NCw4NzjjgIHooajooYzliLDkuIDnmb7kuIDljYHkuIPmnaHvvIg8Y29kZT4zYTg4ZDY4PC9jb2RlPu+8ie+8m+S4u+e0ouW8lSA4OSwxODkg4oaSIDkwLDEyNOOAgeS7veaVsOWPpeWIsOS6jOeZvuS4ieWNgeS6jOS7ve+8iDxjb2RlPjBhYzE2NWY8L2NvZGU+44CBPGNvZGU+MDEzNTBkZjwvY29kZT7vvInvvJvkuLvlj7DotKbmt7vjgIxSb3VuZCAzNiDotbfmlLnorrDms5XjgI3kuIDoioLjgIHliLAgNDIsODgz77yIPGNvZGU+MzFhYWU2OTwvY29kZT7vvInvvJvkuInku73lj7DotKblkIznrJTjgIHlkIjorqEgMzQyLDI1N++8iDxjb2RlPjAzYmFhZjk8L2NvZGU+77yJ77ybTm93IDIxLDM5N+OAgemmlumhtSAxOSw3ODnvvIg8Y29kZT4yMjZhZjhkPC9jb2RlPu+8iTwvYT48L2xpPg==')
+          assert s.count(o2) == 1, ('anchor2', s.count(o2))
+          s = s.replace(o2, n2)
+          out = s.encode('utf-8')
+          assert len(out) == 21545, len(out)
+          assert bs(out) == 'cb3e709361fa3936d04de17d4aea89b7288756c2', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'index.html'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('5pyA6L+R5Y2B5LqU6L2u6YO96JC95Zyo')
+          n0 = d('5pyA6L+R5Y2B5YWt6L2u6YO96JC95Zyo')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          o1 = d('UjI2NyDooaXorrDpobXooaXliLDnrKwgMjY2IOihjOOAgeS6lOS4h+Wbm+WNg+WFq+eZvuS4g+WNgeWFq+Wtl+iKgu+8iGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5YiwIDkwLDEyNO+8iGAwYWMxNjVmYO+8ieOAglIzNiDotbfpgJDova7kuIDmlofvvIzlt7LliLAgMjMyIOS7ve+8iFIzNuKAk1IyNjfvvInjgII=')
+          n1 = d('UjI2NyDooaXorrDpobXooaXliLDnrKwgMjY2IOihjOOAgeS6lOS4h+Wbm+WNg+WFq+eZvuS4g+WNgeWFq+Wtl+iKgu+8iGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5YiwIDkwLDEyNO+8iGAwYWMxNjVmYO+8ieOAglIyNjgg6KGl6K6w6aG16KGl5Yiw56ysIDI2NyDooYzjgIHkupTkuIflha3ljYPpm7bkuozljYHkuZ3lrZfoioLvvIhgM2E4OGQ2OGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY3IOihjOOAgeWIsCA5MCw2NTfvvIhgNjEwNzZjOGDvvInjgIJSMzYg6LW36YCQ6L2u5LiA5paH77yM5bey5YiwIDIzMyDku73vvIhSMzbigJNSMjY477yJ44CC')
+          assert s.count(o1) == 1, ('anchor1', s.count(o1))
+          s = s.replace(o1, n1)
+          o2 = d('5YiG6L2u6K6w5b2V6KeB56ysIDI2NiDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY2Lm1kIj5yb3VuZC0yNjY8L2E+44CC')
+          n2 = d('5YiG6L2u6K6w5b2V6KeB56ysIDI2NyDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY3Lm1kIj5yb3VuZC0yNjc8L2E+44CC')
+          assert s.count(o2) == 1, ('anchor2', s.count(o2))
+          s = s.replace(o2, n2)
+          out = s.encode('utf-8')
+          assert len(out) == 19934, len(out)
+          assert bs(out) == '8d564b307a5ffb9d280738c8afc4e01795975419', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'site: now and index to round 268'
+          git push

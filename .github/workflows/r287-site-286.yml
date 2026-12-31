@@ -1,0 +1,52 @@
+name: r287-site-286
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch and write
+        run: |
+          python3 - <<'PY'
+          PAYLOAD = r'''{"files": [{"path": "map.html", "ops": [{"op": "insa", "anchor": "补记页订正条补记第 284 行的落库号，核对单补两段实证</td></tr>", "text": "\n<tr><td>286</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-286.md</code></td><td>索引两页接上第 285 行，四份台账收口到 356,751，Now 四卡换 282–285，补记页订正条补记第 284 行的落库号并留下第 285 行的号，核对单补载荷改写与三字节小差</td></tr>"}, {"op": "rep", "old": "表已排到第 285 行，从 01", "new": "表已排到第 286 行，从 01"}, {"op": "rep", "old": "第 285 行是 Round 286 补的，落点与一句话", "new": "第 285 行是 Round 286 补的，第 286 行是 Round 287 补的，落点与一句话"}], "size": 73873, "sha1": "9c168e1893a6d803aadac7c5a77f9f80a3ccdf3b"}, {"path": "now.html", "ops": [{"op": "rep", "old": "里一轮一份单轮记录，现写到 <code>round-285.md</code>（R36 起共二百五十份），另有一份主索引和一份 153 起的补记（一百三十六行、七万二千三百一十七字节，已排到第 285 行）", "new": "里一轮一份单轮记录，现写到 <code>round-286.md</code>（R36 起共二百五十一份），另有一份主索引和一份 153 起的补记（一百三十七行、七万三千三百三十五字节，已排到第 286 行）"}, {"op": "rep", "old": "      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-285.md\"><b>Round 285</b>　索引两页接上第 284 行：补记页 70,109、主索引 97,375、份数句到二百四十九份（<code>c49d431</code>）；站点三页跟上、map 72,803、Now 21,613、首页 23,830（<code>38d9de1</code>）；三份台账到 355,904（<code>3ee4d6a</code>）；建档 5,279（<code>8499f2d</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-284.md\"><b>Round 284</b>　索引两页接上第 283 行：补记页 70,109、主索引 97,375、份数句到二百四十八份（<code>943081a</code>）；站点三页推前、map 72,272、Now 21,538、首页 23,552（<code>c56c2ea</code>）；三份台账到 355,020（<code>515222d</code>）；建档 5,048、另向 CI 借正文重写（<code>404f0ff</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-283.md\"><b>Round 283</b>　索引两页接上第 282 行：补记页 68,715、主索引 96,784、份数句到二百四十七份（<code>8be7c21</code>）；站点三页推前、map 71,847、Now 21,550、首页 23,229（<code>42d2a28</code>）；三份台账到 354,284（<code>80d6628</code>）；建档另补一刀订正（<code>cfce1b6</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-282.md\"><b>Round 282</b>　索引两页接上第 281 行：补记页 67,924、主索引 96,380、份数句到二百四十六份（<code>66f3dd3</code>）；站点三页推前、map 71,455、Now 21,498、首页 22,984（<code>50f8c6e</code>）；三份台账到 353,595（<code>f886551</code>）</a></li>", "new": "      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-286.md\"><b>Round 286</b>　索引两页接上第 285 行：补记页 72,317、主索引 98,192、份数句到二百五十份（<code>1803679</code>）；站点三页跟上、map 73,322、Now 21,651、首页 24,120（<code>faf80a0</code>）；四份台账到 356,751（<code>334e13e</code>）；建档 5,328（<code>171b24d</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-285.md\"><b>Round 285</b>　索引两页接上第 284 行：补记页 70,109、主索引 97,375、份数句到二百四十九份（<code>c49d431</code>）；站点三页跟上、map 72,803、Now 21,613、首页 23,830（<code>38d9de1</code>）；三份台账到 355,904（<code>3ee4d6a</code>）；建档 5,279（<code>8499f2d</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-284.md\"><b>Round 284</b>　索引两页接上第 283 行：补记页 70,109、主索引 97,375、份数句到二百四十八份（<code>943081a</code>）；站点三页推前、map 72,272、Now 21,538、首页 23,552（<code>c56c2ea</code>）；三份台账到 355,020（<code>515222d</code>）；建档 5,048、另向 CI 借正文重写（<code>404f0ff</code>）</a></li>\n      <li><a class=\"round\" href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-283.md\"><b>Round 283</b>　索引两页接上第 282 行：补记页 68,715、主索引 96,784、份数句到二百四十七份（<code>8be7c21</code>）；站点三页推前、map 71,847、Now 21,550、首页 23,229（<code>42d2a28</code>）；三份台账到 354,284（<code>80d6628</code>）；建档另补一刀订正（<code>cfce1b6</code>）</a></li>"}], "size": 21692, "sha1": "c234bea8863d51d8f960d017c7563a4622f26454"}, {"path": "index.html", "ops": [{"op": "rep", "old": "已到 250 份（R36–R285）", "new": "已到 251 份（R36–R286）"}, {"op": "rep", "old": "`map.html` 第六节轮次表补第 284 行。", "new": "`map.html` 第六节轮次表补第 284 行。R286 索引两页接上第 285 行、到 72,317 与 98,192（`1803679`），站点三页推前一轮到 73,322 / 21,651 / 24,120（`faf80a0`），四份描述型台账与核对单收口到 356,751（`334e13e`），建档 5,328（`171b24d`）；`map.html` 第六节轮次表补第 285 行。"}, {"op": "rep", "old": "分轮记录见第 285 轮 <a href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-285.md\">round-285</a>。", "new": "分轮记录见第 286 轮 <a href=\"https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-286.md\">round-286</a>。"}], "size": 24410, "sha1": "a1687b6823656e04623c58c12e163229df203861"}]}'''
+          import json, hashlib
+          P = json.loads(PAYLOAD)
+
+          def app(s, ops):
+              for o in ops:
+                  k = o["op"]
+                  if k == "rep":
+                      c = s.count(o["old"])
+                      assert c == o.get("n", 1), ("rep", c, o["old"][:40])
+                      s = s.replace(o["old"], o["new"])
+                  elif k == "insa":
+                      c = s.count(o["anchor"])
+                      assert c == 1, ("insa", c, o["anchor"][:40])
+                      s = s.replace(o["anchor"], o["anchor"] + o["text"])
+                  else:
+                      raise AssertionError("bad op " + k)
+              return s
+
+          for f in P["files"]:
+              src = open(f["path"], encoding="utf-8").read()
+              out = app(src, f["ops"])
+              b = out.encode("utf-8")
+              with open(f["path"], "w", encoding="utf-8", newline="") as h:
+                  h.write(out)
+              assert len(b) == f["size"], ("size", len(b), f["size"])
+              assert hashlib.sha1(b).hexdigest() == f["sha1"], ("sha1", hashlib.sha1(b).hexdigest())
+          print("patched", len(P["files"]))
+          PY
+
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'site pages to 73873 21692 24410'
+          git push

@@ -1,0 +1,98 @@
+name: r278 site 277
+on:
+  push:
+    paths:
+      - '.github/workflows/r278-site-277.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          S1 = 69792; H1 = '7e0b0b061676a395fadc488bc7c54fb0176c8cbb'
+          S2 = 21352; H2 = '49c4976613aa40dee94571c576017e3ee3976bab'
+          S3 = 21849; H3 = '4effb4a7363fe31cd1ce1dc79b0b375c11bb3869'
+
+          def gate(path, size, sha1):
+              b = open(path, 'rb').read()
+              d = hashlib.sha1(b).hexdigest()
+              if size == 0:
+                  print('MEASURE', path, len(b), d); return
+              assert len(b) == size, (path, len(b), size)
+              assert d == sha1, (path, d, sha1)
+
+          # ---- map.html ----
+          p1 = 'map.html'
+          s = open(p1, encoding='utf-8').read()
+          L = s.split('\n')
+          hit = [i for i, x in enumerate(L) if x.startswith('<tr><td>276</td>')]
+          assert len(hit) == 1, hit
+          ROW = ('<tr><td>277</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>map.html</code>、'
+                 '<code>now.html</code>、<code>index.html</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、'
+                 '<code>docs/site-nav-audit.md</code></td><td>索引两页接上第 275 行，站点三页推前一轮，三份台账收口到 349,902</td></tr>')
+          L.insert(hit[0] + 1, ROW)
+          s = '\n'.join(L)
+          old = '表已排到第 276 行'
+          assert s.count(old) == 1, s.count(old)
+          s = s.replace(old, '表已排到第 277 行')
+          old2 = '第 276 行是 Round 277 补的，'
+          assert s.count(old2) == 1, s.count(old2)
+          s = s.replace(old2, '第 276 行是 Round 277 补的，第 277 行是 Round 278 补的，')
+          open(p1, 'w', encoding='utf-8').write(s)
+          gate(p1, S1, H1)
+
+          # ---- now.html ----
+          p2 = 'now.html'
+          s2 = open(p2, encoding='utf-8').read()
+          pairs = [
+              ('<code>round-276.md</code>（R36 起共二百四十一份）', '<code>round-277.md</code>（R36 起共二百四十二份）'),
+              ('一百二十七行、六万三千四百五十五字节，已排到第 276 行', '一百二十八行、六万四千四百零七字节，已排到第 277 行'),
+          ]
+          for a, b in pairs:
+              assert s2.count(a) == 1, (a, s2.count(a))
+              s2 = s2.replace(a, b)
+          L2 = s2.split('\n')
+          drop = [i for i, x in enumerate(L2) if 'round-273.md' in x and '<li><a class="round"' in x]
+          assert len(drop) == 1, drop
+          L2.pop(drop[0])
+          keep = [i for i, x in enumerate(L2) if 'round-276.md' in x and '<li><a class="round"' in x]
+          assert len(keep) == 1, keep
+          CARD = ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-277.md">'
+                  '<b>Round 277</b>　索引两页接上第 275 行：补记页 63,455、主索引 94,187、份数句到二百四十一份（<code>5f2a4c7</code>）；'
+                  '站点三页推前、map 69,365、Now 21,278、首页 21,601（<code>63d90b8</code>）；三份台账到 349,902（<code>d6e9bfc</code>）</a></li>')
+          L2.insert(keep[0] + 1, CARD)
+          open(p2, 'w', encoding='utf-8').write('\n'.join(L2))
+          gate(p2, S2, H2)
+
+          # ---- index.html ----
+          p3 = 'index.html'
+          s3 = open(p3, encoding='utf-8').read()
+          pairs3 = [
+              ('最近二十四轮都落在台账与站点那几页上', '最近二十五轮都落在台账与站点那几页上'),
+              ('R36 起逐轮一文，已到 241 份（R36–R276）。', 'R36 起逐轮一文，已到 242 份（R36–R277）。'),
+              ('分轮记录见第 276 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-276.md">round-276</a>。',
+               '分轮记录见第 277 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-277.md">round-277</a>。'),
+          ]
+          for a, b in pairs3:
+              assert s3.count(a) == 1, (a, s3.count(a))
+              s3 = s3.replace(a, b)
+          tail = '三份台账收口到 349,179（`9145ab0`）。'
+          assert s3.count(tail) == 1, s3.count(tail)
+          add = ('R277 索引两页接上第 275 行、到 63,455 与 94,187（`5f2a4c7`），站点三页推前一轮到 69,365 / 21,278 / 21,601（`63d90b8`），'
+                 '三份描述型台账收口到 349,902（`d6e9bfc`）；`map.html` 第六节轮次表补第 276 行。')
+          s3 = s3.replace(tail, tail + add)
+          open(p3, 'w', encoding='utf-8').write(s3)
+          gate(p3, S3, H3)
+          print('done')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: rounds to 277"
+          git push

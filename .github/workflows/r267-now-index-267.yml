@@ -1,0 +1,66 @@
+name: r267-now-index-267
+on:
+  push:
+    paths:
+      - .github/workflows/r267-now-index-267.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'now.html'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2NS5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LiJ5Y2B5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHlha3ooYzjgIHkupTkuIfkuInljYPlhavnmb7pm7blhavlrZfoioLvvIzlt7LmjpLliLDnrKwgMjY1IOihjO+8iQ==')
+          n = d('546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2Ni5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LiJ5Y2B5LiA5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHkuIPooYzjgIHkupTkuIflm5vljYPlhavnmb7kuIPljYHlhavlrZfoioLvvIzlt7LmjpLliLDnrKwgMjY2IOihjO+8iQ==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjYyLm1kIj48Yj5Sb3VuZCAyNjI8L2I+44CA6KGl6K6w6aG1IDQ4LDkxMyDihpIgNDksODI544CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LqM5p2h77yIPGNvZGU+NTAwMGEyNTwvY29kZT7vvInvvJvkuLvntKLlvJUgODcsNjM2IOKGkiA4OCwwMDTjgIHku73mlbDlj6XliLDkuoznmb7kuozljYHkuIPku73vvIg8Y29kZT4wMmIxYWE2PC9jb2RlPuOAgTxjb2RlPjMwODBlYzc8L2NvZGU+77yJ77ybTm93IDIxLDI4M+OAgemmlumhtSAxOSwwNjHvvIg8Y29kZT4wYWQ5MDk1PC9jb2RlPu+8iTwvYT48L2xpPgo=')
+          n = d('')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kIj48Yj5Sb3VuZCAyNjU8L2I+44CA6KGl6K6w6aG1IDUxLDcwMCDihpIgNTIsNjU244CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LqU5p2h77yIPGNvZGU+OTZiZjQzZTwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsNzcyIOKGkiA4OSwxODnjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHku73vvIg8Y29kZT42YzY4YWZlPC9jb2RlPu+8ie+8m05vdyAyMSw0MjPjgIHpppbpobUgMTksNDk277yIPGNvZGU+ZDczOTQyNTwvY29kZT7vvIk8L2E+PC9saT4K')
+          n = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kIj48Yj5Sb3VuZCAyNjU8L2I+44CA6KGl6K6w6aG1IDUxLDcwMCDihpIgNTIsNjU244CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LqU5p2h77yIPGNvZGU+OTZiZjQzZTwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsNzcyIOKGkiA4OSwxODnjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHku73vvIg8Y29kZT42YzY4YWZlPC9jb2RlPu+8ie+8m05vdyAyMSw0MjPjgIHpppbpobUgMTksNDk277yIPGNvZGU+ZDczOTQyNTwvY29kZT7vvIk8L2E+PC9saT4KICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY2Lm1kIj48Yj5Sb3VuZCAyNjY8L2I+44CA6KGl6K6w6aG1IDUyLDY1NiDihpIgNTMsODA444CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5YWt5p2h77yIPGNvZGU+YWI5NWQ2NDwvY29kZT7vvInvvJvkuLvntKLlvJUgODksMTg5IOKGkiA4OSw2NjTjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHkuIDku73vvIg8Y29kZT4wYWMxNjVmPC9jb2RlPuOAgTxjb2RlPjAxMzUwZGY8L2NvZGU+77yJ77ybTm93IDIxLDM5MeOAgemmlumhtSAxOSw2NDHvvIg8Y29kZT40MzFhYjBiPC9jb2RlPu+8iTwvYT48L2xpPgo=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 21397, len(out)
+          assert bs(out) == 'e766f2d97616e79dc715dccf4dac559040204716', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'index.html'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('5pyA6L+R5Y2B5Zub6L2u6YO96JC95Zyo')
+          n = d('5pyA6L+R5Y2B5LqU6L2u6YO96JC95Zyo')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('44CCUjM2IOi1t+mAkOi9ruS4gOaWh++8jOW3suWIsCAyMzAg5Lu977yIUjM24oCTUjI2Ne+8ieOAgg==')
+          n = d('44CCUjI2NyDooaXorrDpobXooaXliLDnrKwgMjY2IOihjOOAgeS6lOS4h+Wbm+WNg+WFq+eZvuS4g+WNgeWFq+Wtl+iKgu+8iGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5YiwIDkwLDEyNO+8iGAwYWMxNjVmYO+8ieOAglIzNiDotbfpgJDova7kuIDmlofvvIzlt7LliLAgMjMyIOS7ve+8iFIzNuKAk1IyNjfvvInjgII=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('ICAgIOWIhui9ruiusOW9leingeesrCAyNjUg6L2uIDxhIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS9BV0Vzb21lNjM5L0FXRXNvbWU2MzkvYmxvYi9tYWluL2RvY3Mvcm91bmRzL3JvdW5kLTI2NS5tZCI+cm91bmQtMjY1PC9hPuOAgg==')
+          n = d('ICAgIOWIhui9ruiusOW9leingeesrCAyNjYg6L2uIDxhIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS9BV0Vzb21lNjM5L0FXRXNvbWU2MzkvYmxvYi9tYWluL2RvY3Mvcm91bmRzL3JvdW5kLTI2Ni5tZCI+cm91bmQtMjY2PC9hPuOAgg==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 19789, len(out)
+          assert bs(out) == '881076c48e7dc19ca2083cc59b612a1763521e24', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'site: now and index at R267'
+          git push

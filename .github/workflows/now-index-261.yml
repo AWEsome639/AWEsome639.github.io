@@ -1,0 +1,68 @@
+name: now-index-261
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-261.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          def h(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          p = 'now.html'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 21057
+          assert h(p) == '639d1861f4108324f392bc2a601b3411a6b75066'
+          reps = [('<code>round-259.md</code>', '<code>round-260.md</code>'),
+                  ('（R36 起共二百二十四份）', '（R36 起共二百二十五份）'),
+                  ('（一百一十行、四万八千一百九十九字节，已排到第 259 行）', '（一百一十一行、四万八千九百一十三字节，已排到第 260 行）')]
+          for o, n in reps:
+              assert s.count(o) == 1, o
+              s = s.replace(o, n)
+          L = s.split('\n')
+          assert L[106].startswith('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-256.md">')
+          del L[106]
+          new = ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-260.md">'
+                 '<b>Round 260</b>　补记页 47,259 → 48,199、表行到一百一十条（<code>adac45e</code>）；'
+                 'Now 21,003 → 21,057、首页 18,695 → 18,757（<code>c4e2232</code>）；短链总账 8,353、阅读地图 43,174、对照表 6,097</a></li>')
+          i = [k for k, l in enumerate(L) if 'round-259.md"><b>Round 259</b>' in l]
+          assert len(i) == 1
+          L.insert(i[0] + 1, new)
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 21174
+          assert h(p) == 'e68971955384491c32157d2040a6cb7d8baa2ad2'
+
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 18757
+          assert h(p) == '0aa048d6f6df7d9691a43181cf50e62e8db469e1'
+          reps = [('最近八轮都落在台账与站点那几页上', '最近九轮都落在台账与站点那几页上'),
+                  ('R260 补记页补上第 259 行、到 48,199（`adac45e`）。R36 起逐轮一文，已到 224 份（R36–R259）。',
+                   'R260 补记页补上第 259 行、到 48,199（`adac45e`）；R261 补记页补到第 260 行、四万八千九百一十三字节（`80f2fd0`），主索引表体接上 259 与 260 两行、到 87,636（`8fa63a8`）。R36 起逐轮一文，已到 225 份（R36–R260）。'),
+                  ('分轮记录见第 259 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-259.md">round-259</a>。',
+                   '分轮记录见第 260 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-260.md">round-260</a>。')]
+          for o, n in reps:
+              assert s.count(o) == 1, o[:30]
+              s = s.replace(o, n)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 18913
+          assert h(p) == 'b2ebfc46c22bf0852c8159b7ebfaaa178c080ce9'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: Now 与首页推到 R261 截面"
+          git push

@@ -1,0 +1,31 @@
+name: r292-indexhtml
+on:
+  push:
+    paths:
+      - '.github/workflows/r292-indexhtml.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {'index.html': (26084, '74fb887e958c59e06134f4a6c9f6ee8386490eb8')}
+          OPS = [('index.html', [('已到 255 份（R36–R290）', '已到 256 份（R36–R291）'), ('`map.html` 第六节轮次表补第 289 行。', '`map.html` 第六节轮次表补第 289 行。R291 索引两页接上第 290 行、到 78,230 与 100,397（`6388e1c`），补记页表后添「四列怎么读」与「号与字节的取法」两节；站点三页拆三支各落一笔到 76,166 / 21,694 / 25,668（`80cfc84` / `670f361` / `c20e38c`），四份描述型台账与核对单收口到 361,186（`019d5a6` 与 `fc12574`），建档 4,535（`1614357`）；`map.html` 第六节轮次表补第 290 行。'), ('分轮记录见第 290 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-290.md">round-290</a>。', '分轮记录见第 291 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-291.md">round-291</a>。')])]
+          for path, ops in OPS:
+              s = open(path, encoding='utf-8').read()
+              for old, new in ops:
+                  if s.count(old) != 1:
+                      raise SystemExit('anchor count %d for %r' % (s.count(old), old[:40]))
+                  s = s.replace(old, new)
+              open(path, 'w', encoding='utf-8').write(s)
+          for path, (size, sha) in EXPECT.items():
+              data = open(path, 'rb').read()
+              assert len(data) == size, (path, len(data), size)
+              assert hashlib.sha1(data).hexdigest() == sha, path
+          print('OK')
+          PY

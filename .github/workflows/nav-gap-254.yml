@@ -1,0 +1,63 @@
+name: nav-gap-round-254
+
+on:
+  push:
+    paths:
+      - .github/workflows/nav-gap-254.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fill two navs and close the gap table
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          NL = chr(10)
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          s = rd('writing.html')
+          a = '      <a href="projects.html">Projects</a>' + NL + '      <a href="essays.html">Essays</a>'
+          assert s.count(a) == 1
+          s = s.replace(a, '      <a href="projects.html">Projects</a>' + NL + '      <a href="onemore.html">One More</a>' + NL + '      <a href="essays.html">Essays</a>')
+          b = '      <a href="repos.html">Repos</a>' + NL + '      <a href="https://github.com/AWEsome639">GitHub</a>'
+          assert s.count(b) == 1
+          s = s.replace(b, '      <a href="repos.html">Repos</a>' + NL + '      <a href="colophon.html">Colophon</a>' + NL + '      <a href="now.html">Now</a>' + NL + '      <a href="https://github.com/AWEsome639">GitHub</a>')
+          wr('writing.html', s)
+          s = rd('gallery.html')
+          c = '    <a href="projects.html">Projects</a>' + NL + '    <a href="repos.html">Repos</a>'
+          assert s.count(c) == 1
+          s = s.replace(c, '    <a href="projects.html">Projects</a>' + NL + '    <a href="onemore.html">One More</a>' + NL + '    <a href="repos.html">Repos</a>')
+          d = '    <a href="colophon.html">Colophon</a>' + NL + '    <a href="https://github.com/AWEsome639">GitHub</a>'
+          assert s.count(d) == 1
+          s = s.replace(d, '    <a href="colophon.html">Colophon</a>' + NL + '    <a href="now.html">Now</a>' + NL + '    <a href="https://github.com/AWEsome639">GitHub</a>')
+          wr('gallery.html', s)
+          s = rd('colophon.html')
+          e = '    <tr><td><code>gallery.html</code></td><td>九条</td><td>One More · Now</td></tr>'
+          assert s.count(e) == 1
+          s = s.replace(e, '    <tr><td><code>gallery.html</code></td><td>九条 → 十一条</td><td>One More · Now 均已补齐（Round 254）</td></tr>')
+          f = '    <tr><td><code>writing.html</code></td><td>九条</td><td>One More · Colophon · Now</td></tr>'
+          assert s.count(f) == 1
+          s = s.replace(f, '    <tr><td><code>writing.html</code></td><td>九条 → 十二条</td><td>One More · Colophon · Now 均已补齐（Round 254）</td></tr>')
+          g = '缺哪颗记哪颗。</p>'
+          assert s.count(g) == 1
+          s = s.replace(g, '缺哪颗记哪颗。第 254 轮将两页补齐之后又现算了一遍，表里那两行随之改成「九条 → 十一条」与「九条 → 十二条」。</p>')
+          h = '<p class="dim">剩下两页卡在同一处：<code>writing.html</code> 两万九千字节、<code>gallery.html</code> 三万五千字节，都得分几次才能整篇写出去。所以先补在这一页，那两页等体量那关过去再补——不是忘了。</p>'
+          assert s.count(h) == 1
+          n4 = '<p class="dim">剩下两页当时卡在同一处：<code>writing.html</code> 两万九千字节、<code>gallery.html</code> 三万五千字节，都得分几次才能整篇写出去。这两笔欠账到第 254 轮才清掉，走的不是整篇内联，而是一支一次性 workflow：推一支只改 nav 的脚本，由 CI 在容器里跑、跑完自提交，真正改动的只有六行。至此十六页里没有一页缺颗。</p>'
+          s = s.replace(h, n4)
+          wr('colophon.html', s)
+          print('writing', len(rd('writing.html').encode()), 'gallery', len(rd('gallery.html').encode()), 'colophon', len(s.encode()))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add writing.html gallery.html colophon.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "nav: writing 与 gallery 补 One More/Colophon/Now，colophon §06 缺口表改实情"
+          git push

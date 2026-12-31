@@ -1,0 +1,23 @@
+name: r293 run index html
+on:
+  push:
+    paths:
+      - '.github/workflows/r293-run-ih.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply payload
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          exec(compile(pathlib.Path('ci/r293-ih.py').read_text(), 'payload', 'exec'))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'pages: index latest R292' || echo 'nothing to commit'
+          for i in 1 2 3; do git push && break; sleep 5; git pull --rebase origin main; done

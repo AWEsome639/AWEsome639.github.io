@@ -1,0 +1,94 @@
+name: r277 site round 276
+on:
+  push:
+    paths:
+      - .github/workflows/r277-site-276.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def blob(d):
+              h=hashlib.sha1(); h.update(b'blob %d' % len(d)); h.update(bytes([0])); h.update(d); return h.hexdigest()
+          def gate(p, size, sha):
+              d=open(p,'rb').read()
+              assert len(d)==size, (p,'size',len(d),size)
+              assert blob(d)==sha, (p,'sha',blob(d),sha)
+          def check(p, size, sha):
+              d=open(p,'rb').read()
+              ok=(len(d)==size and blob(d)==sha)
+              print(p, len(d), blob(d), 'OK' if ok else 'MISMATCH')
+              assert ok, p
+
+          gate('map.html', 68929, 'd4bf30ab1033198e0b5e27000f77ffbd2318710c')
+          gate('now.html', 21243, '585cafcd53713e084b7b7bca8ab58060741c977f')
+          gate('index.html', 21349, 'c48d66e8dec0a3346848a35ab1340a4ae27f6ad9')
+
+          MAP_ROW = ("<tr><td>276</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、"
+           "<code>map.html</code>、<code>now.html</code>、<code>index.html</code>、<code>docs/reading-map.md</code>、"
+           "<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code></td>"
+           "<td>索引两页接上第 275 行并订正一列，站点三页推前，三份台账收口到 349,179</td></tr>")
+
+          s=open('map.html',encoding='utf-8').read(); L=s.split('\n')
+          idx=[i for i,x in enumerate(L) if x.startswith('<tr><td>275</td>')]
+          assert len(idx)==1, idx
+          L[idx[0]+1:idx[0]+1]=[MAP_ROW]
+          k=[i for i,x in enumerate(L) if x.startswith('    <p style="margin-top:14px">表已排到第 275 行')]
+          assert len(k)==1, k
+          L[k[0]]=L[k[0]].replace('表已排到第 275 行','表已排到第 276 行').replace(
+           '第 275 行是 Round 276 补的，落点','第 275 行是 Round 276 补的，第 276 行是 Round 277 补的，落点')
+          s2='\n'.join(L); open('map.html','w',encoding='utf-8',newline='').write(s2)
+
+          t=open('now.html',encoding='utf-8').read(); N=t.split('\n')
+          cards=[i for i,x in enumerate(N) if x.startswith('      <li><a class="round" href=')]
+          assert len(cards)==4, cards
+          CARD=('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-{N}.md">'
+                '<b>Round {N}</b>\u3000{T}</a></li>')
+          newcards=[
+           CARD.format(N=273,T='站点三页推前两轮：轮次表补 271 与 272 两行、到 67,732；Now 21,375、首页 20,708（<code>1343c00</code>）；三份台账收口、合计 347,473（<code>c31bcdd</code>）'),
+           CARD.format(N=274,T='索引两页接上 272 与 273 两行：补记页 60,895、主索引 92,927、份数句到二百三十八份（<code>5792379</code>）；站点三页推前、map 68,052、Now 21,299、首页 20,920（<code>01e51e0</code>）'),
+           CARD.format(N=275,T='索引两页接上第 274 行：补记页 61,682、主索引 93,327、份数句到二百四十份（<code>b45cfda</code>）；站点三页推前、map 68,487、Now 21,276、首页 21,121（<code>4e057c8</code>）'),
+           CARD.format(N=276,T='索引两页接上第 275 行并订正一列：补记页 62,574、主索引 93,751、份数句到二百四十一份（<code>415ee0e</code>）；站点三页推前、map 68,929、Now 21,243、首页 21,349（<code>9a818c9</code>）'),
+          ]
+          N[cards[0]:cards[-1]+1]=newcards
+          led=[i for i,x in enumerate(N) if '现写到 <code>round-275.md</code>' in x]
+          assert len(led)==1, led
+          N[led[0]]=N[led[0]].replace('现写到 <code>round-275.md</code>（R36 起共二百四十份）','现写到 <code>round-276.md</code>（R36 起共二百十一份）').replace(
+           '（一百二十六行、六万二千五百七十四字节，已排到第 275 行）','（一百二十七行、六万三千四百五十五字节，已排到第 276 行）')
+          t2='\n'.join(N); open('now.html','w',encoding='utf-8',newline='').write(t2)
+
+          x=open('index.html',encoding='utf-8').read(); X=x.split('\n')
+          li=[i for i,v in enumerate(X) if '最近二十三轮' in v]
+          assert len(li)==1, li
+          v=X[li[0]]
+          v=v.replace('最近二十三轮','最近二十四轮').replace('已到 240 份（R36–R275）','已到 241 份（R36–R276）')
+          anchor='三份台账收口到 348,542（`b12d296`）。'
+          assert v.count(anchor)==1, v.count(anchor)
+          add=('R276 索引两页接上第 275 行、到 62,574 与 93,751（`415ee0e`），顺手订正第 274 行文件列误写的 `round-275.md`；'
+           '站点三页推前一轮到 68,929 / 21,243 / 21,349（`9a818c9`），三份台账收口到 349,179（`9145ab0`）。')
+          v=v.replace(anchor, anchor+add)
+          X[li[0]]=v
+          nl=[i for i,z in enumerate(X) if z.startswith('    分轮记录见第 275 轮')]
+          assert len(nl)==1, nl
+          X[nl[0]]='    分轮记录见第 276 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-276.md">round-276</a>。'
+          x2='\n'.join(X); open('index.html','w',encoding='utf-8',newline='').write(x2)
+
+          check('map.html', 69365, '38759483a2ca0aba472819c9d3232d02897d2ee7')
+          check('now.html', 21278, 'd441ac9a6b07da823f7f74ad922f7dd42b0507c1')
+          check('index.html', 21601, '0dae10df98ec0f46d6918582cf01ee510ff7f841')
+          print('done')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: rounds table to 276"
+          git push

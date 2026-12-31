@@ -1,0 +1,68 @@
+name: r288-site-287
+on:
+  push:
+    paths:
+      - '.github/workflows/r288-site-287.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+
+          OPS = {
+          'map.html': (74423, '0a5cef2fec8c3799d44408d75ee55c04af655996', [
+              ('索引两页接上第 285 行，四份台账收口到 356,751，Now 四卡换 282–285，补记页订正条补记第 284 行的落库号并留下第 285 行的号，核对单补载荷改写与三字节小差</td></tr>', '索引两页接上第 285 行，四份台账收口到 356,751，Now 四卡换 282–285，补记页订正条补记第 284 行的落库号并留下第 285 行的号，核对单补载荷改写与三字节小差</td></tr>\n<tr><td>287</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-287.md</code></td><td>索引两页接上第 286 行，四份台账收口到 357,633，Now 四卡换 283–286，补记页订正条补记第 285 行的落库号并留下第 286 行的号，核对单补 run 段与 JSON 载荷两处</td></tr>'),
+              ('表已排到第 286 行，从 01 到现在一条不欠', '表已排到第 287 行，从 01 到现在一条不欠'),
+              ('第 286 行是 Round 287 补的，落点与一句话都取自各轮自己的档案', '第 286 行是 Round 287 补的，第 287 行是 Round 288 补的，落点与一句话都取自各轮自己的档案'),
+          ]),
+          'now.html': (21680, '9ec4bda0aa2e013223af47a4f9a5ef31ec95255c', [
+              ('现写到 <code>round-286.md</code>（R36 起共二百五十一份），另有一份主索引和一份 153 起的补记（一百三十七行、七万三千三百三十五字节，已排到第 286 行）', '现写到 <code>round-287.md</code>（R36 起共二百五十二份），另有一份主索引和一份 153 起的补记（一百三十八行、七万四千三百八十一字节，已排到第 287 行）'),
+              ('<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-286.md"><b>Round 286</b>', '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md"><b>Round 287</b>　索引两页接上第 286 行：补记页 73,335、主索引 98,608、份数句到二百五十一份（<code>b682c55</code>）；站点三页跟上、map 73,873、Now 21,692、首页 24,410（<code>7bc2d8b</code>）；四份台账到 357,633（<code>c060c93</code>）；建档 5,073（<code>e7cc9c6</code>）</a></li>\n      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-286.md"><b>Round 286</b>'),
+              ('@delline', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-283.md">'),
+          ]),
+          'index.html': (24700, 'c6bb5ca500891b3f851f66ddf9e4d80a14f8a2cc', [
+              ('已到 251 份（R36–R286）', '已到 252 份（R36–R287）'),
+              ('`map.html` 第六节轮次表补第 285 行。', '`map.html` 第六节轮次表补第 285 行。R287 索引两页接上第 286 行、到 73,335 与 98,608（`b682c55`），站点三页推前一轮到 73,873 / 21,692 / 24,410（`7bc2d8b`），四份描述型台账与核对单收口到 357,633（`c060c93`），建档 5,073（`e7cc9c6`）；`map.html` 第六节轮次表补第 286 行。'),
+              ('分轮记录见第 286 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-286.md">round-286</a>。', '分轮记录见第 287 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md">round-287</a>。'),
+          ]),
+          }
+
+          def apply_ops(text, ops):
+              for op in ops:
+                  if op[0] == '@delline':
+                      key = op[1]
+                      lines = text.split('\n')
+                      hits = [i for i, l in enumerate(lines) if l.startswith(key)]
+                      assert len(hits) == 1, ('delline hits', path, len(hits))
+                      del lines[hits[0]]
+                      text = '\n'.join(lines)
+                      continue
+                  old, new = op
+                  assert text.count(old) == 1, ('not unique', path, old[:60])
+                  text = text.replace(old, new, 1)
+              return text
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = apply_ops(p.read_text(encoding='utf-8'), ops)
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size mismatch', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1 mismatch', path)
+              print('ok', path, len(back))
+          print('all ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "site to 287"
+          git push

@@ -1,0 +1,55 @@
+name: map-round-255
+on:
+  push:
+    paths:
+      - .github/workflows/map-round-255.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+
+          D = chr(8211)
+          E = chr(8212)
+          NL = chr(10)
+
+          p = 'map.html'
+          s = io.open(p, encoding='utf-8').read()
+          b0 = len(s.encode())
+
+          lines = s.split(NL)
+          idx = None
+          for i, l in enumerate(lines):
+              if l.startswith('<tr><td>252</td>'):
+                  idx = i
+          assert idx is not None
+
+          row253 = ('<tr><td>253</td><td><code>now.html</code>、<code>index.html</code>、<code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code></td><td>Now 与首页收平四轮，主索引份数句推到 252</td></tr>')
+          row254 = ('<tr><td>254</td><td><code>writing.html</code>、<code>gallery.html</code>、<code>colophon.html</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/index-tail.md</code></td><td>两页 nav 补满六颗，十六页缺口清零</td></tr>')
+          assert s.count('<tr><td>253</td>') == 0 and s.count('<tr><td>254</td>') == 0
+          lines[idx + 1:idx + 1] = [row253, row254]
+          s = NL.join(lines)
+
+          old_p = '<p style="margin-top:14px">表已排到第 252 行，从 01 到现在一条不欠；其中 148' + D + '251 那一百零四行是 Round 252 一次补的，落点与一句话都取自各轮自己的档案，逐条记在 <code>docs/rounds/</code> 和 <code>now.html</code> 里。</p>'
+          new_p = '<p style="margin-top:14px">表已排到第 254 行，从 01 到现在一条不欠；其中 148' + D + '251 那一百零四行是 Round 252 一次补的，253 与 254 两行是 Round 255 补的，落点与一句话都取自各轮自己的档案，逐条记在 <code>docs/rounds/</code> 和 <code>now.html</code> 里。</p>'
+          assert s.count(old_p) == 1
+          s = s.replace(old_p, new_p)
+
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('map', b0, '->', len(s.encode()), '把', s.count('把'), '问号', s.count('？'))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'map: 轮次表补 253 与 254 两行'
+          git push

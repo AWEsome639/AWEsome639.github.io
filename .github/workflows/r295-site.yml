@@ -1,0 +1,16 @@
+name: r295 site
+on:
+  push:
+    paths:
+      - '.github/workflows/r295-site.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 ci/r295-site.py

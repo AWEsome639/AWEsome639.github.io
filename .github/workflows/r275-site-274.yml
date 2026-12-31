@@ -1,0 +1,83 @@
+name: r275-site-274
+on:
+  push:
+    paths:
+      - .github/workflows/r275-site-274.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          NL=chr(10)
+          def dump(name, s):
+              b=s.encode()
+              print(name, len(b), hashlib.sha1(b).hexdigest())
+              return len(b), hashlib.sha1(b).hexdigest()
+
+          # ---------- map.html
+          p='map.html'; s=open(p).read()
+          assert len(s.encode())==68052, len(s.encode())
+          L=s.split('\n')
+          idx=[i for i,l in enumerate(L) if l.startswith('<tr><td>273</td>')]
+          assert len(idx)==1, idx
+          row='<tr><td>274</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>map.html</code>、<code>now.html</code>、<code>index.html</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code></td><td>索引两页接上 272 与 273 两行，站点三页推前一轮，三份台账收口到 347,929</td></tr>'
+          L[idx[0]+1:idx[0]+1]=[row]
+          s=NL.join(L)
+          for a,b in [('表已排到第 273 行','表已排到第 274 行'),
+                      ('第 273 行是 Round 274 补的','第 273 行是 Round 274 补的，第 274 行是 Round 275 补的')]:
+              assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+          open(p,'w').write(s)
+          assert dump('map',s)==(68487,'f54f2c86422a63aa96876f07ce9e41abb269776e'), dump('map',s)
+
+          # ---------- now.html
+          p='now.html'; s=open(p).read()
+          assert len(s.encode())==21299, len(s.encode())
+          L=s.split('\n')
+          i0=[i for i,l in enumerate(L) if '<b>Round 270</b>' in l][0]
+          i1=[i for i,l in enumerate(L) if '<b>Round 273</b>' in l][0]
+          assert i1-i0==3,(i0,i1)
+          pre='      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-'
+          cards=[
+           ('271','\u3000站点三页跟着 R270 走：轮次表补 269 与 270 两行、66,573 → 67,179；Now 21,647、首页 20,363（<code>922c255</code>）；核对单第七段添纯文本载荷写法、到 15,998（<code>5468892</code>）'),
+           ('272','\u3000索引两页接上 270 与 271 两行：补记页 57,934 → 59,317、主索引 91,447 → 92,228、份数句到二百三十六份（<code>83c2794</code>）；三份台账收口、合计 346,847（<code>aa29a60</code>）'),
+           ('273','\u3000站点三页推前两轮：轮次表补 271 与 272 两行、到 67,732；Now 21,375、首页 20,708（<code>1343c00</code>）；三份台账收口、合计 347,473（<code>c31bcdd</code>）'),
+           ('274','\u3000索引两页接上 272 与 273 两行：补记页 60,895、主索引 92,927、份数句到二百三十八份（<code>5792379</code>）；站点三页推前、map 68,052、Now 21,299、首页 20,920（<code>01e51e0</code>）'),
+          ]
+          L[i0:i1+1]=[pre+n+'.md"><b>Round '+n+'</b>'+t+'</a></li>' for n,t in cards]
+          s=NL.join(L)
+          pairs=[('现写到 <code>round-273.md</code>','现写到 <code>round-274.md</code>'),('共二百三十八份','共二百三十九份'),
+                 ('一百二十四行','一百二十五行'),('六万零八百九十五字节','六万一千六百八十二字节'),('已排到第 273 行','已排到第 274 行')]
+          for a,b in pairs:
+              assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+          open(p,'w').write(s)
+          assert dump('now',s)==(21276,'dfc02b2076a6b5c748983200fa23281aee6d0e49'), dump('now',s)
+
+          # ---------- index.html
+          p='index.html'; s=open(p).read()
+          assert len(s.encode())==20920, len(s.encode())
+          for a,b in [('最近二十一轮','最近二十二轮'),('已到 238 份（R36–R273）','已到 239 份（R36–R274）')]:
+              assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+          tail='R274 索引两页接上 272 与 273 两行、到 60,895 与 92,927（`5792379`），站点三页推前一轮到 68,052 / 21,299 / 20,920（`01e51e0`），三份台账收口到 347,929（`f84ca5b`）。'
+          L=s.split('\n')
+          i=[k for k,l in enumerate(L) if l.startswith('    <b>Latest:</b> ')][0]
+          assert L[i].endswith('（`c31bcdd`）。'), L[i][-40:]
+          L[i]=L[i]+tail
+          j=i+2
+          assert 'round-273' in L[j], L[j]
+          L[j]='    分轮记录见第 274 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-274.md">round-274</a>。'
+          s=NL.join(L)
+          open(p,'w').write(s)
+          assert dump('index',s)==(21121,'65bc849d407d4de255ffe36aba58c4af6fb1ed06'), dump('index',s)
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: rounds table to 274, now cards 271-274, latest 22 rounds"
+          git push

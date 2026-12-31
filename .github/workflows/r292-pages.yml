@@ -1,0 +1,31 @@
+name: r292-pages
+on:
+  push:
+    paths:
+      - '.github/workflows/r292-pages.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {'map.html': (76659, '7c15af2eaa3a98754e2e47f4577ce5dd64216c0c'), 'now.html': (21767, '68b363829ac0894a719f51502d85a987c3eea761')}
+          OPS = [('map.html', [('<tr><td>290</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-290.md</code></td><td>索引两页接上第 289 行，四份台账收口到 360,267，Now 四卡换 286–289，补记页订正条补记第 288 行的落库号 <code>1d6743f</code> 并就此停掉留位，核对单补订正条收口与同字节错字盲区两处</td></tr>', '<tr><td>290</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-290.md</code></td><td>索引两页接上第 289 行，四份台账收口到 360,267，Now 四卡换 286–289，补记页订正条补记第 288 行的落库号 <code>1d6743f</code> 并就此停掉留位，核对单补订正条收口与同字节错字盲区两处</td></tr>\n<tr><td>291</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/rounds/round-291.md</code></td><td>索引两页接上第 290 行，补记页表后添「四列怎么读」与「号与字节的取法」两节、主索引份数到二百五十六份；四份描述型台账分两支收口到 361,186，Now 四卡换 287–290，站点三页拆三支各落一笔，核对单补分推与手写子串 op 两处</td></tr>'), ('表已排到第 290 行，从 01 到现在一条不欠；', '表已排到第 291 行，从 01 到现在一条不欠；'), ('第 290 行是 Round 291 补的，', '第 290 行是 Round 291 补的，第 291 行是 Round 292 补的，')])] + [('now.html', [('round-290.md</code>（R36 起共二百五十五份）', 'round-291.md</code>（R36 起共二百五十六份）'), ('一百四十一行、七万八千二百三十字节，已排到第 290 行', '一百四十二行、八万零九十一字节，已排到第 291 行'), ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-290.md"><b>Round 290</b>\u3000索引两页接上第 289 行：补记页 76,577、主索引 99,928、份数句到二百五十四份（<code>863d52d</code>）；站点三页跟进、map 75,583、Now 21,692、首页 25,334（<code>5eb2bd2</code>）；四份台账到 360,267（<code>37828c3</code>）；建档 5,120（<code>47f56bc</code>）</a></li>', '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-291.md"><b>Round 291</b>\u3000索引两页接上第 290 行：补记页 78,230、主索引 100,397、份数句到二百五十五份（<code>6388e1c</code>）；站点三页分三支各落一笔、map 76,166、Now 21,694、首页 25,668（<code>80cfc84</code> / <code>670f361</code> / <code>c20e38c</code>）；四份台账到 361,186（<code>019d5a6</code> / <code>fc12574</code>）；建档 4,535（<code>1614357</code>）</a></li>\n      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-290.md"><b>Round 290</b>\u3000索引两页接上第 289 行：补记页 76,577、主索引 99,928、份数句到二百五十四份（<code>863d52d</code>）；站点三页跟进、map 75,583、Now 21,692、首页 25,334（<code>5eb2bd2</code>）；四份台账到 360,267（<code>37828c3</code>）；建档 5,120（<code>47f56bc</code>）</a></li>'), ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md"><b>Round 287</b>\u3000索引两页接上第 286 行：补记页 73,335、主索引 98,608、份数句到二百五十一份（<code>b682c55</code>）；站点三页跟上、map 73,873、Now 21,692、首页 24,410（<code>7bc2d8b</code>）；四份台账到 357,633（<code>c060c93</code>）；建档 5,073（<code>e7cc9c6</code>）</a></li>\n', '')])]
+          for path, ops in OPS:
+              s = open(path, encoding='utf-8').read()
+              for old, new in ops:
+                  if s.count(old) != 1:
+                      raise SystemExit('anchor count %d for %r' % (s.count(old), old[:40]))
+                  s = s.replace(old, new)
+              open(path, 'w', encoding='utf-8').write(s)
+          for path, (size, sha) in EXPECT.items():
+              data = open(path, 'rb').read()
+              assert len(data) == size, (path, len(data), size)
+              assert hashlib.sha1(data).hexdigest() == sha, path
+          print('OK')
+          PY

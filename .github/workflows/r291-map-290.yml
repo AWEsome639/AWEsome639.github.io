@@ -1,0 +1,58 @@
+name: r291-map-290.yml
+on:
+  push:
+    paths:
+      - '.github/workflows/r291-map-290.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: apply ops
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {
+           'map.html': (76166, 'ecaabb82239bed1b6c97ea56e32ad1af6eeb8965'),
+          }
+          
+          OPS = [
+            ('map.html', [
+             ('<tr><td>289</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-289.md</code></td><td>索引两页接上第 288 行，四份台账收口到 359,340，Now 四卡换 285–288，补记页订正条补记第 287 行的落库号 <code>9d46240</code> 并留下第 288 行的号，核对单补 op 两形态同居与「行 + 句」拆账两处</td></tr>\n    </table>',
+              '<tr><td>289</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-289.md</code></td><td>索引两页接上第 288 行，四份台账收口到 359,340，Now 四卡换 285–288，补记页订正条补记第 287 行的落库号 <code>9d46240</code> 并留下第 288 行的号，核对单补 op 两形态同居与「行 + 句」拆账两处</td></tr>\n<tr><td>290</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-290.md</code></td><td>索引两页接上第 289 行，四份台账收口到 360,267，Now 四卡换 286–289，补记页订正条补记第 288 行的落库号 <code>1d6743f</code> 并就此停掉留位，核对单补订正条收口与同字节错字盲区两处</td></tr>\n    </table>'),
+             ('    </table>\n    <p style="margin-top:14px">表已排到第 289 行，从 01 到现在一条不欠；其中 148–251 那一百零四行是 Round 252 一次补的，253 与 254 两行是 Round 255 补的，255 至 268 这十四行是 Round 269 一次补的，269 与 270 两行是 Round 271 补的，271 与 272 两行是 Round 273 补的，第 273 行是 Round 274 补的，第 274 行是 Round 275 补的，第 275 行是 Round 276 补的，第 276 行是 Round 277 补的，第 277 行是 Round 278 补的，第 278 行是 Round 279 补的，第 279 行是 Round 280 补的，第 280 行是 Round 281 补的，第 281 行是 Round 282 补的，第 282 行是 Round 283 补的，第 283 行是 Round 284 补的，第 284 行是 Round 285 补的，第 285 行是 Round 286 补的，第 286 行是 Round 287 补的，第 287 行是 Round 288 补的，第 288 行是 Round 289 补的，第 289 行是 Round 290 补的，落点与一句话都取自各轮自己的档案，逐条记在 <code>docs/rounds/</code> 和 <code>now.html</code> 里。</p>\n    <figure class="inline">',
+              '    </table>\n    <p style="margin-top:14px">表已排到第 290 行，从 01 到现在一条不欠；其中 148–251 那一百零四行是 Round 252 一次补的，253 与 254 两行是 Round 255 补的，255 至 268 这十四行是 Round 269 一次补的，269 与 270 两行是 Round 271 补的，271 与 272 两行是 Round 273 补的，第 273 行是 Round 274 补的，第 274 行是 Round 275 补的，第 275 行是 Round 276 补的，第 276 行是 Round 277 补的，第 277 行是 Round 278 补的，第 278 行是 Round 279 补的，第 279 行是 Round 280 补的，第 280 行是 Round 281 补的，第 281 行是 Round 282 补的，第 282 行是 Round 283 补的，第 283 行是 Round 284 补的，第 284 行是 Round 285 补的，第 285 行是 Round 286 补的，第 286 行是 Round 287 补的，第 287 行是 Round 288 补的，第 288 行是 Round 289 补的，第 289 行是 Round 290 补的，第 290 行是 Round 291 补的，落点与一句话都取自各轮自己的档案，逐条记在 <code>docs/rounds/</code> 和 <code>now.html</code> 里。</p>\n    <figure class="inline">'),
+            ]),
+          ]
+          
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          
+          for path, ops in OPS:
+              t = rd(path)
+              for old, new in ops:
+                  n = t.count(old)
+                  assert n == 1, (path, n, old[:40])
+                  t = t.replace(old, new)
+              wr(path, t)
+          
+          for path, (size, h) in EXPECT.items():
+              b = open(path, 'rb').read()
+              assert len(b) == size, (path, len(b), size)
+              assert hashlib.sha1(b).hexdigest() == h, (path, hashlib.sha1(b).hexdigest(), h)
+          print('OK')
+          PY
+      - name: commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'site: map.html'
+          git push origin HEAD:main

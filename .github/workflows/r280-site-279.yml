@@ -1,0 +1,98 @@
+name: r280 site rounds to 279
+on:
+  push:
+    paths:
+      - '.github/workflows/r280-site-279.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: edit
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import hashlib
+
+          S = ''
+
+
+          def rd(p):
+              return open(S + p, encoding='utf-8').read()
+
+
+          def sha1(p):
+              return hashlib.sha1(open(S + p, 'rb').read()).hexdigest()
+
+
+          def rep(s, a, b, n=1):
+              assert s.count(a) == n, (a[:40], s.count(a), n)
+              return s.replace(a, b)
+
+
+          # ---- map.html ----
+          m = rd('map.html')
+          L = m.split('\n')
+          k = [i for i, l in enumerate(L) if l.startswith('<tr><td>278</td>')][0]
+          assert L[k + 1] == '    </table>'
+          new_row = ('<tr><td>279</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、'
+                     '<code>docs/publish-checks.md</code>、<code>docs/reading-map.md</code>、'
+                     '<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、'
+                     '<code>docs/rounds/round-279.md</code></td><td>索引两页接上第 278 行，三份台账收口到 351,377，'
+                     '核对单补自指数字写法一段</td></tr>')
+          m = '\n'.join(L[:k + 1] + [new_row] + L[k + 1:])
+          m = rep(m, '表已排到第 278 行，', '表已排到第 279 行，')
+          m = rep(m, '第 278 行是 Round 279 补的，落点与一句话', '第 278 行是 Round 279 补的，第 279 行是 Round 280 补的，落点与一句话')
+          open(S + 'map.html', 'w', encoding='utf-8').write(m)
+
+          # ---- now.html ----
+          n = rd('now.html')
+          n = rep(n, '现写到 <code>round-278.md</code>（R36 起共二百四十三份）', '现写到 <code>round-279.md</code>（R36 起共二百四十四份）')
+          n = rep(n, '（一百二十九行、六万五千二百九十二字节，已排到第 278 行）', '（一百三十行、六万六千三百二十六字节，已排到第 279 行）')
+          LI = '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-%s.md"><b>Round %s</b>\u3000'
+          c279 = ((LI % ('279', '279'))
+                  + '索引两页接上第 278 行：补记页 65,292、主索引 95,116、份数句到二百四十三份'
+                  '（<code>11beae1</code>）；站点三页推前、map 70,223、Now 21,347、首页 22,149（<code>1146c34</code>）；'
+                  '三份台账到 351,377（<code>63c00d8</code>）；核对单补自指写法一段（<code>2a2655e</code>）</a></li>')
+          NL = n.split('\n')
+          ks = [i for i, l in enumerate(NL) if l.startswith('      <li><a class="round"')]
+          assert len(ks) == 4 and ks[1] == ks[0] + 1 and ks[3] == ks[2] + 1, ks
+          c278, c275, c276, c277 = [NL[i] for i in ks]
+          assert 'round-278.md' in c278 and 'round-275.md' in c275 and 'round-276.md' in c276 and 'round-277.md' in c277
+          n = '\n'.join(NL[:ks[0]] + [c279, c278, c277, c276] + NL[ks[3] + 1:])
+          open(S + 'now.html', 'w', encoding='utf-8').write(n)
+
+          # ---- index.html ----
+          x = rd('index.html')
+          x = rep(x, '最近二十六轮都落在台账与站点那几页上', '最近二十七轮都落在台账与站点那几页上')
+          x = rep(x, '已到 243 份（R36–R278）', '已到 244 份（R36–R279）')
+          x = rep(x, '核对单补两段实证到 17,007（`503afcc`）；`map.html` 第六节轮次表补第 277 行。',
+                  '核对单补两段实证到 17,007（`503afcc`）；`map.html` 第六节轮次表补第 277 行。'
+                  'R279 索引两页接上第 278 行、到 65,292 与 95,116（`11beae1`），站点三页推前一轮到 70,223 / 21,347 / 22,149'
+                  '（`1146c34`），三份描述型台账收口到 351,377（`63c00d8`），核对单补「自指数字用占位符加定值迭代」一段到 18,109'
+                  '（`2a2655e`）；`map.html` 第六节轮次表补第 278 行。')
+          x = rep(x, '分轮记录见第 278 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-278.md">round-278</a>。',
+                  '分轮记录见第 279 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-279.md">round-279</a>。')
+          open(S + 'index.html', 'w', encoding='utf-8').write(x)
+
+          GATE = {
+              'map.html': (70666, 'e4f993101926a0245f12fdc59a34d58b41ac817f'),
+              'now.html': (21458, '7de9070b3108d1803cec3bdea9f6a81fa77f5b5a'),
+              'index.html': (22488, '98c01a12e1568dec9945ff13ec7ce4a586a2cbba'),
+          }
+
+          for p, (sz, h) in GATE.items():
+              b = open(S + p, 'rb').read()
+              assert len(b) == sz, (p, len(b), sz)
+              assert hashlib.sha1(b).hexdigest() == h, (p, hashlib.sha1(b).hexdigest(), h)
+          print('site pages ok', sum(v[0] for v in GATE.values()))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'site: rounds to 279'
+          git push

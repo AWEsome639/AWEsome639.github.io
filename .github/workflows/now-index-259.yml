@@ -1,0 +1,80 @@
+name: now-index-259
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-259.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+
+          def blob(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          def size(p):
+              return len(io.open(p, encoding='utf-8').read().encode())
+
+
+          assert size('now.html') == 21001
+          assert blob('now.html') == 'e00fc74cd4a0846f4ceb6a25a43a8486bae100a1'
+          assert size('index.html') == 18519
+          assert blob('index.html') == '17383df2d37f7bd9e30ca0a5cea81bf94a602ebb'
+
+          n = io.open('now.html', encoding='utf-8').read()
+          o = '现写到 <code>round-257.md</code>（R36 起共二百二十二份），另有一份主索引和一份 153 起的补记（一百零六行、四万五千五百零八字节，已排到第 255 行）'
+          assert n.count(o) == 1
+          n = n.replace(o, '现写到 <code>round-258.md</code>（R36 起共二百二十三份），另有一份主索引和一份 153 起的补记（一百零九行、四万七千二百五十九字节，已排到第 258 行）')
+
+          L = n.split('\n')
+          old254 = [k for k, l in enumerate(L) if 'round-254.md"><b>Round 254</b>' in l]
+          assert len(old254) == 1
+          p257 = [k for k, l in enumerate(L) if 'round-257.md"><b>Round 257</b>' in l]
+          assert len(p257) == 1
+          newrow = '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-258.md"><b>Round 258</b>　Now 与首页 20,941 → 21,001 与 18,582 → 18,519（<code>68d0930</code>）；短链总账 7,340 → 7,730、阅读地图 41,905 → 42,467、对照表 5,263 → 5,563</a></li>'
+          L.insert(p257[0] + 1, newrow)
+          del L[old254[0]]
+          n = '\n'.join(L)
+          io.open('now.html', 'w', encoding='utf-8').write(n)
+
+          i = io.open('index.html', encoding='utf-8').read()
+          o = '最近五轮都落在台账与站点那几页上'
+          assert i.count(o) == 1
+          i = i.replace(o, '最近七轮都落在台账与站点那几页上')
+          o = '主索引 R256 到 83,064、R257 到 83,067。'
+          assert i.count(o) == 1
+          i = i.replace(o, '主索引 R256 到 83,064、R257 到 83,067；R258 换到 Now 21,001 与首页 18,519（`68d0930`）；R259 主索引表体接到第 258 行、补记页补 256 至 258 三行，两页到 86,541 与 47,259（`1c96229`）。')
+          o = 'R36 起逐轮一文，已到 222 份（R36–R257）'
+          assert i.count(o) == 1
+          i = i.replace(o, 'R36 起逐轮一文，已到 223 份（R36–R258）')
+          o = '分轮记录见第 257 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-257.md">round-257</a>。'
+          assert i.count(o) == 1
+          i = i.replace(o, '分轮记录见第 258 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-258.md">round-258</a>。')
+          io.open('index.html', 'w', encoding='utf-8').write(i)
+
+          assert size('now.html') == 21003
+          assert blob('now.html') == '4b62a5eff22b20971ce0ece9538876a28c30046a'
+          assert size('index.html') == 18695
+          assert blob('index.html') == 'a21403414ed96ce0af5ee0d4b414d444fa0b8486'
+          for p in ('now.html', 'index.html'):
+              t = io.open(p, encoding='utf-8').read()
+              assert '\ufffd' not in t
+              assert t.endswith('\n')
+              print(p, size(p), blob(p), 'ba', t.count('把'))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: Now 台账句与四轮换底到 258，首页 Latest 续 R258 与 R259"
+          git push

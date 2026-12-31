@@ -1,0 +1,70 @@
+name: r273-site-271-272
+on:
+  push:
+    paths:
+      - .github/workflows/r273-site-271-272.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          P = r"""
+          ##FILE map.html
+          ##SIZE 67732
+          ##SHA1 e0555e4d858e88c6005522d323ff79c1a8fdd468
+          <tr><td>270</td><td><code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code></td><td>三份描述型台账换数到 346,059，索引两页接上第 269 行</td></tr><<<tr><td>270</td><td><code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code></td><td>三份描述型台账换数到 346,059，索引两页接上第 269 行</td></tr>^^<tr><td>271</td><td><code>map.html</code>、<code>now.html</code>、<code>index.html</code>、<code>docs/publish-checks.md</code></td><td>站点三页跟着 R270 走，核对单添纯文本载荷写法</td></tr>^^<tr><td>272</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code></td><td>索引两页接上 270 与 271 两行，三份台账收口到 346,847</td></tr>
+          表已排到第 270 行，<<表已排到第 272 行，
+          269 与 270 两行是 Round 271 补的，<<269 与 270 两行是 Round 271 补的，271 与 272 两行是 Round 273 补的，
+          ##END
+          ##FILE now.html
+          ##SIZE 21375
+          ##SHA1 a930d09dd6e8bc28f1ba651a0d3743674efb230d
+          现写到 <code>round-270.md</code>（R36 起共二百三十五份）<<现写到 <code>round-272.md</code>（R36 起共二百三十七份）
+          （一百二十行、五万七千九百三十四字节，已排到第 269 行）<<（一百二十二行、五万九千三百一十七字节，已排到第 271 行）
+                <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-267.md"><b>Round 267</b>　补记页 53,808 → 54,878、表行到一百一十七条（<code>3a88d68</code>）；主索引 89,189 → 90,124、份数句到二百三十二份（<code>0ac165f</code>、<code>01350df</code>）；主台账添「Round 36 起改记法」一节、到 42,883（<code>31aae69</code>）；三份台账同笔、合计 342,257（<code>03baaf9</code>）；Now 21,397、首页 19,789（<code>226af8d</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-268.md"><b>Round 268</b>　补记页 54,878 → 56,029、表行到一百一十八条（<code>3a88d68</code>）；主索引 90,124 → 90,657、份数句到二百三十三份（<code>61076c8</code>、<code>2b4a3d8</code>）；三份台账同笔、合计 342,550（<code>4db8ad7</code>）；Now 21,545、首页 19,934（<code>a7fa5b9</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-269.md"><b>Round 269</b>　轮次表补 255–268 十四行、63,413 → 66,573（<code>0fb02b3</code>）；补记页补到第 268 行、五万七千零四十一字节（<code>397f0c3</code>）；主索引接上第 268 行、到 91,085；Now 21,609、首页 20,219（<code>bfb09ba</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-270.md"><b>Round 270</b>　三份描述型台账换数、合计 346,059（<code>c83d913</code>）；补记页补到第 269 行、五万七千九百三十四字节（<code>281d3ab</code>）；主索引接上第 269 行、到 91,447；建档 round-270（<code>ca467d8e</code>）</a></li><<      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-269.md"><b>Round 269</b>　轮次表补 255–268 十四行、63,413 → 66,573（<code>0fb02b3</code>）；补记页补到第 268 行、五万七千零四十一字节（<code>397f0c3</code>）；主索引接上第 268 行、到 91,085；Now 21,609、首页 20,219（<code>bfb09ba</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-270.md"><b>Round 270</b>　三份描述型台账换数、合计 346,059（<code>c83d913</code>）；补记页补到第 269 行、五万七千九百三十四字节（<code>281d3ab</code>）；主索引接上第 269 行、到 91,447；建档 round-270（<code>ca467d8e</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-271.md"><b>Round 271</b>　站点三页跟着 R270 走：轮次表补 269 与 270 两行、66,573 → 67,179；Now 21,647、首页 20,363（<code>922c255</code>）；核对单第七段添纯文本载荷写法、到 15,998（<code>5468892</code>）</a></li>^^      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-272.md"><b>Round 272</b>　索引两页接上 270 与 271 两行：补记页 57,934 → 59,317、主索引 91,447 → 92,228、份数句到二百三十六份（<code>83c2794</code>）；三份台账收口、合计 346,847（<code>aa29a60</code>）</a></li>
+          ##END
+          ##FILE index.html
+          ##SIZE 20708
+          ##SHA1 515a87204132f07c5a53194b31e1f338d6a939fd
+          最近十八轮<<最近二十轮
+          已到 235 份（R36–R270）<<已到 237 份（R36–R272）
+          索引两页接上第 269 行、到 57,934 与 91,447（`281d3ab`）。<<索引两页接上第 269 行、到 57,934 与 91,447（`281d3ab`）。R271 站点三页跟着走，`map.html` 补 269 与 270 两行、到 67,179，`now.html` 21,647、`index.html` 20,363（`922c255`），核对单第七段添纯文本载荷写法、到 15,998（`5468892`）。R272 索引两页接上 270 与 271 两行、到 59,317 与 92,228（`83c2794`），三份台账同笔收口到 346,847（`aa29a60`）。
+          分轮记录见第 270 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-270.md">round-270</a>。<<分轮记录见第 272 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-272.md">round-272</a>。
+          ##END
+          """
+          def dec(t): return t.replace('^^', '\n')
+          mode, cur, files = None, None, {}
+          for ln in P.split('\n'):
+              if ln.startswith('##FILE'):
+                  cur = ln.split(' ', 1)[1].strip(); files[cur] = {'subs': []}
+              elif ln.startswith('##SIZE'): files[cur]['size'] = int(ln.split(' ', 1)[1])
+              elif ln.startswith('##SHA1'): files[cur]['sha'] = ln.split(' ', 1)[1].strip()
+              elif ln == '##END': cur = None
+              elif cur is None: pass
+              else:
+                  o, n = ln.split('<<', 1); files[cur]['subs'].append([o, n])
+          for name in files:
+              f = files[name]
+              s = open(name, encoding='utf-8').read()
+              for o, n in f['subs']:
+                  o = dec(o); n = dec(n)
+                  assert s.count(o) == 1, (name, o[:30], s.count(o))
+                  s = s.replace(o, n)
+              open(name, 'w', encoding='utf-8').write(s)
+              b = s.encode()
+              assert len(b) == f['size'], (name, len(b), f['size'])
+              assert hashlib.sha1(b).hexdigest() == f['sha'], (name, hashlib.sha1(b).hexdigest())
+              print('ok', name, len(b))
+
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: map 271-272 rows, now cards and index to round 272"
+          git push

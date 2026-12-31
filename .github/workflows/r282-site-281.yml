@@ -1,0 +1,58 @@
+name: r282 site 281
+on: push
+permissions:
+  contents: write
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: apply and gate
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          def rep(s, a, b, n=1):
+              assert s.count(a) == n, (a[:30], s.count(a))
+              return s.replace(a, b)
+          GATE = {}
+          s = rd('map.html')
+          s = rep(s, '<tr><td>280</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/round-280.md</code></td><td>索引两页接上第 279 行，三份台账收口到 352,270，Now 四卡改成由新到旧</td></tr>\n', '<tr><td>280</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/round-280.md</code></td><td>索引两页接上第 279 行，三份台账收口到 352,270，Now 四卡改成由新到旧</td></tr>\n<tr><td>281</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/round-281.md</code></td><td>索引两页接上第 280 行，三份台账收口到 352,955，Now 四卡换 277–280</td></tr>\n')
+          s = rep(s, '表已排到第 280 行', '表已排到第 281 行')
+          s = rep(s, '第 280 行是 Round 281 补的，落点', '第 280 行是 Round 281 补的，第 281 行是 Round 282 补的，落点')
+          wr('map.html', s)
+          GATE['map.html'] = (71455, 'bcc73bb36ee053108b9fa088b7b83bab0e2fd498')
+          s = rd('now.html')
+          s = rep(s, '现写到 <code>round-280.md</code>（R36 起共二百四十五份）', '现写到 <code>round-281.md</code>（R36 起共二百四十六份）')
+          s = rep(s, '（一百三十一行、六万七千一百三十三字节，已排到第 280 行）', '（一百三十二行、六万七千九百二十四字节，已排到第 281 行）')
+          s = rep(s, '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-277.md"><b>Round 277</b>\u3000索引两页接上第 275 行：补记页 63,455、主索引 94,187、份数句到二百四十一份（<code>5f2a4c7</code>）；站点三页推前、map 69,365、Now 21,278、首页 21,601（<code>63d90b8</code>）；三份台账到 349,902（<code>d6e9bfc</code>）</a></li>\n', '')
+          s = rep(s, '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-280.md">', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-281.md"><b>Round 281</b>\u3000索引两页接上第 280 行：补记页 67,133、主索引 95,976、份数句到二百四十五份（<code>a1f40b7</code>）；站点三页推前、map 71,063、Now 21,498、首页 22,736（<code>490cd50</code>）；三份台账到 352,955（<code>7f86465</code>）</a></li>\n      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-280.md">')
+          assert 'round-277.md' not in s
+          assert s.count('<b>Round 281</b>') == 1
+          wr('now.html', s)
+          GATE['now.html'] = (21498, 'ebb667d2ba570d59c3084ef99a550e42eaa62cd2')
+          s = rd('index.html')
+          s = rep(s, '最近二十八轮', '最近二十九轮')
+          s = rep(s, '已到 245 份（R36–R280）', '已到 246 份（R36–R281）')
+          s = rep(s, '`map.html` 第六节轮次表补第 279 行。', '`map.html` 第六节轮次表补第 279 行。R281 索引两页接上第 280 行、到 67,133 与 95,976（`a1f40b7`），站点三页推前一轮到 71,063 / 21,498 / 22,736（`490cd50`），三份描述型台账收口到 352,955（`7f86465`）；`map.html` 第六节轮次表补第 280 行。')
+          s = rep(s, '分轮记录见第 280 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-280.md">round-280</a>。', '分轮记录见第 281 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-281.md">round-281</a>。')
+          wr('index.html', s)
+          GATE['index.html'] = (22984, '4b451e0e22c14fd04954cf739109cee6067b0a71')
+          for p, (sz, h) in GATE.items():
+              d = open(p, 'rb').read()
+              assert len(d) == sz, (p, len(d), sz)
+              assert hashlib.sha1(d).hexdigest() == h, p
+          print('gates ok')
+          PY
+      - name: commit and push
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add map.html now.html index.html
+          git commit -m "site: rounds to 281"
+          git push

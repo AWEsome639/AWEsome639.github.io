@@ -1,0 +1,42 @@
+name: r269 map rows 255-268
+on:
+  push:
+    paths:
+      - '.github/workflows/r269-map-255-268.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch map.html
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+          p = 'map.html'
+          s = open(p, encoding='utf-8').read()
+          row = d('PHRyPjx0ZD4yNTQ8L3RkPjx0ZD48Y29kZT53cml0aW5nLmh0bWw8L2NvZGU+44CBPGNvZGU+Z2FsbGVyeS5odG1sPC9jb2RlPuOAgTxjb2RlPmNvbG9waG9uLmh0bWw8L2NvZGU+44CBPGNvZGU+ZG9jcy9zaXRlLW5hdi1hdWRpdC5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPjwvdGQ+PHRkPuS4pOmhtSBuYXYg6KGl5ruh5YWt6aKX77yM5Y2B5YWt6aG157y65Y+j5riF6Zu2PC90ZD48L3RyPg==')
+          assert s.count(row) == 1, s.count(row)
+          blk = d('PHRyPjx0ZD4yNTU8L3RkPjx0ZD48Y29kZT5tYXAuaHRtbDwvY29kZT7jgIE8Y29kZT5kb2NzL3Nob3J0bGluay1pbnZlbnRvcnkubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yZWFkaW5nLW1hcC5tZDwvY29kZT48L3RkPjx0ZD7ova7mrKHooajooaUgMjUz44CBMjU0IOS4pOihjO+8jOS4pOS7veWPsOi0pui3n+edgOaNouaVsDwvdGQ+PC90cj4KPHRyPjx0ZD4yNTY8L3RkPjx0ZD48Y29kZT5kb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kPC9jb2RlPuOAgTxjb2RlPmRvY3MvcHVibGlzaC1jaGVja3MubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yb3VuZHMvUkVBRE1FLm1kPC9jb2RlPjwvdGQ+PHRkPuWuoeiuoeWNleaUtuaVtO+8jOaguOWvueWNleW8gOesrOS4g+auteiusuWkp+aWh+S7tuS6pCBDSSDokL3lupM8L3RkPjwvdHI+Cjx0cj48dGQ+MjU3PC90ZD48dGQ+PGNvZGU+ZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3Nob3J0bGluay1pbnZlbnRvcnkubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yZWFkaW5nLW1hcC5tZDwvY29kZT48L3RkPjx0ZD7ooaXorrDpobXooaXnrKwgMjU1IOihjO+8jOS4pOS7veWPsOi0puaNouaVsOWIsCBSMjU3PC90ZD48L3RyPgo8dHI+PHRkPjI1ODwvdGQ+PHRkPjxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+44CBPGNvZGU+ZG9jcy9yZWFkaW5nLW1hcC5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3Nob3J0bGluay1pbnZlbnRvcnkubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9zaXRlLW5hdi1hdWRpdC5tZDwvY29kZT48L3RkPjx0ZD5Ob3cg5LiO6aaW6aG15pS25bmz5Zub6L2u77yM5LiJ5Lu95Y+w6LSm5ZCM56yU5o2i5pWwPC90ZD48L3RyPgo8dHI+PHRkPjI1OTwvdGQ+PHRkPjxjb2RlPmRvY3Mvcm91bmRzL1JFQURNRS5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPuOAgTxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+PC90ZD48dGQ+5Li757Si5byV5LiA5qyh5o6l5LiKIDI1MSDoh7MgMjU4IOWFq+ihjO+8jOWFqOermeaUtuW5szwvdGQ+PC90cj4KPHRyPjx0ZD4yNjA8L3RkPjx0ZD48Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPuOAgTxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+PC90ZD48dGQ+6KGl6K6w6aG16KGl56ysIDI1OSDooYzvvIxOb3cg5Zub6L2u5o2i5bqVIDI1NiDoh7MgMjU5PC90ZD48L3RyPgo8dHI+PHRkPjI2MTwvdGQ+PHRkPjxjb2RlPmRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yb3VuZHMvUkVBRE1FLm1kPC9jb2RlPuOAgTxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+PC90ZD48dGQ+6KGl6K6w6aG16KGl56ysIDI2MCDooYzvvIzkuLvntKLlvJXmjqXkuIrnrKwgMjU544CBMjYwIOS4pOihjDwvdGQ+PC90cj4KPHRyPjx0ZD4yNjI8L3RkPjx0ZD48Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPuOAgTxjb2RlPmRvY3Mvcm91bmRzL1JFQURNRS5tZDwvY29kZT7jgIE8Y29kZT5ub3cuaHRtbDwvY29kZT7jgIE8Y29kZT5pbmRleC5odG1sPC9jb2RlPjwvdGQ+PHRkPuihpeiusOmhteihpeesrCAyNjEg6KGM77yM5Li757Si5byV5o6l5LiK56ysIDI2MSDooYw8L3RkPjwvdHI+Cjx0cj48dGQ+MjYzPC90ZD48dGQ+PGNvZGU+ZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3JvdW5kcy9SRUFETUUubWQ8L2NvZGU+44CBPGNvZGU+bm93Lmh0bWw8L2NvZGU+44CBPGNvZGU+aW5kZXguaHRtbDwvY29kZT48L3RkPjx0ZD7ooaXorrDpobXooaXnrKwgMjYyIOihjO+8jOS4u+e0ouW8leaOpeS4iuesrCAyNjIg6KGMPC90ZD48L3RyPgo8dHI+PHRkPjI2NDwvdGQ+PHRkPjxjb2RlPmRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yb3VuZHMvUkVBRE1FLm1kPC9jb2RlPuOAgTxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+PC90ZD48dGQ+6KGl6K6w6aG16KGl56ysIDI2MyDooYzvvIzkuLvntKLlvJXmjqXkuIrnrKwgMjYzIOihjDwvdGQ+PC90cj4KPHRyPjx0ZD4yNjU8L3RkPjx0ZD48Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPuOAgTxjb2RlPmRvY3Mvcm91bmRzL1JFQURNRS5tZDwvY29kZT7jgIE8Y29kZT5ub3cuaHRtbDwvY29kZT7jgIE8Y29kZT5pbmRleC5odG1sPC9jb2RlPjwvdGQ+PHRkPuihpeiusOmhteihpeesrCAyNjQg6KGM77yM5Li757Si5byV5o6l5LiK56ysIDI2NCDooYw8L3RkPjwvdHI+Cjx0cj48dGQ+MjY2PC90ZD48dGQ+PGNvZGU+ZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZDwvY29kZT7jgIE8Y29kZT5kb2NzL3JvdW5kcy9SRUFETUUubWQ8L2NvZGU+44CBPGNvZGU+bm93Lmh0bWw8L2NvZGU+44CBPGNvZGU+aW5kZXguaHRtbDwvY29kZT48L3RkPjx0ZD7ooaXorrDpobXooaXnrKwgMjY1IOihjO+8jOS4u+e0ouW8leaOpeS4iuesrCAyNjUg6KGMPC90ZD48L3RyPgo8dHI+PHRkPjI2NzwvdGQ+PHRkPjxjb2RlPmRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWQ8L2NvZGU+44CBPGNvZGU+ZG9jcy9yb3VuZHMvUkVBRE1FLm1kPC9jb2RlPuOAgTxjb2RlPm5vdy5odG1sPC9jb2RlPuOAgTxjb2RlPmluZGV4Lmh0bWw8L2NvZGU+PC90ZD48dGQ+6KGl6K6w6aG16KGl56ysIDI2NiDooYzvvIzkuLvntKLlvJXmjqXkuIrnrKwgMjY2IOihjO+8jOermeeCueS4pOmhteaUtuW5szwvdGQ+PC90cj4KPHRyPjx0ZD4yNjg8L3RkPjx0ZD48Y29kZT5kb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kPC9jb2RlPuOAgTxjb2RlPmRvY3Mvcm91bmRzL1JFQURNRS5tZDwvY29kZT7jgIE8Y29kZT5ub3cuaHRtbDwvY29kZT7jgIE8Y29kZT5pbmRleC5odG1sPC9jb2RlPuOAgTxjb2RlPmRvY3MvcmVhZGluZy1tYXAubWQ8L2NvZGU+PC90ZD48dGQ+6KGl6K6w6aG16KGl56ysIDI2NyDooYzvvIzkuLvntKLlvJXmjqXkuIrnrKwgMjY3IOihjO+8jOS4ieS7veWPsOi0puaNouaVsOWIsCAzNDIsNTUwPC90ZD48L3RyPg==')
+          s = s.replace(row, row + chr(10) + blk)
+          op = d('PHAgc3R5bGU9Im1hcmdpbi10b3A6MTRweCI+6KGo5bey5o6S5Yiw56ysIDI1NCDooYzvvIzku44gMDEg5Yiw546w5Zyo5LiA5p2h5LiN5qyg77yb5YW25LitIDE0OOKAkzI1MSDpgqPkuIDnmb7pm7blm5vooYzmmK8gUm91bmQgMjUyIOS4gOasoeihpeeahO+8jDI1MyDkuI4gMjU0IOS4pOihjOaYryBSb3VuZCAyNTUg6KGl55qE77yM6JC954K55LiO5LiA5Y+l6K+d6YO95Y+W6Ieq5ZCE6L2u6Ieq5bex55qE5qGj5qGI77yM6YCQ5p2h6K6w5ZyoIDxjb2RlPmRvY3Mvcm91bmRzLzwvY29kZT4g5ZKMIDxjb2RlPm5vdy5odG1sPC9jb2RlPiDph4zjgII8L3A+')
+          npz = d('PHAgc3R5bGU9Im1hcmdpbi10b3A6MTRweCI+6KGo5bey5o6S5Yiw56ysIDI2OCDooYzvvIzku44gMDEg5Yiw546w5Zyo5LiA5p2h5LiN5qyg77yb5YW25LitIDE0OOKAkzI1MSDpgqPkuIDnmb7pm7blm5vooYzmmK8gUm91bmQgMjUyIOS4gOasoeihpeeahO+8jDI1MyDkuI4gMjU0IOS4pOihjOaYryBSb3VuZCAyNTUg6KGl55qE77yMMjU1IOiHsyAyNjgg6L+Z5Y2B5Zub6KGM5pivIFJvdW5kIDI2OSDkuIDmrKHooaXnmoTvvIzokL3ngrnkuI7kuIDlj6Xor53pg73lj5boh6rlkITova7oh6rlt7HnmoTmoaPmoYjvvIzpgJDmnaHorrDlnKggPGNvZGU+ZG9jcy9yb3VuZHMvPC9jb2RlPiDlkowgPGNvZGU+bm93Lmh0bWw8L2NvZGU+IOmHjOOAgjwvcD4=')
+          assert s.count(op) == 1, s.count(op)
+          s = s.replace(op, npz)
+          b = s.encode('utf-8')
+          assert len(b) == 66573, len(b)
+          assert bs(b) == '0644a8c6b372c93fad199a34e811d5b504885bfe', bs(b)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('ok', len(b), bs(b))
+
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: map rounds table rows 255-268 (R269)"
+          git push

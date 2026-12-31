@@ -60,7 +60,7 @@ jobs:
           N[cards[0]:cards[-1]+1]=newcards
           led=[i for i,x in enumerate(N) if '现写到 <code>round-275.md</code>' in x]
           assert len(led)==1, led
-          N[led[0]]=N[led[0]].replace('现写到 <code>round-275.md</code>（R36 起共二百四十份）','现写到 <code>round-276.md</code>（R36 起共二百十一份）').replace(
+          N[led[0]]=N[led[0]].replace('现写到 <code>round-275.md</code>（R36 起共二百四十份）','现写到 <code>round-276.md</code>（R36 起共二百四十一份）').replace(
            '（一百二十六行、六万二千五百七十四字节，已排到第 275 行）','（一百二十七行、六万三千四百五十五字节，已排到第 276 行）')
           t2='\n'.join(N); open('now.html','w',encoding='utf-8',newline='').write(t2)
 

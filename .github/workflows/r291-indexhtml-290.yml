@@ -1,0 +1,60 @@
+name: r291-indexhtml-290.yml
+on:
+  push:
+    paths:
+      - '.github/workflows/r291-indexhtml-290.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: apply ops
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {
+           'index.html': (25668, '6582007004c0cc77577cf8136301f5a17457f155'),
+          }
+          
+          OPS = [
+            ('index.html', [
+             ('`map.html` 第六节轮次表补第 288 行。',
+              '`map.html` 第六节轮次表补第 288 行。R290 索引两页接上第 289 行、到 76,577 与 99,928（`863d52d`），订正条补记第 288 行落库号后停掉留位；站点三页跟到 75,583 / 21,692 / 25,334（`5eb2bd2`），四份描述型台账与核对单收口到 360,267（`37828c3`），建档 5,120（`47f56bc`）；`map.html` 第六节轮次表补第 289 行。'),
+             ('已到 254 份（R36–R289）',
+              '已到 255 份（R36–R290）'),
+             ('分轮记录见第 289 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-289.md">round-289</a>。',
+              '分轮记录见第 290 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-290.md">round-290</a>。'),
+            ]),
+          ]
+          
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          
+          for path, ops in OPS:
+              t = rd(path)
+              for old, new in ops:
+                  n = t.count(old)
+                  assert n == 1, (path, n, old[:40])
+                  t = t.replace(old, new)
+              wr(path, t)
+          
+          for path, (size, h) in EXPECT.items():
+              b = open(path, 'rb').read()
+              assert len(b) == size, (path, len(b), size)
+              assert hashlib.sha1(b).hexdigest() == h, (path, hashlib.sha1(b).hexdigest(), h)
+          print('OK')
+          PY
+      - name: commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'site: index.html'
+          git push origin HEAD:main

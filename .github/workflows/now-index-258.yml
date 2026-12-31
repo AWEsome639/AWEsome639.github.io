@@ -1,0 +1,65 @@
+name: now-index-258
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-258.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          def h(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          # --- now.html ---
+          p = 'now.html'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 20941
+          o = '<code>round-252.md</code>（R36 起共二百一十七份），另有一份主索引和一份 153 起的补记（一百零一行，已排到第 252 行）'
+          assert s.count(o) == 1
+          s = s.replace(o, '<code>round-257.md</code>（R36 起共二百二十二份），另有一份主索引和一份 153 起的补记（一百零六行、四万五千五百零八字节，已排到第 255 行）')
+          L = s.split('\n')
+          idx = [i for i, l in enumerate(L) if '<li><a class="round"' in l]
+          assert idx == [106, 107, 108, 109], idx
+          indent = '      '
+          new = [
+              '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-254.md"><b>Round 254</b>　写作、图库、题记三页一起改，29,554 / 35,409 / 16,430（<code>e0cb6d0</code>），nav 少的两页六颗补齐；补记页 41,289 → 45,045；建档 round-254</a></li>',
+              '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-255.md"><b>Round 255</b>　map.html 62,903 → 63,413（<code>407c7a5</code>），轮次表补 253、254 两行；阅读地图 40,803 → 41,195、短链总账 6,755 → 6,964；建档 round-255</a></li>',
+              '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-256.md"><b>Round 256</b>　审计单 4,899 → 5,263、核对单 13,862 → 14,125、主索引 83,067 → 83,064；建档 round-256</a></li>',
+              '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-257.md"><b>Round 257</b>　短链总账 6,964 → 7,340、阅读地图 41,195 → 41,905、补记页 45,045 → 45,508、主索引份数句推到 257；建档 round-257</a></li>',
+          ]
+          L[idx[0]:idx[-1] + 1] = [indent + x for x in new]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 21001
+          assert h(p) == 'e00fc74cd4a0846f4ceb6a25a43a8486bae100a1', h(p)
+
+          # --- index.html ---
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 18582
+          L = s.split('\n')
+          assert L[126].lstrip().startswith('<b>Latest:</b>')
+          assert L[128].startswith('    分轮记录见第 252 轮')
+          L[126] = '    <b>Latest:</b> 这一段每轮都会过时，所以只写已经落地的那几笔。最近五轮都落在台账与站点那几页上：`map.html` R255 到 63,413（`407c7a5`），第六节轮次表补上 253 与 254 两行；`writing.html`、`gallery.html`、`colophon.html` R254 一起改到 29,554 / 35,409 / 16,430（`e0cb6d0`），nav 少的两页六颗也补齐；`now.html` 与 `index.html` R253 收整到 20,941 与 18,582（`3af2dd8`）。台账这边：短链总账 R255 到 6,964、R257 到 7,340，十六页 267 处、逐页相加 232、去重 171；阅读地图 R255 到 41,195、R257 到 41,905；补记页 R254 到 45,045、R257 到 45,508；核对单 R256 到 14,125，第七段写的正是「大文件交给 CI 落库」这条路；页与文件的对照表 R256 到 5,263；主索引 R256 到 83,064、R257 到 83,067。R36 起逐轮一文，已到 222 份（R36–R257）。'
+          L[128] = '    分轮记录见第 257 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-257.md">round-257</a>。'
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 18519
+          assert h(p) == '17383df2d37f7bd9e30ca0a5cea81bf94a602ebb', h(p)
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: 现在页四轮换到 254-257，首页 Latest 追到 R257"
+          git push

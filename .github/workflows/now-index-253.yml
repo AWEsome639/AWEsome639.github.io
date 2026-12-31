@@ -1,0 +1,57 @@
+name: now-index-round-253
+
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-253.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch two pages
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          NL = chr(10)
+          ROWS = [
+          '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-249.md"><b>Round 249</b>　核对单 10727 → 12250 添「差 0」一行；now 21197 → 21166，四轮换底 244–247；短链总账 5657 → 5883 全表回核；建档 round-249</a></li>',
+          '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-250.md"><b>Round 250</b>　补记页改由 CI 落库，补第 245–248 四行、39752 → 41289；now 21166 → 21160；核对单新开第七段；建档 round-250</a></li>',
+          '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-251.md"><b>Round 251</b>　主索引 38128 → 83028，表体一次接到第 250 行；补记页 41289 → 42920 补 249、250 两行；建档 round-251</a></li>',
+          '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-252.md"><b>Round 252</b>　站点 map.html 45807 → 62903，第六节轮次表从第 147 行一次接到第 252 行；短链清单与对照表跟改；建档 round-252</a></li>',
+          ]
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          s = rd('now.html')
+          o = '现写到 <code>round-249.md</code>（R36 起共二百一十四份），另有一份主索引和一份 153 起的补记（九十九行，已排到第 248 行）'
+          n = '现写到 <code>round-252.md</code>（R36 起共二百一十七份），另有一份主索引和一份 153 起的补记（一百零一行，已排到第 252 行）'
+          assert s.count(o) == 1
+          s = s.replace(o, n)
+          L = s.split(NL)
+          idx = [i for i, l in enumerate(L) if 'class="round"' in l]
+          assert len(idx) == 4
+          L[idx[0]:idx[-1] + 1] = ROWS
+          s = NL.join(L)
+          wr('now.html', s)
+          t = rd('index.html')
+          M = t.split(NL)
+          assert M[126].startswith('    <b>Latest:</b>')
+          assert M[128].startswith('    分轮记录见第 242 轮')
+          M[126] = '    <b>Latest:</b> 这一段每轮都会过时，所以只写已经落地的那几笔。最近十轮几乎都落在台账与站点那几页上：`map.html` R252 从 45,807 到 62,903（`2036339`），第六节那张轮次表一次从第 147 行接到第 252 行，从 01 到 252 一条不欠；主索引 R251 从 38,128 到 83,028（`d9feaf2`），表体从第 152 行接到第 250 行；补记页 R248 到 39,752、R250 到 41,289、R251 到 42,920，251 与 252 两行仍记在那一页；`now.html` R246 到 21,196、R248 到 21,197、R249 到 21,166、R250 到 21,160，四轮与台账句跟着换到底。核对单 `docs/publish-checks.md` R249 到 12,250、R251 到 13,862，第七段写的正是「大文件交给 CI 落库」这条路；短链总账 `docs/shortlink-inventory.md` R252 到 6,416，十六页 267 处、逐页相加 232、去重 171；对照表 R247 到 39,221、R252 到 39,689。R36 起逐轮一文，已到 217 份（R36–R252）。'
+          M[128] = '    分轮记录见第 252 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-252.md">round-252</a>。'
+          t = NL.join(M)
+          wr('index.html', t)
+          print('now', len(s.encode()), 'index', len(t.encode()))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "now/index: 四轮换底 249-252、台账句推到 round-252，首页 Latest 与分轮链接收平"
+          git push

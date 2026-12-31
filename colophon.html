@@ -96,7 +96,7 @@ footer a:hover{color:var(--mint)}
   <span class="chip"><i class="dot" style="background:#3d6bff"></i>#3d6bff 线</span>
   <span class="chip"><i class="dot" style="background:#12d6c4"></i>#12d6c4 光</span>
 </div>
-<p class="dim">薄荷绿在这套图里只干一件事：指出「就是这一处」。它不是装饰色，一处画面里只允许出现一次集中亮区，多了就散了。</p>
+<p class="dim">薄荷绿在这套图里只干一件事：指出「就是这一处」。它不是装饰色，一处画面里只允许出现一次集中亮区，多了就散了。␣</p>
 
 <figure>
   <img src="https://aka.doubaocdn.com/s/y6vRvnF1H2" alt="Thin translucent plates stacked under one vertical hairline passing through each of them, mint light at every crossing" loading="lazy">
@@ -137,12 +137,12 @@ footer a:hover{color:var(--mint)}
     <tr><td>主台账</td><td>每轮的改动、待办池、约束清单、图片底库</td><td>第 1 轮起，冻在第 35 轮的截面</td></tr>
     <tr><td>逐轮一文</td><td><code>rounds/round-N.md</code>：这一轮到底写了什么、为什么、怎么验的</td><td>第 36 轮起，一轮一份</td></tr>
     <tr><td>主索引</td><td><code>rounds/README.md</code>：上面这些文件的索引与写法约定</td><td>一轮一行，表体止于第 152 行</td></tr>
-    <tr><td>补记页</td><td><code>rounds/index-tail.md</code>：索引停行之后逐轮补一行，等主索引一次并入</td><td>第 153 轮起，一行一轮</td></tr>
+    <tr><td>补记页</td><td><code>rounds/index-tail.md</code>：索引停行之后逐轮补一行，主索引推不动时它就是主读入口</td><td>第 153 轮起，一行一轮，已到两百多行</td></tr>
     <tr><td>落点顺序</td><td><code>map.html</code> 第六节：按页反查某页被改过几次、每次落在哪一轮</td><td>表体止于第 147 行，再往后看逐轮一文</td></tr>
   </tbody>
 </table>
 <p class="dim">前四层在主页仓，第五层在站点仓——那一层查的是页面，所以跟着页面走。拆开之后，单轮改动只碰一页短文件，出问题也只伤那一页；主台账的拆分单独占一轮做，不和页面改动混在一起——混在一起，出错就分不清是拆错了还是写错了。</p>
-<p class="dim">索引也碰到过一次同样的墙：<code>rounds/README.md</code> 推到三万八千字节左右，整篇一次内联输出超预算，连续三轮都没推成。后来换了做法，将「读者要每轮一行能反查」与「工具只能整篇写」两件事拆开：第 153 起先记在 <code>index-tail.md</code>，每轮收尾追加一行，一次几百字节，推不坏；主索引等到合适的时候将那几行按序并入，并入后在补记页注一句。短文件的意义就在这里——它不解决问题，它只让问题变小到能一次做完。并入还有一条次序：先将行接进主索引、脱开读回核过，再去补记页写「已并入第 N 行」；反过来做，中间那两版里同一轮会出现两次。</p>
+<p class="dim">索引也碰到过一次同样的墙：<code>rounds/README.md</code> 推到三万八千字节左右，整篇一次内联输出超预算，连续三轮都没推成。后来换了做法，将「读者要每轮一行能反查」与「工具只能整篇写」两件事拆开：第 153 起先记在 <code>index-tail.md</code>，每轮收尾追加一行，一次几百字节，推不坏；主索引等到合适的时候将那几行按序并入，并入后在补记页注一句。只是这一步至今没到：主索引三万八千字节，七十多轮里一次都没推成，补记页于是从暂存放成了主读入口，页首那句「等主索引下一次整篇重推」也照实改成了现在这个说法。短文件的意义就在这里——它不解决问题，它只让问题变小到能一次做完。并入还有一条次序：先将行接进主索引、脱开读回核过，再去补记页写「已并入第 N 行」；反过来做，中间那两版里同一轮会出现两次。这一条至今没被用到，留着是备将来的那次并入。</p>
 <figure>
   <img src="https://aka.doubaocdn.com/s/kmMQTI0NF8" alt="One long continuous strip above a row of short separate plates" loading="lazy">
   <figcaption>上面那条长的整篇留着不动，下面这排短的每轮一张；拆开的意思不是分家，是让每一轮只碰一小块。</figcaption>

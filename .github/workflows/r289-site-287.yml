@@ -1,0 +1,69 @@
+name: r289-site-287
+on:
+  push:
+    paths:
+      - '.github/workflows/r289-site-287.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+
+          import hashlib, pathlib
+
+          OPS = {
+           'map.html': (74991, 'e75190ac2671d96772d0d96240389d402253af06', [
+            ('核对单补 run 段与 JSON 载荷两处</td></tr>\n    </table>', '核对单补 run 段与 JSON 载荷两处</td></tr>\n<tr><td>288</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-288.md</code></td><td>索引两页接上第 287 行，四份台账收口到 358,461，Now 四卡换 284–287，补记页订正条补记第 286 行的落库号并留下第 287 行的号，核对单补 Python 字面量载荷与整行删两种写法</td></tr>\n    </table>'),
+            ('表已排到第 287 行，从 01 到现在一条不欠；', '表已排到第 288 行，从 01 到现在一条不欠；'),
+            ('第 287 行是 Round 288 补的，落点与一句话都取自', '第 287 行是 Round 288 补的，第 288 行是 Round 289 补的，落点与一句话都取自'),
+           ]),
+           'now.html': (21674, 'dad1af0ff25d3f43c7cbe0bf73f0346fc5752cf8', [
+            ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md"><b>Round 287</b>', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-288.md"><b>Round 288</b>\u3000索引两页接上第 287 行：补记页 74,381、主索引 99,024、份数句到二百五十二份（<code>9d46240</code>）；站点三页跟进、map 74,423、Now 21,680、首页 24,700（<code>45327ce</code>）；四份台账到 358,461（<code>c8d2ca9</code>）；建档 5,273、另补一刀订正（<code>e85fe15</code>）</a></li>\n      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md"><b>Round 287</b>'),
+            ('@delline', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-284.md">'),
+            ('现写到 <code>round-287.md</code>（R36 起共二百五十二份），另有一份主索引和一份 153 起的补记（一百三十八行、七万四千三百八十一字节，已排到第 287 行）', '现写到 <code>round-288.md</code>（R36 起共二百五十三份），另有一份主索引和一份 153 起的补记（一百三十九行、七万五千四百三十七 字节，已排到第 288 行）'),
+           ]),
+           'index.html': (25017, '79c8e4bf72f31c20cde78c168d12db126d24dc45', [
+            ('已到 252 份（R36–R287）', '已到 253 份（R36–R288）'),
+            ('；`map.html` 第六节轮次表补第 286 行。', '；`map.html` 第六节轮次表补第 286 行。R288 索引两页接上第 287 行、到 74,381 与 99,024（`9d46240`），站点三页跟到 74,423 / 21,680 / 24,700（`45327ce`），四份描述型台账与核对单收口到 358,461（`c8d2ca9`），建档 5,273（`49c7ce8`）、另补一刀订正（`e85fe15`）；`map.html` 第六节轮次表补第 287 行。'),
+            ('分轮记录见第 287 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-287.md">round-287</a>。', '分轮记录见第 288 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-288.md">round-288</a>。'),
+           ]),
+          }
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = p.read_text(encoding='utf-8')
+              lines = text.split('\n')
+              for op in ops:
+                  if op[0] == '@delline':
+                      pre = op[1]
+                      hit = [i for i, l in enumerate(lines) if l.startswith(pre)]
+                      assert len(hit) == 1, ('delline', path, len(hit))
+                      del lines[hit[0]]
+                      text = '\n'.join(lines)
+                      continue
+                  old, new = op
+                  assert text.count(old) == 1, ('not unique', path, old[:40])
+                  text = text.replace(old, new, 1)
+                  lines = text.split('\n')
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1', path)
+              print('ok', path, len(back))
+          print('all ok')
+
+
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "site pages to row 288"
+          git push

@@ -1,0 +1,175 @@
+name: map-round-table-252
+
+on:
+  push:
+    paths:
+      - .github/workflows/map-round-table-252.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone home repo for round files
+        run: git clone --depth 1 https://github.com/AWEsome639/AWEsome639.git /tmp/h
+      - name: Fill round table 148-252
+        run: |
+          python3 - <<'PY'
+          import json, os
+          BASE = '/tmp/h'
+          NL = chr(10)
+          EXT = ('.md', '.html', '.xml', '.yml', '.txt', '.svg', '.py', '.cpp', '.js')
+          OV = {155: (['gallery.html'], 'gallery 将收录边界写上页，封面改存底库'),
+                156: (['gallery.html', 'now.html'], '图库与 Now 的封面口径各收一句'),
+                182: (['onemore.html', 'docs/reading-map.md'], 'Onemore 页将边界与版权写清，阅读地图跟到 R181'),
+                183: (['essay-harness-cost.html', 'essay-payoff.html'], '两篇 Essay 的页头与互指对齐'),
+                227: (['docs/reading-map.md'], '收掉阅读地图首部空行，一次追平 R224–R226'),
+                228: (['docs/reading-map.md', 'now.html'], 'reading-map 追平 R227，now 换底'),
+                230: (['docs/rounds/index-tail.md'], '补记页一次补齐四行，表行推到 231'),
+                231: (['docs/rounds/index-tail.md', 'docs/reading-map.md'], '补记页补三行，阅读地图跟到 R230')}
+          
+          def read(n):
+              return open(BASE + '/docs/rounds/round-%d.md' % n, encoding='utf-8').read()
+          
+          def section(n):
+              t = read(n).split(NL)
+              i = -1
+              for j, l in enumerate(t):
+                  if l.startswith('## 改了什么'):
+                      i = j
+                      break
+              if i < 0:
+                  return []
+              o = []
+              for l in t[i + 1:]:
+                  if l.startswith('## '):
+                      break
+                  o.append(l)
+              return o
+          
+          def cells(l):
+              return [x.strip() for x in l.strip().strip('|').split('|')]
+          
+          def trows(n):
+              rs = []
+              for l in section(n):
+                  if l.strip().startswith('|'):
+                      c = cells(l)
+                      if not c or set(c[0]) <= set('-: '):
+                          continue
+                      if c[0] in ('文件', '仓', '位置'):
+                          continue
+                      rs.append(c)
+              return rs
+          
+          def spans(s):
+              p = s.split('`')
+              return p[1::2]
+          
+          def pick(toks):
+              out, seen = [], set()
+              for t in toks:
+                  if t.endswith(EXT):
+                      b = t.split('/')[-1]
+                      if b.startswith('round-') or b == '本文件':
+                          continue
+                      if b in seen:
+                          continue
+                      seen.add(b)
+                      out.append(t)
+              return out
+          
+          def files(n):
+              rs = trows(n)
+              a = pick(sum([spans(r[0]) for r in rs], []))
+              if a:
+                  return a
+              b = pick(sum([spans(' '.join(r[:2])) for r in rs], []))
+              if b:
+                  return b
+              return pick(spans(NL.join(section(n))))
+          
+          def title(n):
+              for l in read(n).split(NL):
+                  if l.startswith('# '):
+                      s = l[2:].strip()
+                      if s.startswith('Round '):
+                          k = s.find('·')
+                          if k < 0:
+                              k = s.find(':')
+                          s = s[k + 1:].strip() if k >= 0 else ''
+                      if not s or s[:4] == '2026' or s == '':
+                          return ''
+                      return s
+              return ''
+          
+          def trim(s, cap=58):
+              if len(s) <= cap:
+                  return s
+              p = s.split('；')
+              if len(p[0]) <= cap:
+                  return p[0]
+              q = s.split('，')
+              if 12 <= len(q[0]) <= cap:
+                  return q[0]
+              c = s[:cap]
+              while len(c) < len(s) and c[-1].isalnum() and ord(c[-1]) < 128:
+                  c = s[:len(c) + 1]
+              return c
+          
+          def blurb(n):
+              t = title(n)
+              if t:
+                  return trim(t)
+              for r in trows(n):
+                  if '本文件' in r[0]:
+                      continue
+                  for c in r[1:]:
+                      c2 = c.replace('`', '').replace('**', '').strip()
+                      while c2[:1] in ('-', ' '):
+                          c2 = c2[1:]
+                      if sum(1 for ch in c2 if ord(ch) > 127) >= 4 and 'commit' not in c2:
+                          return trim(c2.split('。')[0])
+              body = NL.join(x for x in section(n) if not x.strip().startswith('|') and x.strip()).replace('`', '')
+              body = body.strip()
+              return trim(body.split('。')[0]) if body else ''
+          
+          rows = []
+          for n in range(148, 252):
+              if n in OV:
+                  f, b = OV[n]
+              else:
+                  f, b = files(n), blurb(n)
+              rows.append({'n': n, 'f': f, 'b': b})
+          rows.append({'n': 252, 'f': ['map.html', 'docs/shortlink-inventory.md'],
+                       'b': '本页轮次表一次补 148–251 一百零四行，短链清单跟到实量'})
+          
+          def line(r):
+              f = '、'.join('<code>%s</code>' % x for x in r['f'])
+              return '<tr><td>%d</td><td>%s</td><td>%s</td></tr>' % (r['n'], f, r['b'])
+          
+          src = open('map.html', encoding='utf-8').read()
+          new = NL.join(line(r) for r in rows)
+          anchor = '<tr><td>147</td>'
+          assert src.count(anchor) == 1, 'anchor'
+          i = src.index(anchor)
+          j = src.index(NL, i)
+          out = src[:j + 1] + new + NL + src[j + 1:]
+          old_sent = '表已排到第 147 行，从 01 到现在一条不欠；再往后，逐条记在'
+          assert out.count(old_sent) == 1, 'sent'
+          new_sent = '表已排到第 252 行，从 01 到现在一条不欠；其中 148–251 那一百零四行是 Round 252 一次补的，落点与一句话都取自各轮自己的档案，逐条记在'
+          out = out.replace(old_sent, new_sent, 1)
+          open('map.new', 'w', encoding='utf-8').write(out)
+          print(len(out.encode()))
+          PY
+          cp map.new map.html
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "map: 轮次表一次补 148-252 一百零五行，表后句改实情"
+          git push

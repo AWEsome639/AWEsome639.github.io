@@ -1,0 +1,71 @@
+name: now-index-264
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-264.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+
+          NEW95 = d('ICAgICAgPGxpPjxiPuWPsOi0pjwvYj48c3Bhbj7mr4/ljYHkupTliIbpkp/kuIDova7vvJo8Y29kZT5kb2NzL3JvdW5kczwvY29kZT4g6YeM5LiA6L2u5LiA5Lu95Y2V6L2u6K6w5b2V77yM546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2My5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LqM5Y2B5YWr5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHlm5vooYzjgIHkupTkuIfkuIDljYPkuIPnmb7lrZfoioLvvIzlt7LmjpLliLDnrKwgMjYzIOihjO+8ie+8m+S4u+WPsOi0puS7jiBSb3VuZCAxIOiusOWIsCBSb3VuZCAzNe+8jOaLhuWIhuiuoeWIkuW3sue7j+WGmeWcqOe0ouW8leeahOacq+WwvuOAgjwvc3Bhbj48L2xpPg==')
+          OLD95 = d('ICAgICAgPGxpPjxiPuWPsOi0pjwvYj48c3Bhbj7mr4/ljYHkupTliIbpkp/kuIDova7vvJo8Y29kZT5kb2NzL3JvdW5kczwvY29kZT4g6YeM5LiA6L2u5LiA5Lu95Y2V6L2u6K6w5b2V77yM546w5YaZ5YiwIDxjb2RlPnJvdW5kLTI2Mi5tZDwvY29kZT7vvIhSMzYg6LW35YWx5LqM55m+5LqM5Y2B5LiD5Lu977yJ77yM5Y+m5pyJ5LiA5Lu95Li757Si5byV5ZKM5LiA5Lu9IDE1MyDotbfnmoTooaXorrDvvIjkuIDnmb7kuIDljYHkuInooYzjgIHkupTkuIfpm7bkuIPnmb7lhavljYHkuZ3lrZfoioLvvIzlt7LmjpLliLDnrKwgMjYyIOihjO+8ie+8m+S4u+WPsOi0puS7jiBSb3VuZCAxIOiusOWIsCBSb3VuZCAzNe+8jOaLhuWIhuiuoeWIkuW3sue7j+WGmeWcqOe0ouW8leeahOacq+WwvuOAgjwvc3Bhbj48L2xpPg==')
+          NEWLI = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjYzLm1kIj48Yj5Sb3VuZCAyNjM8L2I+44CA6KGl6K6w6aG1IDQ5LDgyOSDihpIgNTAsNzg544CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LiJ5p2h77yIPGNvZGU+ZjdhNjc0NjwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsMDA0IOKGkiA4OCw0MDnjgIHku73mlbDlj6XliLDkuoznmb7kuozljYHlhavku73vvIg8Y29kZT5mNDdjMDg4PC9jb2RlPuOAgTxjb2RlPmQ2MmFmMDU8L2NvZGU+77yJ77ybTm93IDIxLDM1OeOAgemmlumhtSAxOSwyMDnvvIg8Y29kZT5iNjUxNGFmPC9jb2RlPu+8iTwvYT48L2xpPg==')
+          OLDS = d('5YiwIDg4LDQwOe+8iGBmNDdjMDg4YO+8ieOAglIzNiDotbfpgJDova7kuIDmlofvvIzlt7LliLAgMjI3IOS7ve+8iFIzNuKAk1IyNjLvvInjgII=')
+          NEWS = d('5YiwIDg4LDQwOe+8iGBmNDdjMDg4YO+8ie+8m1IyNjQg6KGl6K6w6aG16KGl5Yiw56ysIDI2MyDooYzjgIHkupTkuIfkuIDljYPkuIPnmb7lrZfoioLvvIhgZDhlOWNiMmDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjYzIOihjOOAgeWIsCA4OCw3NzLvvIhgNGZlMmRiN2DvvInjgIJSMzYg6LW36YCQ6L2u5LiA5paH77yM5bey5YiwIDIyOCDku73vvIhSMzbigJNSMjYz77yJ44CC')
+          A1, A2 = d('5pyA6L+R5Y2B5LiA6L2u'), d('5pyA6L+R5Y2B5LqM6L2u')
+          B1, B2 = d('cm91bmQtMjYyLm1kIj5yb3VuZC0yNjI8L2E+'), d('cm91bmQtMjYzLm1kIj5yb3VuZC0yNjM8L2E+')
+          C1, C2 = d('56ysIDI2MSDova4='), d('56ysIDI2MyDova4=')
+
+          p = 'now.html'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 21359
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '87cce8616299f18eeccf6bd39e1d7511ae1ff1a8'
+          L = s.split('\n')
+          assert len(L) == 227
+          assert L[95] == OLD95
+          L[95] = NEW95
+          i = [k for k, x in enumerate(L) if 'round-259.md"><b>Round 259' in x]
+          assert len(i) == 1
+          del L[i[0]]
+          j = [k for k, x in enumerate(L) if 'round-262.md"><b>Round 262' in x]
+          assert len(j) == 1
+          L.insert(j[0] + 1, NEWLI)
+          s = '\n'.join(L)
+          assert len([k for k, x in enumerate(s.split('\n')) if x.startswith('      <li><a class="round"')]) == 4
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 21382
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '2b49d1578873a3c6d1995681d69ab58fd632a961'
+
+          p = 'index.html'
+          t = io.open(p, encoding='utf-8').read()
+          assert len(t.encode()) == 19209
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '17894d237880a3ccef0907a09b76c90cddd1fc70'
+          for old, new in ((OLDS, NEWS), (A1, A2), (B1, B2), (C1, C2)):
+              assert t.count(old) == 1, old
+              t = t.replace(old, new)
+          io.open(p, 'w', encoding='utf-8').write(t)
+          assert len(t.encode()) == 19348
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'd17c45929e8fb9c1ea4ffcbb29b874afab043a08'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html
+          git add index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: now ledger line and index latest to R264"
+          git push

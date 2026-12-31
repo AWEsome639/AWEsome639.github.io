@@ -1,0 +1,66 @@
+name: r269 site now and index
+on:
+  push:
+    paths:
+      - '.github/workflows/r269-now-index.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+          s = open('now.html', encoding='utf-8').read()
+          o0 = d('cm91bmQtMjY3Lm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuInljYHkuozku73vvIk=')
+          on0 = d('cm91bmQtMjY4Lm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuInljYHkuInku73vvIk=')
+          assert s.count(o0) == 1
+          s = s.replace(o0, on0)
+          o1 = d('5LiA55m+5LiA5Y2B5YWr6KGM44CB5LqU5LiH5YWt5Y2D6Zu25LqM5Y2B5Lmd5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2NyDooYw=')
+          on1 = d('5LiA55m+5LiA5Y2B5Lmd6KGM44CB5LqU5LiH5LiD5Y2D6Zu25Zub5Y2B5LiA5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2OCDooYw=')
+          assert s.count(o1) == 1
+          s = s.replace(o1, on1)
+          o2 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY0Lm1kIj48Yj5Sb3VuZCAyNjQ8L2I+44CA6KGl6K6w6aG1IDUwLDc4OSDihpIgNTEsNzAw44CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5Zub5p2h77yIPGNvZGU+ZDhlOWNiMjwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsNDA5IOKGkiA4OCw3NzLjgIHku73mlbDlj6XliLDkuoznmb7kuozljYHkuZ3ku73vvIg8Y29kZT40ZmUyZGI3PC9jb2RlPuOAgTxjb2RlPjVlNTY2ZDY8L2NvZGU+77yJ77ybTm93IDIxLDM4MuOAgemmlumhtSAxOSwzNDjvvIg8Y29kZT45NDc1OWU5PC9jb2RlPu+8iTwvYT48L2xpPgo=')
+          on2 = ''
+          assert s.count(o2) == 1
+          s = s.replace(o2, on2)
+          o3 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY3Lm1kIj48Yj5Sb3VuZCAyNjc8L2I+')
+          on3 = d('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY4Lm1kIj48Yj5Sb3VuZCAyNjg8L2I+44CA6KGl6K6w6aG1IDU0LDg3OCDihpIgNTYsMDI544CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5YWr5p2h77yIPGNvZGU+M2E4OGQ2ODwvY29kZT7vvInvvJvkuLvntKLlvJUgOTAsMTI0IOKGkiA5MCw2NTfjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHkuInku73vvIg8Y29kZT42MTA3NmM4PC9jb2RlPuOAgTxjb2RlPjJiNGEzZDg8L2NvZGU+77yJ77yb5LiJ5Lu95Y+w6LSm5ZCM56yU44CB5ZCI6K6hIDM0Miw1NTDvvIg8Y29kZT40ZGI4YWQ3PC9jb2RlPu+8ie+8m05vdyAyMSw1NDXjgIHpppbpobUgMTksOTM077yIPGNvZGU+YTdmYTViOTwvY29kZT7vvIk8L2E+PC9saT4KICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY3Lm1kIj48Yj5Sb3VuZCAyNjc8L2I+')
+          assert s.count(o3) == 1
+          s = s.replace(o3, on3)
+          b = s.encode('utf-8')
+          assert len(b) == 21609, len(b)
+          assert bs(b) == '2eb9fb7b8030d3ca11a3021c4c6af0cd1420f1ab', bs(b)
+          open('now.html', 'w', encoding='utf-8').write(s)
+          print('now ok', len(b), bs(b))
+          s = open('index.html', encoding='utf-8').read()
+          o0 = d('5pyA6L+R5Y2B5YWt6L2u6YO96JC95Zyo5Y+w6LSm5LiO56uZ54K56YKj5Yeg6aG15LiK')
+          on0 = d('5pyA6L+R5Y2B5LiD6L2u6YO96JC95Zyo5Y+w6LSm5LiO56uZ54K56YKj5Yeg6aG15LiK')
+          assert s.count(o0) == 1
+          s = s.replace(o0, on0)
+          o1 = d('UjM2IOi1t+mAkOi9ruS4gOaWh++8jOW3suWIsCAyMzMg5Lu977yIUjM24oCTUjI2OO+8ieOAgg==')
+          on1 = d('UjM2IOi1t+mAkOi9ruS4gOaWh++8jOW3suWIsCAyMzQg5Lu977yIUjM24oCTUjI2Oe+8ieOAglIyNjkg6KGl6K6w6aG16KGl5Yiw56ysIDI2OCDooYzjgIHkupTkuIfkuIPljYPpm7blm5vljYHkuIDlrZfoioLvvIhgMzk3ZjBjM2DvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY4IOihjOOAgeWIsCA5MSwwODXvvJtgbWFwLmh0bWxgIOi9ruasoeihqOS4gOasoeihpSAyNTUg6IezIDI2OCDljYHlm5vooYzjgIHlha3kuIflha3ljYPkupTnmb7kuIPljYHkuInlrZfoioLvvIhgMGZiMDJiM2DvvInvvIzku44gUm91bmQgMjUyIOi1t+asoOeahOmCo+WNiuaIquihqOe7iOS6juaOkum9kOOAgg==')
+          assert s.count(o1) == 1
+          s = s.replace(o1, on1)
+          o2 = d('5YiG6L2u6K6w5b2V6KeB56ysIDI2NyDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY3Lm1kIj5yb3VuZC0yNjc8L2E+44CC')
+          on2 = d('5YiG6L2u6K6w5b2V6KeB56ysIDI2OCDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY4Lm1kIj5yb3VuZC0yNjg8L2E+44CC')
+          assert s.count(o2) == 1
+          s = s.replace(o2, on2)
+          b = s.encode('utf-8')
+          assert len(b) == 20219, len(b)
+          assert bs(b) == '608a6e443da0ed503210f4c0536078ff2d5ba923', bs(b)
+          open('index.html', 'w', encoding='utf-8').write(s)
+          print('index ok', len(b), bs(b))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: now and index catch up to round 268 (R269)"
+          git push

@@ -1,0 +1,70 @@
+name: r284-site-283
+on:
+  push:
+    paths:
+      - '.github/workflows/r284-site-283.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+          def rep(s, a, b, n=1):
+              c = s.count(a)
+              assert c == n, (c, n, a[:40])
+              return s.replace(a, b)
+
+          ROW = '<tr><td>283</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/round-283.md</code></td><td>索引两页接上第 282 行，三份台账收口到 354,284，Now 四卡换 279–282，补记页表后加一条订正</td></tr>'
+          CARD = '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-283.md"><b>Round 283</b>　索引两页接上第 282 行：补记页 68,715、主索引 96,784、份数句到二百四十七份（<code>8be7c21</code>）；站点三页推前、map 71,847、Now 21,550、首页 23,229（<code>42d2a28</code>）；三份台账到 354,284（<code>80d6628</code>）；建档另补一刀订正（<code>cfce1b6</code>）</a></li>'
+          ADD = 'R283 索引两页接上第 282 行、到 68,715 与 96,784（`8be7c21`），站点三页推前一轮到 71,847 / 21,550 / 23,229（`42d2a28`），三份描述型台账收口到 354,284（`80d6628`），建档因内联誊写掉字另补一刀订正、到 5,040（`cfce1b6`）；`map.html` 第六节轮次表补第 282 行。'
+
+          m = rd('map.html')
+          last = [l for l in m.split('\n') if l.startswith('<tr><td>282</td>')]
+          assert len(last) == 1
+          m = rep(m, last[0] + '\n', last[0] + '\n' + ROW + '\n')
+          m = rep(m, '表已排到第 282 行，', '表已排到第 283 行，')
+          m = rep(m, '第 282 行是 Round 283 补的，', '第 282 行是 Round 283 补的，第 283 行是 Round 284 补的，')
+          wr('map.html', m)
+
+          w = rd('now.html')
+          w = rep(w, '<code>round-282.md</code>（R36 起共二百四十七份）', '<code>round-283.md</code>（R36 起共二百四十八份）')
+          w = rep(w, '一百三十三行、六万八千七百一十五字节，已排到第 282 行', '一百三十四行、七万零一百零九字节，已排到第 283 行')
+          first = [l for l in w.split('\n') if 'round-282.md"><b>Round 282</b>' in l]
+          assert len(first) == 1
+          w = rep(w, first[0] + '\n', CARD + '\n' + first[0] + '\n')
+          old = [l for l in w.split('\n') if 'round-279.md"><b>Round 279</b>' in l]
+          assert len(old) == 1
+          w = rep(w, old[0] + '\n', '')
+          assert w.count('class="round"') == 4
+          wr('now.html', w)
+
+          i = rd('index.html')
+          i = rep(i, '已到 247 份（R36–R282）', '已到 248 份（R36–R283）')
+          i = rep(i, '`map.html` 第六节轮次表补第 281 行。', '`map.html` 第六节轮次表补第 281 行。' + ADD)
+          i = rep(i, '分轮记录见第 282 轮', '分轮记录见第 283 轮')
+          i = rep(i, 'rounds/round-282.md">round-282</a>', 'rounds/round-283.md">round-283</a>')
+          wr('index.html', i)
+
+          for f, sz, sh in [('map.html', 72272, '8913470f7775119363aba1f54ad0e65dd0891ee5'), ('now.html', 21538, '89d1213b43de95ef200839968568318023ea87c2'),
+                            ('index.html', 23552, 'debb5b5a3d1dece45111201c001422a2fc2989cd')]:
+              b = open(f, 'rb').read()
+              assert len(b) == sz, (f, len(b))
+              assert hashlib.sha1(b).hexdigest() == sh, (f, hashlib.sha1(b).hexdigest())
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git commit -m 'site rounds to 283'
+          git push origin main

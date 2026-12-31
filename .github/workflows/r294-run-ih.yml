@@ -1,0 +1,20 @@
+name: r294 run ih
+on:
+  push:
+    paths:
+      - '.github/workflows/r294-run-ih.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply payload
+        run: |
+          python3 ci/r294-ih.py
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'round-294: index latest R293 + footer month' || echo 'nothing to commit'
+          for i in 1 2 3; do git push && break; sleep 5; git pull --rebase origin main; done

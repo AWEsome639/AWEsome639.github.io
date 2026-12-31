@@ -1,0 +1,73 @@
+name: now-index-266
+on:
+  push:
+    paths:
+      - .github/workflows/now-index-266.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          S_A1 = base64.b64decode('PGNvZGU+cm91bmQtMjY0Lm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuozljYHkuZ3ku73vvIk=').decode('utf-8')
+          S_N1 = base64.b64decode('PGNvZGU+cm91bmQtMjY1Lm1kPC9jb2RlPu+8iFIzNiDotbflhbHkuoznmb7kuInljYHku73vvIk=').decode('utf-8')
+          S_A2 = base64.b64decode('77yI5LiA55m+5LiA5Y2B5LqU6KGM44CB5LqU5LiH5LqM5Y2D5YWt55m+5LqU5Y2B5YWt5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2NCDooYzvvIk=').decode('utf-8')
+          S_N2 = base64.b64decode('77yI5LiA55m+5LiA5Y2B5YWt6KGM44CB5LqU5LiH5LiJ5Y2D5YWr55m+6Zu25YWr5a2X6IqC77yM5bey5o6S5Yiw56ysIDI2NSDooYzvvIk=').decode('utf-8')
+          S_C261 = base64.b64decode('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjYxLm1kIj4=').decode('utf-8')
+          S_C264 = base64.b64decode('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY0Lm1kIj4=').decode('utf-8')
+          S_CARD = base64.b64decode('ICAgICAgPGxpPjxhIGNsYXNzPSJyb3VuZCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kIj48Yj5Sb3VuZCAyNjU8L2I+44CA6KGl6K6w6aG1IDUxLDcwMCDihpIgNTIsNjU244CB6KGo6KGM5Yiw5LiA55m+5LiA5Y2B5LqU5p2h77yIPGNvZGU+OTZiZjQzZTwvY29kZT7vvInvvJvkuLvntKLlvJUgODgsNzcyIOKGkiA4OSwxODnjgIHku73mlbDlj6XliLDkuoznmb7kuInljYHku73vvIg8Y29kZT42YzY4YWZlPC9jb2RlPu+8ie+8m05vdyAyMSw0MjPjgIHpppbpobUgMTksNDk277yIPGNvZGU+ZDczOTQyNTwvY29kZT7vvIk8L2E+PC9saT4=').decode('utf-8')
+          S_OLD13 = base64.b64decode('5pyA6L+R5Y2B5LiJ6L2u').decode('utf-8')
+          S_NEW14 = base64.b64decode('5pyA6L+R5Y2B5Zub6L2u').decode('utf-8')
+          S_BOLD = base64.b64decode('77yIYDg0NTA4M2Vg77yJ44CCUjM2IOi1t+mAkOi9ruS4gOaWh++8jOW3suWIsCAyMjkg5Lu977yIUjM24oCTUjI2NO+8ieOAgg==').decode('utf-8')
+          S_BNEW = base64.b64decode('77yIYDg0NTA4M2Vg77yJ44CCUjI2NiDooaXorrDpobXooaXliLDnrKwgMjY1IOihjOOAgeS6lOS4h+S4ieWNg+WFq+eZvumbtuWFq+Wtl+iKgu+8iGBiM2FiNWE0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjUg6KGM44CB5YiwIDg5LDY2Me+8iGA2NjkwZmZmYO+8ieOAglIzNiDotbfpgJDova7kuIDmlofvvIzlt7LliLAgMjMwIOS7ve+8iFIzNuKAk1IyNjXvvInjgII=').decode('utf-8')
+          S_COLD = base64.b64decode('5YiG6L2u6K6w5b2V6KeB56ysIDI2NCDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY0Lm1kIj5yb3VuZC0yNjQ8L2E+44CC').decode('utf-8')
+          S_CNEW = base64.b64decode('5YiG6L2u6K6w5b2V6KeB56ysIDI2NSDova4gPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL0FXRXNvbWU2MzkvQVdFc29tZTYzOS9ibG9iL21haW4vZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kIj5yb3VuZC0yNjU8L2E+44CC').decode('utf-8')
+          S_R261 = base64.b64decode('cm91bmQtMjYxLm1k').decode('utf-8')
+
+          n = io.open('now.html', encoding='utf-8').read()
+          assert len(n.encode()) == 21423 and bl('now.html') == 'b080d9cf1d7a26ae94ca3c2fe926f3313a56bbcc'
+          assert n.count(S_A1) == 1 and n.count(S_A2) == 1
+          n = n.replace(S_A1, S_N1).replace(S_A2, S_N2)
+          L = n.split('\n')
+          i261 = [k for k, l in enumerate(L) if l.startswith(S_C261)]
+          i264 = [k for k, l in enumerate(L) if l.startswith(S_C264)]
+          assert len(i261) == 1 and len(i264) == 1, (i261, i264)
+          L[i264[0] + 1:i264[0] + 1] = [S_CARD]
+          del L[i261[0]]
+          n = '\n'.join(L)
+          assert n.count(S_R261) == 0 and n.count(S_CARD) == 1
+          io.open('now.html', 'w', encoding='utf-8').write(n)
+          assert len(n.encode()) == 21391
+          assert bl('now.html') == '9fe8be6efba6b7f98dec2bed502b8fa2d2661b7c'
+
+          i = io.open('index.html', encoding='utf-8').read()
+          assert len(i.encode()) == 19496 and bl('index.html') == 'f18b7f0f0c5523f13401e397a7486ce40a21f357'
+          assert i.count(S_OLD13) == 1
+          i = i.replace(S_OLD13, S_NEW14)
+          assert i.count(S_BOLD) == 1
+          i = i.replace(S_BOLD, S_BNEW)
+          assert i.count(S_COLD) == 1
+          i = i.replace(S_COLD, S_CNEW)
+          io.open('index.html', 'w', encoding='utf-8').write(i)
+          assert len(i.encode()) == 19641
+          assert bl('index.html') == '8af6733a978e1039dabf4d1d808bc68788ae8ca2'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: now ledger + index latest, R266"
+          git push

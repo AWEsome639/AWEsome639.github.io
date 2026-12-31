@@ -1,0 +1,46 @@
+name: now-rotate
+
+on:
+  push:
+    paths:
+      - .github/workflows/now-rotate.yml
+
+permissions:
+  contents: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch now.html
+        run: |
+          python3 - <<'PY'
+          p = 'now.html'
+          s = open(p, encoding='utf-8').read()
+          pairs = [
+              ('现写到 <code>round-248.md</code>（R36 起共二百一十三份）',
+               '现写到 <code>round-249.md</code>（R36 起共二百一十四份）'),
+              ('（九十五行，已排到第 244 行）',
+               '（九十九行，已排到第 248 行）'),
+          ]
+          for old, new in pairs:
+              assert s.count(old) == 1, old
+              s = s.replace(old, new)
+          lines = s.split('\n')
+          idx = [i for i, l in enumerate(lines) if 'class="round"' in l]
+          assert len(idx) == 4, idx
+          new = '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-248.md"><b>Round 248</b>　补记页 38927 → 39752，补第 243、244 两行、页首推到 Round 244；now 首推将 CSS 百分号落成两个、另开一笔订正；图床总账 5416 → 5657 跟改两格；建档 round-248 3890 字节</a></li>'
+          del lines[idx[0]]
+          lines.insert(idx[3], new)
+          s = '\n'.join(lines)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('bytes', len(s.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add now.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "now.html: 台账句推到 round-249 与二百一十四份、四轮换底 245–248（workflow 落库）"
+          git push

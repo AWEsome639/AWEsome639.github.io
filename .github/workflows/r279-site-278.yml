@@ -1,0 +1,83 @@
+name: r279-site-278
+on:
+  push:
+    paths:
+      - .github/workflows/r279-site-278.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          MAP = 'map.html'
+          NOW = 'now.html'
+          IDX = 'index.html'
+
+          MAP_ROW = ('<tr><td>278</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-278.md</code></td>'
+                     '<td>索引两页接上第 277 行，三份台账收口到 350,651，核对单补两段实证</td></tr>')
+
+          NOW_CARD = ('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-278.md"><b>Round 278</b>　'
+                      '索引两页接上第 277 行：补记页 64,407、主索引 94,660、份数句到二百四十二份（<code>935a367</code>）；'
+                      '站点三页推前、map 69,792、Now 21,352、首页 21,849（<code>b949dff</code>）</a></li>')
+
+
+          def raw(p):
+              return open(p, 'rb').read().decode('utf-8')
+
+
+          def rep(s, a, b):
+              assert s.count(a) == 1, (a[:50], s.count(a))
+              return s.replace(a, b)
+
+
+          m = raw(MAP)
+          assert len(m.encode()) == 69792
+          lines = m.split('\n')
+          pos = [i for i, ln in enumerate(lines) if ln.startswith('<tr><td>277</td>')]
+          assert len(pos) == 1
+          lines.insert(pos[0] + 1, MAP_ROW)
+          m = '\n'.join(lines)
+          m = rep(m, '表已排到第 277 行', '表已排到第 278 行')
+          m = rep(m, '第 277 行是 Round 278 补的，', '第 277 行是 Round 278 补的，第 278 行是 Round 279 补的，')
+          assert m.count('<tr><td>278</td>') == 1
+
+          n = raw(NOW)
+          assert len(n.encode()) == 21352
+          n = rep(n, '现写到 <code>round-277.md</code>（R36 起共二百四十二份），另有一份主索引和一份 153 起的补记（一百二十八行、六万四千四百零七字节，已排到第 277 行）',
+                  '现写到 <code>round-278.md</code>（R36 起共二百四十三份），另有一份主索引和一份 153 起的补记（一百二十九行、六万五千二百九十二字节，已排到第 278 行）')
+          nlines = n.split('\n')
+          cpos = [i for i, ln in enumerate(nlines) if ln.startswith('      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-274.md">')]
+          assert len(cpos) == 1
+          nlines[cpos[0]] = NOW_CARD
+          n = '\n'.join(nlines)
+          assert n.count('round-278.md') == 2 and n.count('round-274.md') == 0
+
+          i = raw(IDX)
+          assert len(i.encode()) == 21849
+          i = rep(i, '最近二十五轮', '最近二十六轮')
+          i = rep(i, '已到 242 份（R36–R277）', '已到 243 份（R36–R278）')
+          i = rep(i, '第六节轮次表补第 276 行。',
+                  '第六节轮次表补第 276 行。R278 索引两页接上第 277 行、到 64,407 与 94,660（`935a367`），站点三页推前一轮到 69,792 / 21,352 / 21,849（`b949dff`），三份描述型台账收口到 350,651（`fe9cadb`），核对单补两段实证到 17,007（`503afcc`）；`map.html` 第六节轮次表补第 277 行。')
+          i = rep(i, '分轮记录见第 277 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-277.md">round-277</a>。',
+                  '分轮记录见第 278 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-278.md">round-278</a>。')
+
+          open(MAP, 'w', encoding='utf-8').write(m)
+          open(NOW, 'w', encoding='utf-8').write(n)
+          open(IDX, 'w', encoding='utf-8').write(i)
+          for p in (MAP, NOW, IDX):
+              b = raw(p).encode()
+              print(p, len(b), hashlib.sha1(b).hexdigest()[:12])
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add map.html now.html index.html
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "site: rounds to 278"
+          git push

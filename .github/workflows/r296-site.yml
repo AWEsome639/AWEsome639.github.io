@@ -1,0 +1,19 @@
+name: r296 site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r296-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git config user.name "Zile WANG" && git config user.email "629469514@qq.com"
+      - run: python3 ci/r296-site.py

@@ -1,0 +1,108 @@
+name: r286-site-285
+on:
+  push:
+    paths:
+      - '.github/workflows/r286-site-285.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r286-site-285
+  cancel-in-progress: false
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch and write
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding="utf-8", newline="").read()
+          def wr(p, s):
+              open(p, "w", encoding="utf-8", newline="").write(s)
+          def rep(s, a, b):
+              c = s.count(a)
+              assert c == 1, ("rep", a[:40], c)
+              return s.replace(a, b, 1)
+          def insa(s, head, new):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("insa", head[:40], len(idx))
+              L.insert(idx[0] + 1, new)
+              return chr(10).join(L)
+          def insb(s, head, new):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("insb", head[:40], len(idx))
+              L.insert(idx[0], new)
+              return chr(10).join(L)
+          def drop(s, head):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("drop", head[:40], len(idx))
+              del L[idx[0]]
+              return chr(10).join(L)
+          def apply(s, ops):
+              for op in ops:
+                  if op[0] == "rep":
+                      s = rep(s, op[1], op[2])
+                  elif op[0] == "insa":
+                      s = insa(s, op[1], op[2])
+                  elif op[0] == "insb":
+                      s = insb(s, op[1], op[2])
+                  elif op[0] == "drop":
+                      s = drop(s, op[1])
+                  else:
+                      raise SystemExit("bad op")
+              return s
+          JOBS = [
+              (
+                  'map.html',
+                  [
+                      ('insa', '<tr><td>284</td>', '<tr><td>285</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/reading-map.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/publish-checks.md</code>、<code>docs/rounds/round-285.md</code></td><td>索引两页接上第 284 行，三份台账与核对单收口到 355,904，Now 四卡换 281–284，补记页订正条补记第 284 行的落库号，核对单补两段实证</td></tr>'),
+                      ('rep', '表已排到第 284 行，', '表已排到第 285 行，'),
+                      ('rep', '第 284 行是 Round 285 补的，', '第 284 行是 Round 285 补的，第 285 行是 Round 286 补的，'),
+                  ],
+              ),
+              (
+                  'now.html',
+                  [
+                      ('rep', '      <li><b>台账</b><span>每十五分钟一轮：<code>docs/rounds</code> 里一轮一份单轮记录，现写到 <code>round-284.md</code>（R36 起共二百四十九份），另有一份主索引和一份 153 起的补记（一百三十五行、七万一千二百一十五字节，已排到第 284 行）；主台账从 Round 1 记到 Round 35，拆分计划已经写在索引的末尾。</span></li>', '      <li><b>台账</b><span>每十五分钟一轮：<code>docs/rounds</code> 里一轮一份单轮记录，现写到 <code>round-285.md</code>（R36 起共二百五十份），另有一份主索引和一份 153 起的补记（一百三十六行、七万二千三百一十七字节，已排到第 285 行）；主台账从 Round 1 记到 Round 35，拆分计划已经写在索引的末尾。</span></li>'),
+                      ('insb', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-284.md">', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-285.md"><b>Round 285</b>　索引两页接上第 284 行：补记页 70,109、主索引 97,375、份数句到二百四十九份（<code>c49d431</code>）；站点三页跟上、map 72,803、Now 21,613、首页 23,830（<code>38d9de1</code>）；三份台账到 355,904（<code>3ee4d6a</code>）；建档 5,279（<code>8499f2d</code>）</a></li>'),
+                      ('drop', '      <li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-281.md">'),
+                  ],
+              ),
+              (
+                  'index.html',
+                  [
+                      ('rep', '到 71,215 与 97,779（`943081a`）', '到 70,109 与 97,375（`943081a`）'),
+                      ('rep', '已到 249 份（R36–R284）', '已到 250 份（R36–R285）'),
+                      ('rep', '；`map.html` 第六节轮次表补第 283 行。', '；`map.html` 第六节轮次表补第 283 行。R285 索引两页接上第 284 行、到 71,215 与 97,779（`c49d431`），站点三页推前一轮到 72,803 / 21,613 / 23,830（`38d9de1`），三份描述型台账与核对单收口到 355,904（`3ee4d6a`），建档 5,279（`8499f2d`）；`map.html` 第六节轮次表补第 284 行。'),
+                      ('rep', '    分轮记录见第 284 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-284.md">round-284</a>。', '    分轮记录见第 285 轮 <a href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-285.md">round-285</a>。'),
+                  ],
+              ),
+          ]
+          GATE = {
+              'map.html': (73322, 'a2e2cf05e86ca1cd0c3e2b74928ec7a6258cd3e6'),
+              'now.html': (21651, '0a3069bede64ee483d1586aa59e847d6fe544cbd'),
+              'index.html': (24120, '6a516faf8c351b22034b1a109052c73f72ea23da'),
+          }
+          for path, ops in JOBS:
+              s = apply(rd(path), ops)
+              wr(path, s)
+              b = open(path, "rb").read()
+              assert len(b) == GATE[path][0], ("size", path, len(b), GATE[path][0])
+              assert hashlib.sha1(b).hexdigest() == GATE[path][1], ("sha", path)
+          print("gate ok", len(JOBS))
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add map.html
+          git add now.html
+          git add index.html
+          git commit -m "site pages to 285"
+          git push

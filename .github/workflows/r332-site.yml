@@ -1,0 +1,21 @@
+name: r332 site
+on:
+  push:
+    paths:
+      - '.github/workflows/r332-site.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 ci/r332-site.py
+          git add map.html now.html index.html
+          git commit -m "site: three pages reach round 331"
+          git push

@@ -43,15 +43,17 @@ l95 = l95.replace('一百六十二条', '一百六十三条')
 l95 = l95.replace('十万六千八百三十六字节', '十万八千二百一十三字节')
 l95 = l95.replace('已排到第 311 行', '已排到第 312 行')
 W[95] = l95
+assert sum(1 for l in W if l.startswith('<li><a class="round" href=')) == 4
 drop = [i for i, l in enumerate(W) if 'docs/rounds/round-308.md"' in l]
 assert len(drop) == 1, len(drop)
 first = [i for i, l in enumerate(W) if l.startswith('<li><a class="round" href=')][0]
 assert 'round-311.md' in W[first]
-W[drop[0]] = None
 W[first] = CARD
+W[drop[0]] = None
 keep = [l for l in W if l is not None]
 now_new = '\n'.join(keep)
-assert sum(1 for l in keep if l.startswith('<li><a class="round" href=')) == 4
+assert sum(1 for l in keep if l.startswith('<li><a class="round" href=')) == 3
+assert len(keep) == len(W) - 1
 
 N = IDX.read_text(encoding='utf-8').split('\n')
 assert N[126].count('先 diff 认字才知是写法长短') == 1

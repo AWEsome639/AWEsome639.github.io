@@ -9,7 +9,8 @@ IDX = ROOT / 'index.html'
 
 ROW309 = '<tr><td>309</td><td><code>docs/rounds/index-tail.md</code>、<code>docs/rounds/README.md</code>、<code>docs/publish-checks.md</code>、<code>docs/shortlink-inventory.md</code>、<code>docs/reading-map.md</code>、<code>docs/site-nav-audit.md</code>、<code>docs/rounds/round-309.md</code>、<code>docs/ci/</code>、<code>map.html</code>、<code>now.html</code>、<code>index.html</code></td><td>索引两页接上第 308 行、补记页到 102,720、主索引 115,673、份数句到二百七十三份；站点三页一笔到 91,843 / 21,823 / 34,604，Now 四卡换 305–308、台账句到一百五十九条、十万二千七百二十字节，now 长了 16 字节；四份描述型台账分两支收口到十六页合计 386,204；建档 2,711；这一轮干跑里逮住一处计数时机坑：先删后数，数的是另一件事，断言得说清站在删前还是删后</td></tr>'
 
-CARD309 = '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-309.md"><b>Round 309</b>　索引两页接上第 308 行、份数句到二百七十三份（<code>934a793</code>）；站点三页一笔到 91,843 / 21,823 / 34,604（<code>cc60375</code>）；四份描述型台账分两支收口到 386,204（<code>c737c6d</code> / <code>f40d82e</code>）；建档 2,711（<code>3745ff5</code>）；另记一法：先删后数，断言的数得说清站在哪一侧。</li>'
+CARD309 = '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-309.md"><b>Round 309</b>\u3000索引两页接上第 308 行、份数句到二百七十三份（<code>934a793</code>）；站点三页一笔到 91,843 / 21,823 / 34,604（<code>cc60375</code>）；四份描述型台账分两支收口到 386,204（<code>c737c6d</code> / <code>f40d82e</code>）；建档 2,711（<code>3745ff5</code>）；另记一法：先删后数，断言的数得说清站在哪一侧。</li>'
+assert '\u3000' in CARD309 and CARD309.count('\u3000') == 1
 
 PARA = ' R309 站点一笔（`cc60375`）：map 接上第 308 行、到 91,843，now 四卡换 305–308、到 21,823，首页 `Latest` 补 R308 一段、到 34,604，十六页合计 386,204；主页索引两页接上第 308 行、到 102,720 与 115,673（`934a793`），四份描述型台账分两支收口（`c737c6d` / `f40d82e`），建档 2,711（`3745ff5`）；第六节轮次表补第 308 行。另记：先删后数，数的是另一件事——断言得说清站在删前还是删后。'
 

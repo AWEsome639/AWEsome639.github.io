@@ -1,0 +1,20 @@
+name: r301 site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r301-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git config user.name "Zile WANG" && git config user.email "629469514@qq.com"
+      - run: python3 ci/r301-site.py
+      - run: git add -A && git commit -m "site: three pages to round 300" && git push

@@ -80,8 +80,8 @@ k = k105[0]
 assert N[k + 1].count("round-330.md") == 1
 CARD = (
     '<li><a class="round" href="https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/round-331.md">'
-    "<b>Round 331</b>\u3000索引两页接上第 330 行、份数句到二百九十六份（<code>40167e7</code>）；"
-    "站点三页一笔到 115,401 / 22,148 / 47,660（<code>PLACEHOLDER-site</code>）；"
+    "<b>Round 331</b>\u3000索引两页接上第 330 行、份数句到二百九十六份（<code>17fa184</code>）；"
+    "站点三页一笔到 114,421 / 22,122 / 47,021（<code>9397ae5</code>）；"
     "四份描述型台账按现量收口到 421,498（<code>98bd29d</code> / <code>9c10b10</code>）；"
     "建档 4,574（<code>ccce016</code>）与对账页表末一行（<code>51d892d</code>）；"
     "常数每轮必换：<code>&lt;tr&gt;&lt;td&gt;</code> 从 217 处到 218 处。</li>"
@@ -107,8 +107,8 @@ P = u.split("\n")
 assert P[126].startswith("    <b>Latest:</b> "), P[126][:40]
 assert P[126].count("照上一轮的常数写断言会红。") == 1
 PARA = (
-    " Round 331 六笔、两仓：索引两页接上第 330 行、到 135,882 与 142,543（<code>40167e7</code>）；"
-    "站点三页一笔到 115,401 / 22,148 / 47,660（<code>PLACEHOLDER-site</code>），map 补第 330 行、两段表后句一起推到 330 与 329，now 四卡换 330–327；"
+    " Round 331 六笔、两仓：索引两页接上第 330 行、到 134,367 与 141,870（<code>17fa184</code>）；"
+    "站点三页一笔到 114,421 / 22,122 / 47,021（<code>9397ae5</code>），map 补第 330 行、两段表后句一起推到 330 与 329，now 四卡换 330–327；"
     "四份描述型台账按现量口径分两支收口到 421,498（<code>98bd29d</code> / <code>9c10b10</code>），建档 4,574（<code>ccce016</code>），"
     "另在对账页表末补 R331 一行（<code>51d892d</code>）。"
     "另记：常数每轮必换，以 <code>&lt;tr&gt;&lt;td&gt;</code> 开头的行从 217 处涨到 218 处，核对单的真尾句也换了。"

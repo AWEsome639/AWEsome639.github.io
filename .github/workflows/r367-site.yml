@@ -1,0 +1,22 @@
+name: r367 site
+on:
+  push:
+    paths:
+      - '.github/workflows/r367-site.yml'
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 ci/r367-site.py
+          git add map.html now.html index.html
+          git commit -m "docs: site pages record round 366"
+          git push

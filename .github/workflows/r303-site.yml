@@ -1,0 +1,25 @@
+name: r303 site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r303-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 ci/r303-site.py
+          git add -A
+          git commit -m "docs: site three pages to round 303"
+          git push

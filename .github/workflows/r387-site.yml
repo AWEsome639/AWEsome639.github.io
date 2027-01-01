@@ -1,0 +1,25 @@
+name: r387 site
+on:
+  push:
+    paths:
+      - '.github/workflows/r387-site.yml'
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: configure git
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+      - name: site
+        run: python3 ci/r387-site.py
+      - name: commit and push
+        run: |
+          git add map.html now.html index.html
+          git commit -m "site: record rounds 385 and 386"
+          git push

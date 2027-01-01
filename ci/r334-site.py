@@ -38,7 +38,7 @@ ML[p2[0]] = sub(ML[p2[0]], [
     ("，落点与一句话都取自各轮自己的档案", "，第 332 行是 Round 333 补的，落点与一句话都取自各轮自己的档案"),
 ])
 M2 = "\n".join(ML)
-assert M2.count("<tr><td>") == 221, M2.count("<tr><td>")
+assert sum(1 for l in ML if l.startswith("<tr><td>")) == 221
 assert M2.count("<tr><td>") == 345
 print("map", len(M.encode()), "->", len(M2.encode()), "row", len(row.encode()))
 

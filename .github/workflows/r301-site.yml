@@ -15,6 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: git config user.name "Zile WANG" && git config user.email "629469514@qq.com"
-      - run: python3 ci/r301-site.py
-      - run: git add -A && git commit -m "site: three pages to round 300" && git push
+      - name: run
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 ci/r301-site.py
+          git add -A
+          git commit -m "site: three pages to round 300"
+          git push

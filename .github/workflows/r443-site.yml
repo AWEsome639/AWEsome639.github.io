@@ -1,0 +1,23 @@
+name: r443 site
+on:
+  push:
+    paths:
+      - .github/workflows/r443-site.yml
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 ci/r443-site.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add map.html now.html index.html
+          git commit -m "site: map rows 437-438, now cards 442-439, latest rounds 441-442"
+          git push

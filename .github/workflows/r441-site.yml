@@ -1,0 +1,23 @@
+name: r441 site
+on:
+  push:
+    paths:
+      - .github/workflows/r441-site.yml
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 ci/r441-site.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add map.html now.html index.html
+          git commit -m "site: map rows 435-436, now cards 440-437, latest rounds 439-440"
+          git push

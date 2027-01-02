@@ -1,0 +1,23 @@
+name: r431b site fix
+on:
+  push:
+    paths:
+      - .github/workflows/r431b-site.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 ci/r431b-site.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add now.html
+          git commit -m "site: fix the ledger figure to 233,745 bytes in now.html"
+          git push

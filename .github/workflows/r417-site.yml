@@ -1,0 +1,23 @@
+name: round 417 site
+on:
+  push:
+    paths:
+      - .github/workflows/r417-site.yml
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: python3 ci/r417-site.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add map.html now.html index.html
+          git commit -m "site: map rows 411-412, now cards 416-413, latest rounds 415-416"
+          git push
